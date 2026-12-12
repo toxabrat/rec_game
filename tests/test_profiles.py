@@ -59,6 +59,58 @@ class ProfilesTest(unittest.TestCase):
         self.assertEqual(code, expected, data)
         return data
 
+    def test_multi_account_isolation_and_rotation(self):
+        alice = {"name":"Alice", "password":"password-A"}
+        bob = {"name":"Bobby", "password":"password-B"}
+        self.call("preferences", {"genres":["Гонки"]})
+        game = self.call("card", {})["current"]
+        self.call("react", {"game":game, "kind":"like"})
+        self.call("register", alice)
+        alice_card = self.call("card", {})["current"]
+        previous_cookie = self.cookie
+        second = self.call("register", bob)
+        self.assertEqual(second["accounts"], ["Bobby", "Alice"])
+        self.assertFalse(second["configured"])
+        self.assertFalse(second["reactions"])
+        self.assertEqual(self.exchange("GET", "/api/history", cookie=previous_cookie)[0], 401)
+        self.call("preferences", {"genres":["Головоломки"]})
+        bob_card = self.call("card", {})["current"]
+        storage.initialize()
+        first = self.call("switch", {"name":"Alice"})
+        self.assertEqual(first["reactions"], {game:"like"})
+        self.assertEqual(first["preferences"], ["Гонки"])
+        self.assertEqual(first["current"], alice_card)
+        self.call("preferences", {"activeUser":"Bobby","genres":[]}, 409)
+        self.assertEqual(self.call("state")["preferences"], ["Гонки"])
+        second = self.call("logout", {})
+        self.assertEqual(second["accounts"], ["Bobby"])
+        self.assertEqual(second["current"], bob_card)
+        self.call("switch", {"name":"Alice"}, 403)
+        self.call("login", {**alice, "password":"wrong-password"}, 401)
+        self.assertEqual(self.call("state")["accounts"], ["Bobby"])
+        first = self.call("login", alice)
+        self.assertEqual(first["accounts"], ["Alice","Bobby"])
+        self.assertEqual(first["current"], alice_card)
+        second = self.call("reset", {"confirm":True})
+        self.assertEqual(second["accounts"], ["Bobby"])
+        self.assertEqual(second["preferences"], ["Головоломки"])
+        self.assertEqual(self.call("logout", {})["accounts"], [])
+
+    def test_switch_only_within_the_same_browser(self):
+        first = {"name":"Demo1", "password":"password-1"}
+        self.call("register", first)
+        self.call("register", {"name":"Demo2", "password":"password-2"})
+        self.call("register", {"name":"Demo3", "password":"password-3"})
+        browser = self.cookie
+        self.cookie = ""
+        self.assertEqual(self.call("state")["accounts"], [])
+        self.call("switch", {"name":"Demo1"}, 403)
+        self.assertEqual(self.call("login", first)["accounts"], ["Demo1"])
+        self.call("switch", {"name":"Demo2"}, 403)
+        self.cookie = browser
+        self.assertEqual(self.call("switch", {"name":"Demo1"})["accounts"], ["Demo1","Demo3","Demo2"])
+        self.assertEqual(self.call("switch", {"name":"Demo2"})["accounts"], ["Demo2","Demo1","Demo3"])
+
     def test_personal_feed_matches_supplied_recommender(self):
         info = self.call("model")
         self.assertEqual(info["encoder"], "GulkoA/gamespace.2")

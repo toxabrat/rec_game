@@ -27,6 +27,7 @@ from backend.bandit.runtime import BETA
 from backend.catalog import BY_ID, ENGINE, GENRES, trends
 
 WEB = Path(__file__).resolve().parent / "web"
+SESSION_COOKIE = os.environ.get("PLAYDECK_COOKIE", "pd_duo_session")
 
 
 class ApiError(Exception):
@@ -60,7 +61,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "no-referrer")
         if token:
-            self.send_header("Set-Cookie", f"pd_duo_session={token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=15552000")
+            self.send_header("Set-Cookie", f"{SESSION_COOKIE}={token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=15552000")
         self.end_headers()
         self.wfile.write(body)
 
@@ -113,25 +114,23 @@ class Handler(BaseHTTPRequestHandler):
                 db.execute("BEGIN IMMEDIATE")
                 cookies = SimpleCookie()
                 cookies.load(self.headers.get("Cookie", ""))
-                cookie = cookies.get("pd_duo_session")
+                cookie = cookies.get(SESSION_COOKIE)
                 token = cookie.value if cookie else ""
-                row = db.execute("SELECT profile FROM sessions WHERE token=?", (token,)).fetchone()
+                row = db.execute("""SELECT s.profile,p.name FROM sessions s JOIN profiles p ON p.id=s.profile
+                                   WHERE s.token=?""", (token,)).fetchone()
                 fresh = None
                 if row:
-                    profile = row[0]
+                    profile = row["profile"]
+                    if "activeUser" in body and body["activeUser"] != row["name"]:
+                        raise ApiError("Аккаунт сменился в другой вкладке. Обнови страницу.", 409)
                 elif route == "state" and self.command == "GET":
                     profile, fresh = storage.guest(db)
                 else:
                     raise ApiError("Сессия истекла. Обнови страницу.", 401)
                 result = {}
                 destination = None
-                if route in ("register", "login", "logout"):
-                    profile, fresh = self.auth(db, route, profile, token, body)
-                elif route == "reset":
-                    if body.get("confirm") is not True:
-                        raise ApiError("Подтверди полный сброс профиля.")
-                    db.execute("DELETE FROM profiles WHERE id=?", (profile,))
-                    profile, fresh = storage.guest(db)
+                if route in ("register", "login", "switch", "logout", "reset"):
+                    profile, fresh = self.auth(db, route, profile, token, body, row["name"])
                 elif route == "launch":
                     game = BY_ID[game_id(body)]
                     if game["store"] == "steam" or self.command != "GET":
@@ -150,6 +149,9 @@ class Handler(BaseHTTPRequestHandler):
                     data = {"ok": True}
                 else:
                     data = storage.state(db, profile)
+                if "user" in data:
+                    data["accounts"] = ([data["user"]] if data["user"] else []) + [
+                        account["name"] for account in storage.other_accounts(db, fresh or token)]
                 data.update(result)
             if destination:
                 self.send_response(302)
@@ -165,28 +167,42 @@ class Handler(BaseHTTPRequestHandler):
             self.log_error("Database operation failed on %s", route)
             self.json({"error": "Хранилище недоступно. Попробуй ещё раз."}, 503)
 
-    def auth(self, db, route, profile, token, body):
-        if route == "logout":
-            db.execute("DELETE FROM sessions WHERE token=?", (token,))
-            return storage.guest(db)
-        if db.execute("SELECT name FROM profiles WHERE id=?", (profile,)).fetchone()[0]:
-            raise ApiError("Сначала выйди из текущего профиля.", 409)
-        name, password = credentials(body)
-        existing = db.execute("SELECT * FROM profiles WHERE name=? COLLATE NOCASE", (name,)).fetchone()
-        if route == "register":
-            if existing:
-                raise ApiError("Такой ник уже занят.", 409)
-            salt = os.urandom(16)
-            db.execute("UPDATE profiles SET name=?, salt=?, password_hash=? WHERE id=?",
-                       (name, salt, storage.digest(password, salt), profile))
+    def auth(self, db, route, profile, token, body, name):
+        accounts = storage.other_accounts(db, token)
+        others = [account["id"] for account in accounts]
+        if route in ("logout", "reset"):
+            if route == "reset":
+                if body.get("confirm") is not True:
+                    raise ApiError("Подтверди полный сброс профиля.")
+                db.execute("DELETE FROM profiles WHERE id=?", (profile,))
+            return storage.replace_session(db, token, others[0] if others else None, others)
+
+        if name:
+            others.insert(0, profile)
+        if route == "switch":
+            target = next((a["id"] for a in accounts if a["name"] == body.get("name")), None)
+            if target is None:
+                raise ApiError("Этот аккаунт не подключён в этом браузере.", 403)
         else:
-            if not existing or not hmac.compare_digest(storage.digest(password, existing["salt"]), existing["password_hash"]):
-                raise ApiError("Проверь ник и пароль.", 401)
-            storage.migrate_guest(db, profile, existing["id"])
-            profile = existing["id"]
-        db.execute("DELETE FROM sessions WHERE token=?", (token,))
-        storage.event(db, profile, route)
-        return profile, storage.session(db, profile)
+            nickname, password = credentials(body)
+            existing = db.execute("SELECT * FROM profiles WHERE name=? COLLATE NOCASE", (nickname,)).fetchone()
+            if route == "register":
+                if existing:
+                    raise ApiError("Такой ник уже занят.", 409)
+                # Only a guest can be upgraded. Adding an account starts a clean profile.
+                target = db.execute("INSERT INTO profiles DEFAULT VALUES").lastrowid if name else profile
+                salt = os.urandom(16)
+                db.execute("UPDATE profiles SET name=?, salt=?, password_hash=? WHERE id=?",
+                           (nickname, salt, storage.digest(password, salt), target))
+            else:
+                if not existing or not hmac.compare_digest(storage.digest(password, existing["salt"]),
+                                                            existing["password_hash"]):
+                    raise ApiError("Проверь ник и пароль.", 401)
+                target = existing["id"]
+                if not name:
+                    storage.migrate_guest(db, profile, target)
+        storage.event(db, target, route)
+        return storage.replace_session(db, token, target, others)
 
     def mutate(self, db, route, profile, body):
         if route == "preferences":

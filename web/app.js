@@ -9,9 +9,12 @@ const collectionTabs = {liked:'Интересные'};
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let state, games, week, day, busy=false;
 let collectionTab='liked', collectionQuery='', toastTimer, activeDetail='', draft=new Set();
+let baselineIndex=0;
+const accountChanges=typeof BroadcastChannel==='function'?new BroadcastChannel('playdeck-accounts'):null;
 function currentPage() {
   const page=location.hash.slice(1);
   if(page==='start' || page==='genres') return page;
+  if(page==='baseline') return 'feed';
   if(!state?.configured) return 'start';
   return Object.hasOwn(pages,page) ? page : 'feed';
 }
@@ -24,7 +27,7 @@ function notify(message) {
   toastTimer = setTimeout(()=>box.classList.remove('show'),2550);
 }
 async function request(path, body) {
-  const options = body===undefined ? {} : {method:'POST',keepalive:path==='event',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)};
+  const options = body===undefined ? {} : {method:'POST',keepalive:path==='event',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,activeUser:state?.user})};
   const response = await fetch('/api/'+path,options);
   const data = await response.json();
   if(!response.ok) throw new Error(data.error || 'Не удалось связаться с сервером.');
@@ -91,9 +94,25 @@ function genreLine(g) {
 function launch(g) {
   return `<a class="play-link" href="/play/${g.id}" target="_blank" rel="noopener noreferrer">${icon('play',16)}Играть в браузере</a>`;
 }
+function avatar(name) {
+  if(!name) return `<span class="avatar">${icon('user',19)}</span>`;
+  const tint=[...name].reduce((n,c)=>(n*31+c.codePointAt(0))%360,0);
+  return `<span aria-hidden="true" class="avatar named" style="--hue:${tint}">${esc(name[0].toUpperCase())}</span>`;
+}
+function accountButton(name,quick=false) {
+  const active=name===state.user;
+  const label=active?'Текущий аккаунт':'Переключиться на';
+  return `<button class="${quick?'quick-user':'account-row'}" data-act="switch" data-value="${esc(name)}"
+    title="${esc(name)}" aria-label="${label} ${esc(name)}" ${active?'aria-current="true" disabled':''}>
+    ${avatar(name)}${quick?'':`<span>${esc(name)}</span>${active?icon('check',18):''}`}</button>`;
+}
 function menuItems(){
-  return `<button data-act="edit-genres">${icon('layers',18)}Любимые жанры</button>
-    ${state.user?`<button data-act="logout">${icon('logout',18)}Выйти</button>`:`<button data-act="auth" data-value="login">${icon('user',18)}Войти в профиль</button>`}`;
+  const accounts=state.accounts.length?`<div class="account-list">${state.accounts.map(name=>accountButton(name)).join('')}</div>`:'';
+  return `${accounts}
+    <button data-act="auth" data-value="login">${icon(state.user?'plus':'user',18)}${state.user?'Добавить аккаунт':'Войти в профиль'}</button>
+    ${!state.user?'<button data-act="auth" data-value="register">'+icon('plus',18)+'Создать аккаунт</button>':''}
+    ${state.configured?`<button data-act="edit-genres">${icon('layers',18)}Любимые жанры</button>`:''}
+    ${state.user?`<button data-act="logout">${icon('logout',18)}Выйти из аккаунта</button>`:''}`;
 }
 function toggleMenu(show){
   $('#account-menu').hidden=!show;
@@ -102,11 +121,14 @@ function toggleMenu(show){
 function nav() {
   const page=currentPage();
   const link=(key,label)=>`<a href="#${key}" aria-label="${label}" ${page===key?'aria-current="page"':''} class="nav-link">${label}${key==='collection' && likes().length ? `<span class="like-count">${likes().length}</span>` : ''}</a>`;
-  $('#nav').innerHTML=link('feed','Подбор')+link('collection','Коллекция');
+  $('#nav').innerHTML=state.configured?link('feed','Подбор')+link('collection','Коллекция'):'';
   const name=state.user;
   const profile=$('#profile');
   profile.setAttribute('aria-label',name?`Профиль ${name}`:'Гостевой профиль');
-  profile.innerHTML=`<span class="avatar">${name?esc(name[0].toUpperCase()):icon('user',19)}</span><span class="account-name">${esc(name||'Гость')}</span>${icon('chevrondown',16)}`;
+  profile.innerHTML=`${avatar(name)}<span class="account-name">${esc(name||'Гость')}</span>${icon('chevrondown',16)}`;
+  $('#quick-accounts').innerHTML=name?
+    state.accounts.slice(1,4).map(n=>accountButton(n,true)).join('')+
+    `<button class="quick-add" data-act="auth" data-value="login" title="Добавить аккаунт" aria-label="Добавить аккаунт">${icon('plus',18)}</button>`:'';
   $('#account-menu').innerHTML=menuItems();
   toggleMenu(false);
 }
@@ -119,31 +141,49 @@ function pageHead(title,trailing='') {
   return `<header class="page-head"><h1>${title}<span>.</span></h1>${trailing}</header>`;
 }
 // Decorative previews never create impressions or reserve either game's place.
-function backs(trend){
-  const pool=state.feed.filter(id=>id!==state.current && id!==state.trendGame);
-  const chart=state.trendPeriod==='week'?week:day;
-  const upcoming=trend?chart.items.map(row=>row.id).filter(id=>pool.includes(id)):pool;
+function backs(lane){
+  let upcoming;
+  if(lane==='baseline'){
+    upcoming=[-1,1].map(step=>state.catalog[baselineOffset(step)].id);
+  } else {
+    const pool=state.feed.filter(id=>id!==state.current && id!==state.trendGame);
+    const chart=state.trendPeriod==='week'?week:day;
+    upcoming=lane==='trend'?chart.items.map(row=>row.id).filter(id=>pool.includes(id)):pool;
+  }
   return upcoming.slice(0,2).map((id,i)=>`<div class="back-card ${i?'right':'left'}" aria-hidden="true">
     <img src="${games[id].art}" draggable="false" alt="" fetchpriority="low">
   </div>`).join('');
 }
+function baselineOffset(step){
+  return (baselineIndex+step+state.catalog.length)%state.catalog.length;
+}
+function browseControls(){
+  return `<div class="browse-controls" role="group" aria-label="Листать каталог">
+    <button data-act="browse" data-value="-1" aria-label="Предыдущая игра" aria-keyshortcuts="ArrowLeft">${icon('back',23)}</button>
+    <div class="browse-status" aria-live="polite" aria-atomic="true">
+      <span class="browse-title">${esc(state.catalog[baselineIndex].title)}</span>
+      <b>${baselineIndex+1}</b> / ${state.catalog.length}
+    </div>
+    <button data-act="browse" data-value="1" aria-label="Следующая игра" aria-keyshortcuts="ArrowRight">${icon('arrow',23)}</button>
+  </div>`;
+}
 function hero(lane) {
-  const trend=lane==='trend';
-  const id=trend?state.trendGame:state.current;
+  const trend=lane==='trend', baseline=lane==='baseline';
+  const id=baseline?state.catalog[baselineIndex].id:trend?state.trendGame:state.current;
   if(!id) {
     return `<section class="hero empty">${icon('deck',34)}<h2>Нет доступных игр</h2>
       <p>Сохранённые игры доступны в коллекции.</p>
       <a class="btn primary" data-collection="liked" href="#collection">Открыть коллекцию</a></section>`;
   }
-  const collected=state.reactions[id]==='like';
+  const collected=!baseline && state.reactions[id]==='like';
   const g=games[id], {copy,tone,x}=posterFor(g);
   const size=g.title.length>24?'long':g.title.length>12?'medium':'';
   const metric=trend && (state.trendPeriod==='week'?week:day).items.find(m=>m.id===id);
-  return `<article class="hero" aria-label="${trend?'В трендах':'Текущая рекомендация'}" style="--tone:${tone};--focus:${x}%">
+  return `<article class="hero" aria-label="${baseline?'Игра из каталога':trend?'В трендах':'Текущая рекомендация'}" style="--tone:${tone};--focus:${x}%">
     <div class="poster-stack">
-      ${backs(trend)}
+      ${backs(lane)}
       <div class="hero-art" data-swipe="${id}">
-        <img class="hero-image" src="${g.art}" alt="" draggable="false" fetchpriority="${trend?'auto':'high'}">
+        <img class="hero-image" src="${g.art}" alt="" draggable="false" fetchpriority="${lane==='feed'?'high':'auto'}">
         <div class="hero-copy">
           ${metric?`<span class="growth">${icon('trend',17)}${metric.growth>0?'+':''}${metric.growth}% сохранений</span>`:''}
           ${genreLine(g)}
@@ -152,17 +192,44 @@ function hero(lane) {
           <p>${esc(copy)}</p>
           <div class="hero-links">${launch(g)}<button class="hero-detail" data-act="details" data-game="${id}">Подробнее ${icon('chevron',16)}</button></div>
         </div>
-        <span class="signal" aria-hidden="true">${icon('heart',34)}${icon('close',38)}</span>
+        ${baseline?'':`<span class="signal" aria-hidden="true">${icon('heart',34)}${icon('close',38)}</span>`}
       </div>
     </div>
-    <div class="reaction-bar" role="group" aria-label="Оценить игру">
+    ${baseline?browseControls():`<div class="reaction-bar" role="group" aria-label="Оценить игру">
       <button class="vote pass" data-act="skip" data-game="${id}" aria-keyshortcuts="ArrowLeft">${icon('close',23)}${collected?'Пропустить':'Неинтересно'}</button>
       <button class="vote like" data-act="like" data-game="${id}" aria-keyshortcuts="ArrowRight">${icon('heart',20)}Интересно</button>
-    </div>
+    </div>`}
   </article>`;
 }
+function browse(step){
+  const lane=$('[data-lane=baseline]');
+  if(!lane) return;
+  baselineIndex=baselineOffset(step);
+  const template=document.createElement('template');
+  template.innerHTML=hero('baseline');
+  const next=template.content.querySelector('.hero');
+  const heroElement=lane.querySelector('.hero');
+  const face=next.querySelector('.poster-stack');
+  heroElement.style.cssText=next.style.cssText;
+  heroElement.querySelector('.poster-stack').replaceWith(face);
+  heroElement.querySelector('.browse-status').innerHTML=next.querySelector('.browse-status').innerHTML;
+  if(!reduced.matches) face.querySelector('.hero-art').animate([
+    {transform:`translateX(${step*5}%) scale(.98)`,opacity:.45},
+    {transform:'translateX(0) scale(1)',opacity:1}
+  ],{duration:245,easing:'cubic-bezier(.15,.78,.28,1)'});
+}
 function feedPage(){
+  const baseline=`<section class="lane" id="baseline" data-lane="baseline" aria-label="Без рекомендаций">
+      <header class="lane-head"><h2>Без рекомендаций<span>.</span></h2>
+        <span class="demo-info">Все игры в порядке каталога</span>
+        <a class="back-to-feed" href="#feed">${icon('arrow',17)}К подбору</a>
+      </header>
+      ${hero('baseline')}
+    </section>`;
+  if(!state.configured) return `<div class="single-feed catalog-only">${baseline}</div>`;
   const controls=`<div class="deck-tools">
+    <a class="jump-catalog" href="#baseline">${icon('deck',17)}<span>Без рекомендаций</span><span>Каталог</span></a>
+    <span class="tool-divider"></span>
     <button data-act="edit-genres">${icon('settings',17)}Жанры${state.preferences.length?` · ${state.preferences.length}`:''}</button>
   </div>`;
   const periods=`<div class="segmented" role="group" aria-label="Период трендов">${[['day','За сутки'],['week','За неделю']].map(([key,title])=>`<button data-act="period" data-value="${key}" aria-pressed="${state.trendPeriod===key}">${title}</button>`).join('')}</div>`;
@@ -175,6 +242,7 @@ function feedPage(){
       <header class="lane-head"><h2>Тренды<span>.</span></h2><span class="demo-info">Рост сохранений · Демоданные</span>${periods}</header>
       ${hero('trend')}
     </section>
+    ${baseline}
   </div>`;
 }
 let observer;
@@ -224,16 +292,16 @@ function collectionPage() {
   return pageHead('Коллекция',fromSteam && items.length?importer:'')+
     `<div class="page-tools"><div class="tabs" role="group" aria-label="Раздел коллекции">${Object.entries(collectionTabs).map(([key,label])=>`<button data-act="tab" data-value="${key}" aria-pressed="${collectionTab===key}">${label} <span>${groups[key].length}</span></button>`).join('')}</div>${items.length?search:''}</div>`+
     (items.length?`<div id="collection-results">${collectionResults()}</div>`:
-    `<div class="empty">${icon(fromSteam?'steam':'heart',32)}<h2>${fromSteam?'Библиотека Steam пока пуста':'Здесь будут твои игры'}</h2><p>${fromSteam?'Добавь игры по Steam App ID или ссылкам на магазин.':'Нажми «Интересно» в любой колоде. Мы разложим игры по жанрам.'}</p>${fromSteam?importer:'<a class="btn primary" href="#feed">Перейти к подбору</a>'}</div>`);
+    `<div class="empty">${icon(fromSteam?'steam':'heart',32)}<h2>${fromSteam?'Библиотека Steam пока пуста':'Здесь будут твои игры'}</h2><p>${fromSteam?'Добавь игры по Steam App ID или ссылкам на магазин.':'Нажми «Интересно» в подборе. Мы разложим игры по жанрам.'}</p>${fromSteam?importer:'<a class="btn primary" href="#feed">Перейти к подбору</a>'}</div>`);
 }
 function render() {
   observer?.disconnect();
   const page=currentPage();
   const entry=page==='start' || page==='genres';
   document.body.dataset.page=page;
-  $('.topbar').hidden=entry;
+  $('.topbar').hidden=entry && !(page==='genres' && state.accounts.length>1);
   document.title=pages[page]+' · Playdeck Duo';
-  if(!entry) nav();
+  if(!$('.topbar').hidden) nav();
   switch(page){
     case 'start': main.innerHTML=titleScreen(state); break;
     case 'genres':
@@ -253,10 +321,10 @@ function relatedGames(game) {
     .map(g=>({g,score:overlap(g)+(g.genre===game.genre?1:0)}))
     .filter(item=>item.score>0).sort((a,b)=>b.score-a.score).slice(0,3);
 }
-function details(id, track=true) {
-  const g=games[id], steam=g.store==='steam', related=relatedGames(g);
+function details(id, track=true, baseline=false) {
+  const g=games[id], steam=g.store==='steam', related=baseline?[]:relatedGames(g);
   activeDetail=id;
-  if(track) record('details',id);
+  if(track && !baseline) record('details',id);
   showDialog(`<article class="game-detail">
     <div class="detail-art" style="--tone:${posterFor(g).tone}">
       <img class="detail-image" src="${g.art}" alt="">
@@ -269,7 +337,7 @@ function details(id, track=true) {
       <p>${esc(g.description)}</p>
 
       <div class="game-tags">${[...new Set([...g.genres,...g.tags])].map(t=>`<span>${esc(t)}</span>`).join('')}</div>
-      <div class="detail-actions">${launch(g)} ${state.reactions[id]==='like'?`<button class="save-game" data-act="remove-like" data-game="${id}">Убрать из коллекции</button>`:''}
+      <div class="detail-actions">${launch(g)} ${!baseline && state.reactions[id]==='like'?`<button class="save-game" data-act="remove-like" data-game="${id}">Убрать из коллекции</button>`:''}
         ${steam?`<a class="store-link" href="${esc(g.url)}" data-out="${g.id}" target="_blank" rel="noopener noreferrer">Магазин ${icon('external',15)}</a>`:''}
       </div>
       ${steam?'<p class="steam-help">Для запуска нужны Steam и игра в библиотеке.</p>':''}
@@ -281,8 +349,10 @@ function details(id, track=true) {
 function auth(mode='register') {
   activeDetail='';
   const register=mode==='register';
-  const title=register?'Регистрация':'Вход в Playdeck';
-  const copy=register?'Твои жанры, ответы и коллекция сохранятся в новом профиле.':'Введи ник и пароль от профиля на этом компьютере.';
+  const title=register?'Регистрация':state.user?'Добавить аккаунт':'Вход в Playdeck';
+  const copy=state.user
+    ? (register?'У нового аккаунта будут свои жанры и коллекция.':'Войди ещё в один аккаунт. Переключаться можно по аватаркам вверху.')
+    : (register?'Твои жанры, ответы и коллекция сохранятся в новом профиле.':'Введи ник и пароль от профиля на этом компьютере.');
   showDialog(`<div class="modal-pad">${modalHeader(title)}<p class="modal-copy">${copy}</p>
     <form class="modal-form" id="auth-form" data-mode="${mode}"><label>Ник<input name="name" required minlength="3" maxlength="32" autocomplete="username"></label>
     <label>Пароль<input type="password" name="password" required minlength="8" maxlength="128" placeholder="От 8 символов" autocomplete="${register?'new-password':'current-password'}"></label>
@@ -294,7 +364,7 @@ function account(){
   showDialog(`<div class="modal-pad">${modalHeader(esc(state.user||'Профиль'))}<div class="menu-items">${menuItems()}</div></div>`);
 }
 function resetDialog(){
-  showDialog(`<div class="modal-pad">${modalHeader('Сбросить профиль?')}<p class="modal-copy">${state.user?'Будет удалён этот локальный аккаунт, включая логин и пароль. ':''}Жанры, ответы, коллекция, импорт и журнал этого профиля будут удалены. Следующий подбор начнётся с чистого гостевого профиля.</p>
+  showDialog(`<div class="modal-pad">${modalHeader('Сбросить профиль?')}<p class="modal-copy">${state.user?'Будет удалён этот локальный аккаунт, включая логин и пароль. ':''}Жанры, ответы, коллекция, импорт и журнал этого профиля будут удалены. ${state.accounts.length>1?'Остальные аккаунты сохранятся.':'Следующий подбор начнётся с чистого гостевого профиля.'}</p>
     <div class="modal-actions"><button class="btn" data-act="edit-genres" autofocus>Отмена</button><button class="btn danger" data-act="reset">Сбросить полностью</button></div></div>`);
 }
 
@@ -416,10 +486,27 @@ async function safely(action) {
   busy=true;
   try {await action();} catch(e) {formError(e);} finally {busy=false;}
 }
+async function openAccount(path,body) {
+  const data=await request(path,body);
+  const stayInCollection=path==='switch' && currentPage()==='collection';
+  accept(data);
+  accountChanges?.postMessage('changed');
+  collectionTab='liked';
+  collectionQuery='';
+  baselineIndex=0;
+  draft=new Set(state.preferences);
+  dismiss();
+  const next=state.configured?(stayInCollection?'collection':'feed'):(state.user?'genres':'start');
+  history.replaceState(null,'','#'+next);
+  window.scrollTo(0,0);
+  await present();
+  notify(state.user?'Активный аккаунт · '+state.user:'Открыт новый гостевой профиль');
+}
 async function act(button) {
   const {act:action,game:id,value}=button.dataset;
   switch(action) {
-    case 'details': detailTrail.length=0;details(id);break;
+    case 'details': detailTrail.length=0;details(id,true,!!button.closest('#baseline'));break;
+    case 'browse': browse(Number(value));break;
     case 'similar': detailTrail.push(activeDetail);details(id);break;
     case 'previous-detail': if(detailTrail.length) details(detailTrail.pop());break;
     case 'edit-genres': editGenres();break;
@@ -447,14 +534,12 @@ async function act(button) {
     case 'auth': auth(value);break;
     case 'account': account();break;
     case 'confirm-reset': resetDialog();break;
-    case 'reset':
-      await change('reset',{confirm:true});
-      collectionTab='liked';collectionQuery='';draft=new Set();dismiss();history.replaceState(null,'','#start');render();
-      notify('Открыт чистый гостевой профиль');break;
+    case 'reset': await openAccount('reset',{confirm:true});break;
+    case 'switch': await openAccount('switch',{name:value});break;
     case 'close': dismiss();break;
     case 'import': importDialog();break;
     case 'example': $('#import-form textarea').value='1145360, 367520, 413150';break;
-    case 'logout': await change('logout',{});collectionTab='liked';collectionQuery='';draft=new Set();history.replaceState(null,'','#start');render();dismiss();notify('Открыт новый гостевой профиль');break;
+    case 'logout': await openAccount('logout',{});break;
     case 'retry': location.reload();break;
   }
 }
@@ -476,11 +561,7 @@ document.addEventListener('submit',event=>{
     form.querySelector('.form-error').textContent='';
     const data=new FormData(form);
     if(form.id==='auth-form') {
-      accept(await request(form.dataset.mode,Object.fromEntries(data)));
-      collectionTab='liked';collectionQuery='';
-      history.replaceState(null,'',state.configured?'#feed':'#genres');
-      draft=new Set(state.preferences);
-      await present();dismiss();notify('Профиль открыт');
+      await openAccount(form.dataset.mode,Object.fromEntries(data));
     } else {
       const ids=parseSteam(data.get('ids'));
       const res=await change('import',{ids});
@@ -531,13 +612,17 @@ document.addEventListener('keydown',event=>{
     if(event.key==='Escape'){toggleMenu(false);$('#profile').focus();}
     return;
   }
-  if(!state?.configured || dialog.open || currentPage()!=='feed' || event.repeat || event.metaKey || event.ctrlKey || event.altKey || /INPUT|TEXTAREA|SELECT/.test(event.target.tagName)) return;
+  if(!state || dialog.open || currentPage()!=='feed' || event.repeat || event.metaKey || event.ctrlKey || event.altKey || /INPUT|TEXTAREA|SELECT/.test(event.target.tagName)) return;
   if(['ArrowLeft','ArrowRight'].includes(event.key)) {
     const visible=el=>{const r=el.getBoundingClientRect();return Math.max(0,Math.min(innerHeight,r.bottom)-Math.max(0,r.top));};
-    const art=[...main.querySelectorAll('[data-swipe]')].sort((a,b)=>visible(b)-visible(a))[0];
+    const focused=event.target.closest('.lane')?.querySelector('[data-swipe]');
+    const art=focused && visible(focused)>focused.clientHeight*.5?focused:
+      [...main.querySelectorAll('[data-swipe]')].sort((a,b)=>visible(b)-visible(a))[0];
     if(!art || !visible(art)) return;
     event.preventDefault();
-    safely(()=>reaction(event.key==='ArrowRight'?'like':'skip',art.dataset.swipe,art.closest('[data-lane]').dataset.lane));
+    const lane=art.closest('[data-lane]').dataset.lane;
+    const right=event.key==='ArrowRight';
+    safely(()=>lane==='baseline'?browse(right?1:-1):reaction(right?'like':'skip',art.dataset.swipe,lane));
   }
 });
 let drag;
@@ -555,7 +640,7 @@ main.addEventListener('pointermove',e=>{
     delete art.dataset.direction;
     return;
   }
-  art.dataset.direction=dx>0?'like':'skip';
+  art.dataset.direction=art.closest('#baseline')?'browse':dx>0?'like':'skip';
   if(!reduced.matches) art.style.transform=`translate3d(${dx}px,0,0) rotate(${dx*.026}deg)`;
 });
 function release(e){
@@ -566,7 +651,7 @@ function release(e){
   art.style.removeProperty('transform');
   if(e.type==='pointerup' && Math.abs(dx)>Math.min(85,art.clientWidth*.19) && Math.abs(dx)>Math.abs(e.clientY-y)*1.5){
     const lane=art.closest('[data-lane]').dataset.lane;
-    safely(()=>reaction(dx>0?'like':'skip',art.dataset.swipe,lane,dx));
+    safely(()=>lane==='baseline'?browse(dx<0?1:-1):reaction(dx>0?'like':'skip',art.dataset.swipe,lane,dx));
   }
 }
 for(const type of ['pointerup','pointercancel','lostpointercapture']) main.addEventListener(type,release);
@@ -576,19 +661,28 @@ window.addEventListener('hashchange',()=>{
   dismiss();
   $('#toast').classList.remove('show');
   draft=new Set(state.preferences);
-  window.scrollTo(0,0);
-  present().catch(formError);
+  present().then(scrollToLane).catch(formError);
 });
+function scrollToLane(){
+  if(location.hash==='#baseline' && $('#baseline')) $('#baseline').scrollIntoView({block:'start'});
+  else window.scrollTo(0,0);
+}
 async function init() {
   try {
     const [data,w,d]=await Promise.all([request('state'),request('trends?period=week'),request('trends?period=day')]);
     accept(data); week=w; day=d; draft=new Set(state.preferences);
     if(!state.configured && location.hash==='#feed') accept(await request('preferences',{genres:[]}));
     record('visit');await present();
+    if(location.hash==='#baseline') scrollToLane();
 
   } catch(e) {
     main.innerHTML=`<div class="empty"><h2>Колоду не удалось загрузить</h2><p>${esc(e.message)}</p><button class="btn" data-act="retry">Повторить</button></div>`;
   }
 }
+accountChanges?.addEventListener('message',()=>{
+  // The session cookie is shared by tabs. Never leave another profile's draft on screen.
+  history.replaceState(null,'',location.pathname+location.search);
+  location.reload();
+});
 init();
 

@@ -208,3 +208,85 @@ body[data-page=collection] main {padding-top:clamp(23px,3.8svh,44px)}
   .lane-head {gap:5px}
 }
 @media(prefers-reduced-motion:reduce){.hero-art {transition:none}}
+
+/* Account controls keep the active profile separate from one-click switches. */
+.nav-tools {gap:12px;min-width:0}
+#quick-accounts {display:flex;align-items:center;gap:6px}
+#quick-accounts:empty {display:none}
+.quick-user,.quick-add {display:grid;place-items:center;flex:none;border-radius:50%;padding:0}
+.quick-add {order:-1;width:34px;height:34px;color:#c5c5ca;background:#2c2c30}
+.quick-add:hover {color:var(--paper);background:#414147}
+.avatar.named {background:hsl(var(--hue) 51% 79%);color:hsl(var(--hue) 36% 16%)}
+.quick-user .avatar,.account-row .avatar {width:34px;height:34px;font-size:14px}
+.quick-user {transition:transform .18s}
+.quick-user:hover {transform:translateY(-3px)}
+#quick-accounts:not(:empty)+#profile .named {box-shadow:0 0 0 2px var(--ink),0 0 0 3.5px var(--sun)}
+#account-menu {width:min(268px,91vw);max-height:calc(100svh - 110px);overflow-y:auto}
+.account-list {max-height:35svh;overflow:auto;overscroll-behavior:contain;border-bottom:1px solid #ffffff17;padding-bottom:7px;margin-bottom:5px}
+#account-menu .account-row,.menu-items .account-row {margin:0;padding:9px 10px;gap:10px}
+.account-row span:nth-child(2) {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.account-row[aria-current] {opacity:1;color:var(--paper)}
+.account-row[aria-current] svg {margin-left:auto;color:var(--sun);stroke-width:2.4}
+body[data-page=genres] .topbar {position:absolute;inset:0 0 auto;z-index:4;display:flex;justify-content:flex-end;pointer-events:none}
+body[data-page=genres] .topbar :is(.brand,#nav) {display:none}
+body[data-page=genres] .nav-tools {pointer-events:auto}
+body[data-page=genres]:has(.topbar:not([hidden])) .picker {padding-top:88px}
+
+/* Read-only catalog. Its position and arrows are independent of reactions. */
+.jump-catalog,.back-to-feed {display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:14px;font-weight:555;letter-spacing:-.022em;color:#c6c6cc}
+.jump-catalog:hover,.back-to-feed:hover {color:white}
+.back-to-feed {margin-left:auto;white-space:nowrap}
+.back-to-feed svg {transform:rotate(-90deg)}
+body[data-page=feed] main {padding-bottom:0}
+#baseline {
+  display:flex;flex-direction:column;justify-content:center;min-height:100svh;
+  margin-top:0;padding:clamp(35px,5svh,60px) 0;
+}
+.catalog-only #baseline {min-height:calc(100svh - var(--bar) - 25px)}
+.jump-catalog span:last-child {display:none}
+.browse-controls {display:flex;align-items:center;justify-content:center;gap:18px;margin-top:clamp(22px,3.8svh,40px)}
+.browse-controls button {height:50px;width:62px;background:#303034;display:grid;place-items:center;border-radius:99px}
+.browse-controls button:hover {color:var(--ink);background:var(--paper)}
+.browse-controls button:active {transform:scale(.94)}
+.browse-status {min-width:64px;text-align:center;color:#a6a6af;font-variant-numeric:tabular-nums;font-size:16px}
+.browse-status b {font-weight:650;color:var(--paper)}
+.browse-title {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:1080px){
+  .nav-tools {gap:9px}
+  .account-name {max-width:8ch}
+  .quick-user:nth-of-type(n+3) {display:none}
+}
+@media (max-width:880px){
+  .account-name {display:none}
+}
+@media (max-width:760px){
+  .quick-user:nth-of-type(n+2) {display:none}
+  .jump-catalog,.back-to-feed {font-size:12px;gap:5px}
+  .deck-tools .tool-divider {display:none}
+  .jump-catalog svg {display:none}
+  .browse-controls button {height:46px;width:56px}
+  .browse-controls {gap:12px}
+}
+@media (max-width:580px){
+  .nav-tools {gap:7px}
+  .quick-add {display:none}
+  .quick-user .avatar {width:31px;height:31px;font-size:13px}
+  #profile .avatar {width:33px;height:33px;font-size:14px}
+  .topbar {gap:2.6vw}
+  #nav {gap:3vw}
+  .deck-tools {gap:13px}
+  .back-to-feed {font-size:0;gap:0;justify-content:flex-end;min-width:28px}
+  .back-to-feed svg {width:20px;height:20px}
+  .jump-catalog {font-size:12px}
+}
+@media (max-width:405px){
+  .jump-catalog span:first-of-type {display:none}
+  .jump-catalog span:last-child {display:inline}
+  .topbar {gap:2vw;padding-inline:3vw}
+  .topbar:has(.quick-user) .brand {font-size:18px}
+  .topbar:has(.quick-user) .nav-link {font-size:12px}
+}
+@media (max-width:345px){
+  .topbar:has(.quick-user) .brand {display:none}
+  .topbar:has(.quick-user) {grid-template-columns:1fr auto}
+}

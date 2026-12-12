@@ -17,6 +17,12 @@ CREATE TABLE IF NOT EXISTS profiles (
 CREATE TABLE IF NOT EXISTS sessions (
     token TEXT PRIMARY KEY, profile INTEGER NOT NULL REFERENCES profiles(id) ON DELETE CASCADE
 );
+-- Inactive accounts are scoped to one browser session, never to the user globally.
+CREATE TABLE IF NOT EXISTS session_accounts (
+    token TEXT NOT NULL REFERENCES sessions(token) ON DELETE CASCADE,
+    profile INTEGER NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
+    PRIMARY KEY (token,profile)
+);
 CREATE TABLE IF NOT EXISTS reactions (
     profile INTEGER NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
     game TEXT NOT NULL, kind TEXT NOT NULL, PRIMARY KEY (profile,game)
@@ -83,6 +89,24 @@ def session(db, profile):
     token = secrets.token_urlsafe(32)
     db.execute("INSERT INTO sessions VALUES(?,?)", (token, profile))
     return token
+
+
+def other_accounts(db, token):
+    return db.execute("""SELECT p.id, p.name FROM session_accounts a
+                         JOIN profiles p ON p.id=a.profile
+                         WHERE a.token=? AND p.name IS NOT NULL ORDER BY a.rowid""",
+                      (token,)).fetchall()
+
+
+def replace_session(db, token, active, others):
+    """Rotate the cookie on every change and carry over only authenticated accounts."""
+    db.execute("DELETE FROM sessions WHERE token=?", (token,))
+    if active is None:
+        return guest(db)
+    fresh = session(db, active)
+    db.executemany("INSERT INTO session_accounts(token,profile) VALUES(?,?)",
+                   [(fresh, key) for key in others if key != active])
+    return active, fresh
 
 
 def guest(db):
