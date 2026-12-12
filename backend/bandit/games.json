@@ -1,0 +1,674 @@
+[
+  {
+    "id": 383850,
+    "title": "Cute Tiles: Puzzle",
+    "tags": [
+      "tiles",
+      "logic",
+      "attention"
+    ],
+    "genres": [
+      "Puzzle"
+    ],
+    "description": "Match three identical tiles to clear the board.",
+    "source_url": "https://yandex.ru/games/app/milye-plitki-puzzle-383850",
+    "image_url": "https://avatars.mds.yandex.net/get-games/1892995/2a0000019838055bec5b333b3acb1cda33b8/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 312160,
+    "title": "Color Puzzles: Complete the Palette",
+    "tags": [
+      "colors",
+      "jigsaw puzzles",
+      "logic"
+    ],
+    "genres": [
+      "Puzzle"
+    ],
+    "description": "Arrange colored pieces to complete a palette.",
+    "source_url": "https://yandex.ru/games/app/tsvetnye-pazly-soberi-palitru-312160",
+    "image_url": "https://avatars.mds.yandex.net/get-games/10152950/2a0000018f14e7597b0bc8c8dfb151200490/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 400255,
+    "title": "Memory Game: Square Challenge",
+    "tags": [
+      "memory",
+      "attention",
+      "reaction"
+    ],
+    "genres": [
+      "Puzzle"
+    ],
+    "description": "Memorize a sequence of colored squares and repeat it.",
+    "source_url": "https://yandex.ru/games/app/igra-na-pamiat-kvadratnyi-vyzov-400255",
+    "image_url": "https://avatars.mds.yandex.net/get-games/6238841/2a0000019421b538130dfcfb81121eb5c97b/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 310840,
+    "title": "Noob Spins the Cube",
+    "tags": [
+      "cube",
+      "logic",
+      "spatial reasoning"
+    ],
+    "genres": [
+      "Puzzle"
+    ],
+    "description": "Rotate the cube and solve spatial puzzles.",
+    "source_url": "https://yandex.ru/games/app/nubik-krutit-kubik-310840",
+    "image_url": "https://avatars.mds.yandex.net/get-games/3006389/2a0000018e7458cf4f8af7317cc5ba51e681/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 485021,
+    "title": "Hidden Objects: Island Secrets",
+    "tags": [
+      "hidden objects",
+      "island",
+      "attention"
+    ],
+    "genres": [
+      "Puzzle"
+    ],
+    "description": "Find hidden items across island locations.",
+    "source_url": "https://yandex.ru/games/app/poisk-predmetov-sekrety-ostrova-485021",
+    "image_url": "https://avatars.mds.yandex.net/get-games/11385414/2a000001a22bee8768811900a0b183bad4b7/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 406522,
+    "title": "2048 Number Puzzle: Number Square",
+    "tags": [
+      "2048",
+      "numbers",
+      "logic"
+    ],
+    "genres": [
+      "Puzzle"
+    ],
+    "description": "Merge matching numbers and work toward 2048.",
+    "source_url": "https://yandex.ru/games/app/2048-chislovaia-golovolomka-kvadrat-chisel-406522",
+    "image_url": "https://avatars.mds.yandex.net/get-games/13012056/2a00000194c095858e1dec97cccb434a6a08/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 104362,
+    "title": "Blood of Titans",
+    "tags": [
+      "card battles",
+      "fantasy",
+      "tactics"
+    ],
+    "genres": [
+      "Strategy"
+    ],
+    "description": "Build a deck of magical cards and battle opponents.",
+    "source_url": "https://yandex.ru/games/app/krov-titanov-104362",
+    "image_url": "https://avatars.mds.yandex.net/get-games/1892995/2a00000186e3b766c69844c5c9fbbf0deb97/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 171361,
+    "title": "United Kingdom",
+    "tags": [
+      "kingdom",
+      "building",
+      "resources"
+    ],
+    "genres": [
+      "Strategy"
+    ],
+    "description": "Develop a kingdom, gather resources, and expand your lands.",
+    "source_url": "https://yandex.ru/games/app/soedinennoe-korolevstvo-171361",
+    "image_url": "https://avatars.mds.yandex.net/get-games/13012056/2a000001a1ea487fcc121d37561c709a133d/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 475929,
+    "title": "World War",
+    "tags": [
+      "war",
+      "troops",
+      "tactics"
+    ],
+    "genres": [
+      "Strategy"
+    ],
+    "description": "Command troops and plan military operations.",
+    "source_url": "https://yandex.ru/games/app/mirovaia-voina-475929",
+    "image_url": "https://avatars.mds.yandex.net/get-games/17782796/2a0000019a6db85968515c5b3bc1a9f757b1/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 416027,
+    "title": "Pirate Ships: Build and Battle",
+    "tags": [
+      "pirates",
+      "ships",
+      "naval battles"
+    ],
+    "genres": [
+      "Strategy"
+    ],
+    "description": "Build pirate ships and send them into naval battles.",
+    "source_url": "https://yandex.ru/games/app/piratskie-korabli-stroi-i-srazhaisia-416027",
+    "image_url": "https://avatars.mds.yandex.net/get-games/11374519/2a000001a19cbf054a5fa76c20667d5221c6/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 245094,
+    "title": "Steam City",
+    "tags": [
+      "city",
+      "building",
+      "management"
+    ],
+    "genres": [
+      "Strategy"
+    ],
+    "description": "Build and develop a city while managing its resources.",
+    "source_url": "https://yandex.ru/games/app/stim-siti-245094",
+    "image_url": "https://avatars.mds.yandex.net/get-games/17999008/2a0000019f83cbce4a2db28415df5db74964/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 376147,
+    "title": "Ludus",
+    "tags": [
+      "battles",
+      "squad",
+      "tactics"
+    ],
+    "genres": [
+      "Strategy"
+    ],
+    "description": "Assemble a squad of fighters and choose tactics for battle.",
+    "source_url": "https://yandex.ru/games/app/ludus-376147",
+    "image_url": "https://avatars.mds.yandex.net/get-games/6300668/2a000001a01e848d3b2d5a0ef483cbe1a58f/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 580426,
+    "title": "Steal the Egg!",
+    "tags": [
+      "arena",
+      "item collection",
+      "reaction"
+    ],
+    "genres": [
+      "Arcade"
+    ],
+    "description": "Collect eggs and evade rivals in the arena.",
+    "source_url": "https://yandex.ru/games/app/ukradi-iaitso-580426",
+    "image_url": "https://avatars.mds.yandex.net/get-games/1881957/2a000001a02b710a80d70f6269a403f3419e/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 527211,
+    "title": "Zuma Deluxe Original",
+    "tags": [
+      "zuma",
+      "balls",
+      "aiming"
+    ],
+    "genres": [
+      "Arcade"
+    ],
+    "description": "Shoot colored balls to match groups of the same color.",
+    "source_url": "https://yandex.ru/games/app/zuma-deluxe-original-527211",
+    "image_url": "https://avatars.mds.yandex.net/get-games/1890793/2a0000019e1237e2b365d7a7eb4f32ac9dbd/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 384131,
+    "title": "SkyWars Online",
+    "tags": [
+      "online",
+      "battles",
+      "islands"
+    ],
+    "genres": [
+      "Arcade"
+    ],
+    "description": "Battle other players on floating islands.",
+    "source_url": "https://yandex.ru/games/app/skaivars-onlain-384131",
+    "image_url": "https://avatars.mds.yandex.net/get-games/10152950/2a0000019e27f6328d7d8bf0f54c3d4ac261/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 564419,
+    "title": "Obby: Collect the Nuclear Core!",
+    "tags": [
+      "obby",
+      "obstacle course",
+      "jumping"
+    ],
+    "genres": [
+      "Arcade"
+    ],
+    "description": "Clear obstacle courses and collect items.",
+    "source_url": "https://yandex.ru/games/app/obbi-soberi-iaderku-564419",
+    "image_url": "https://avatars.mds.yandex.net/get-games/18762293/2a000001a1d15f2905e9afc95e47d3bf8947/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 98401,
+    "title": "Bricks Breaker: Deluxe Crusher",
+    "tags": [
+      "bricks",
+      "balls",
+      "aiming"
+    ],
+    "genres": [
+      "Arcade"
+    ],
+    "description": "Break bricks with bouncing balls to clear the board.",
+    "source_url": "https://yandex.ru/games/app/bricks-breaker-deluxe-crusher-98401",
+    "image_url": "https://avatars.mds.yandex.net/get-games/11374519/2a0000018beccf2a09e504cbc6ce1c0579c4/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 436884,
+    "title": "Parkour Online",
+    "tags": [
+      "parkour",
+      "jumping",
+      "online"
+    ],
+    "genres": [
+      "Arcade"
+    ],
+    "description": "Navigate parkour courses filled with jumps and obstacles.",
+    "source_url": "https://yandex.ru/games/app/parkur-onlain-436884",
+    "image_url": "https://avatars.mds.yandex.net/get-games/11385414/2a000001a25f73f3860f763c4aaa3479a08a/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 208816,
+    "title": "Epic Races: Car Descent",
+    "tags": [
+      "cars",
+      "downhill",
+      "speed"
+    ],
+    "genres": [
+      "Racing"
+    ],
+    "description": "Drive downhill through a course full of obstacles.",
+    "source_url": "https://yandex.ru/games/app/epichnye-gonki-spusk-na-tachkakh-208816",
+    "image_url": "https://avatars.mds.yandex.net/get-games/17955142/2a0000019c8734a2ae2705f6648fe6a8fbe1/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 208807,
+    "title": "Crushed Cars",
+    "tags": [
+      "cars",
+      "destruction",
+      "tracks"
+    ],
+    "genres": [
+      "Racing"
+    ],
+    "description": "Drive through tracks filled with crashes and destruction.",
+    "source_url": "https://yandex.ru/games/app/tachki-vsmiatku-208807",
+    "image_url": "https://avatars.mds.yandex.net/get-games/1890793/2a000001877ebf4b6b0e109ce294a5ccaeb8/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 462421,
+    "title": "Car Obby 3D",
+    "tags": [
+      "obby",
+      "cars",
+      "3D"
+    ],
+    "genres": [
+      "Racing"
+    ],
+    "description": "Overcome 3D obstacles behind the wheel of a car.",
+    "source_url": "https://yandex.ru/games/app/obbi-na-mashine-3d-462421",
+    "image_url": "https://avatars.mds.yandex.net/get-games/17921938/2a00000199f4a1b412420504d757a8427b61/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 347608,
+    "title": "Armed Racing",
+    "tags": [
+      "cars",
+      "weapons",
+      "competition"
+    ],
+    "genres": [
+      "Racing"
+    ],
+    "description": "Race along the track and use weapons against your rivals.",
+    "source_url": "https://yandex.ru/games/app/gonki-s-oruzhiem-347608",
+    "image_url": "https://avatars.mds.yandex.net/get-games/10152950/2a00000190d9627921fea03a5d8be4f6c3a5/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 207425,
+    "title": "Winter Drift in a Zhiguli",
+    "tags": [
+      "drifting",
+      "winter",
+      "cars"
+    ],
+    "genres": [
+      "Racing"
+    ],
+    "description": "Drift a Zhiguli around a winter track.",
+    "source_url": "https://yandex.ru/games/app/zimnii-drift-na-zhiguli-207425",
+    "image_url": "https://avatars.mds.yandex.net/get-games/3006389/2a000001852982992fc241ece51686cdad4b/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 266480,
+    "title": "Fast Traffic Race",
+    "tags": [
+      "traffic",
+      "cars",
+      "speed"
+    ],
+    "genres": [
+      "Racing"
+    ],
+    "description": "Weave through traffic and drive as far as you can.",
+    "source_url": "https://yandex.ru/games/app/fast-traffic-race-266480",
+    "image_url": "https://avatars.mds.yandex.net/get-games/10152950/2a0000018be8310fc6f3a3ff869fcc5891af/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 96447,
+    "title": "Spider Solitaire (1, 2, 4 Suits)",
+    "tags": [
+      "solitaire",
+      "spider",
+      "logic"
+    ],
+    "genres": [
+      "Card Games"
+    ],
+    "description": "Arrange cards by suit and build complete sequences.",
+    "source_url": "https://yandex.ru/games/app/pasians-pauk-1-2-4-masti-96447",
+    "image_url": "https://avatars.mds.yandex.net/get-games/12797757/2a0000018f38cb8d22f81401e4781f14b7ee/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 96445,
+    "title": "Klondike Solitaire",
+    "tags": [
+      "solitaire",
+      "klondike",
+      "logic"
+    ],
+    "genres": [
+      "Card Games"
+    ],
+    "description": "Move cards between columns and complete each suit in order.",
+    "source_url": "https://yandex.ru/games/app/pasians-kosynka-96445",
+    "image_url": "https://avatars.mds.yandex.net/get-games/14244614/2a0000019d2dda9f77515522abd744f62982/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 174460,
+    "title": "Classic Durak",
+    "tags": [
+      "durak",
+      "cards",
+      "versus opponents"
+    ],
+    "genres": [
+      "Card Games"
+    ],
+    "description": "Play classic Durak by attacking and defending with cards.",
+    "source_url": "https://yandex.ru/games/app/durak-klassicheskii-174460",
+    "image_url": "https://avatars.mds.yandex.net/get-games/3006389/2a00000182a827281e5ff8d5286874508605/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 222590,
+    "title": "Kozel",
+    "tags": [
+      "trick-taking",
+      "cards",
+      "points"
+    ],
+    "genres": [
+      "Card Games"
+    ],
+    "description": "Win tricks and score points in the card game Kozel.",
+    "source_url": "https://yandex.ru/games/app/kozel-222590",
+    "image_url": "https://avatars.mds.yandex.net/get-games/1892995/2a00000187203a62059a64e6076939e5be02/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 426625,
+    "title": "Thousand (Marriage)",
+    "tags": [
+      "thousand",
+      "trick-taking",
+      "bidding"
+    ],
+    "genres": [
+      "Card Games"
+    ],
+    "description": "Bid for the lead and score with tricks and marriages.",
+    "source_url": "https://yandex.ru/games/app/karty-tysiacha-mariazh-426625",
+    "image_url": "https://avatars.mds.yandex.net/get-games/3006389/2a0000019604462a18fb9336c3f60fa859ed/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 477428,
+    "title": "Preferans for Beginners",
+    "tags": [
+      "preferans",
+      "trick-taking",
+      "tactics"
+    ],
+    "genres": [
+      "Card Games"
+    ],
+    "description": "Learn Preferans by declaring a contract and playing tricks.",
+    "source_url": "https://yandex.ru/games/app/preferans-novichkam-477428",
+    "image_url": "https://avatars.mds.yandex.net/get-games/17999008/2a0000019a81510f0e51ae2156ab9805e6db/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 507569,
+    "title": "New Millionaire 2026",
+    "tags": [
+      "questions",
+      "general knowledge",
+      "millionaire"
+    ],
+    "genres": [
+      "Trivia"
+    ],
+    "description": "Answer multiple-choice questions and advance toward the grand prize.",
+    "source_url": "https://yandex.ru/games/app/novyi-millioner-2026-507569",
+    "image_url": "https://avatars.mds.yandex.net/get-games/3006389/2a0000019cf6f67cc587c7d3978420b9a2c9/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 255149,
+    "title": "General Knowledge and Intelligence Tests",
+    "tags": [
+      "tests",
+      "general knowledge",
+      "logic"
+    ],
+    "genres": [
+      "Trivia"
+    ],
+    "description": "Test your knowledge and reasoning in a series of short quizzes.",
+    "source_url": "https://yandex.ru/games/app/testy-na-eruditsiiu-i-intellekt-255149",
+    "image_url": "https://avatars.mds.yandex.net/get-games/1881364/2a000001985521183a4ac02dcb7ee5e5970d/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 372848,
+    "title": "Guess the Memes",
+    "tags": [
+      "memes",
+      "guessing",
+      "pictures"
+    ],
+    "genres": [
+      "Trivia"
+    ],
+    "description": "Identify popular memes from pictures and clues.",
+    "source_url": "https://yandex.ru/games/app/ugadai-memy-372848",
+    "image_url": "https://avatars.mds.yandex.net/get-games/10152950/2a000001a03631665be73579df3be22a9204/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 283956,
+    "title": "My Game",
+    "tags": [
+      "questions",
+      "general knowledge",
+      "points"
+    ],
+    "genres": [
+      "Trivia"
+    ],
+    "description": "Choose topics and question values to earn points for correct answers.",
+    "source_url": "https://yandex.ru/games/app/svoia-igra-283956",
+    "image_url": "https://avatars.mds.yandex.net/get-games/1892995/2a0000018f30c0e3b2f1ec9054f4f71be1a7/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 504156,
+    "title": "Guess the Soviet Film",
+    "tags": [
+      "films",
+      "Soviet era",
+      "guessing"
+    ],
+    "genres": [
+      "Trivia"
+    ],
+    "description": "Identify Soviet films from images and clues.",
+    "source_url": "https://yandex.ru/games/app/ugadai-film-sssr-504156",
+    "image_url": "https://avatars.mds.yandex.net/get-games/17955142/2a0000019f65cbbd0cc9c492247eecb653d4/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 468748,
+    "title": "Who's in the Photo: Soviet Era",
+    "tags": [
+      "photos",
+      "Soviet era",
+      "general knowledge"
+    ],
+    "genres": [
+      "Trivia"
+    ],
+    "description": "Identify people from the Soviet era in photographs.",
+    "source_url": "https://yandex.ru/games/app/kto-na-foto-epokha-sssr-468748",
+    "image_url": "https://avatars.mds.yandex.net/get-games/17955142/2a0000019cd765fd2a54a570be2806eb1278/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 586420,
+    "title": "Footballer: From First Contract to Legend",
+    "tags": [
+      "football",
+      "career",
+      "athlete"
+    ],
+    "genres": [
+      "Sports"
+    ],
+    "description": "Grow a footballer's career from the first contract to stardom.",
+    "source_url": "https://yandex.ru/games/app/futbolist-ot-pervogo-kontrakta-do-legendy-586420",
+    "image_url": "https://avatars.mds.yandex.net/get-games/1881957/2a000001a06df4de94441af8ee64f29dc294/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 254814,
+    "title": "Russian Billiards",
+    "tags": [
+      "billiards",
+      "balls",
+      "aiming"
+    ],
+    "genres": [
+      "Sports"
+    ],
+    "description": "Pocket balls and compete in Russian billiards.",
+    "source_url": "https://yandex.ru/games/app/russkii-biliard-254814",
+    "image_url": "https://avatars.mds.yandex.net/get-games/2977039/2a000001961a59337cebe539946d5f89b8e5/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 197304,
+    "title": "Basket Random",
+    "tags": [
+      "basketball",
+      "two players",
+      "arcade sports"
+    ],
+    "genres": [
+      "Sports"
+    ],
+    "description": "Play quirky basketball rounds with changing conditions.",
+    "source_url": "https://yandex.ru/games/app/basket-random-197304",
+    "image_url": "https://avatars.mds.yandex.net/get-games/2977039/2a00000183cde209e17f1106bb6b912cf545/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 526227,
+    "title": "FIFA 2026 - Football World Cup",
+    "tags": [
+      "football",
+      "championship",
+      "tournament"
+    ],
+    "genres": [
+      "Sports"
+    ],
+    "description": "Play football matches in a World Cup tournament.",
+    "source_url": "https://yandex.ru/games/app/fifa-2026-kubok-mira-po-futbolu-526227",
+    "image_url": "https://avatars.mds.yandex.net/get-games/14244614/2a0000019e27d7c90429fe0e2aef3fdb3fc7/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 224278,
+    "title": "Table Tennis World Tour",
+    "tags": [
+      "tennis",
+      "table tennis",
+      "tournament"
+    ],
+    "genres": [
+      "Sports"
+    ],
+    "description": "Compete in table tennis matches against a range of opponents.",
+    "source_url": "https://yandex.ru/games/app/table-tennis-world-tour-224278",
+    "image_url": "https://avatars.mds.yandex.net/get-games/1890793/2a0000018770672e70670a4f6451fadda906/pjpg464x261",
+    "image_type": "catalog preview"
+  },
+  {
+    "id": 184642,
+    "title": "MMA Fighting 3D",
+    "tags": [
+      "MMA",
+      "fighting",
+      "3D"
+    ],
+    "genres": [
+      "Sports"
+    ],
+    "description": "Fight in mixed martial arts bouts inside the ring.",
+    "source_url": "https://yandex.ru/games/app/mma-faiting-3d-184642",
+    "image_url": "https://avatars.mds.yandex.net/get-games/1881364/2a0000018a29064a7b06bb3f35333d90c436/pjpg464x261",
+    "image_type": "catalog preview"
+  }
+]

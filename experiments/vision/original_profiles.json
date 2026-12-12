@@ -1,0 +1,262 @@
+{
+  "synthetic": true,
+  "support": [
+    "steam-1145360",
+    "steam-367520",
+    "steam-413150",
+    "steam-620",
+    "steam-590380",
+    "steam-383870",
+    "steam-227300",
+    "steam-550320",
+    "steam-504230",
+    "steam-646570"
+  ],
+  "profiles": [
+    {
+      "id": "action",
+      "name": "Без жанров",
+      "genres": [],
+      "feedback": [
+        [
+          "steam-1145360",
+          "like"
+        ],
+        [
+          "steam-413150",
+          "skip"
+        ],
+        [
+          "steam-367520",
+          "like"
+        ],
+        [
+          "steam-383870",
+          "skip"
+        ]
+      ]
+    },
+    {
+      "id": "puzzle",
+      "name": "Головоломки",
+      "genres": [
+        "Головоломки"
+      ],
+      "feedback": [
+        [
+          "steam-620",
+          "like"
+        ],
+        [
+          "steam-1145360",
+          "skip"
+        ],
+        [
+          "steam-590380",
+          "like"
+        ],
+        [
+          "steam-550320",
+          "skip"
+        ]
+      ]
+    },
+    {
+      "id": "racing",
+      "name": "Гонки",
+      "genres": [
+        "Гонки"
+      ],
+      "feedback": [
+        [
+          "steam-550320",
+          "like"
+        ],
+        [
+          "steam-590380",
+          "skip"
+        ],
+        [
+          "steam-227300",
+          "like"
+        ],
+        [
+          "steam-504230",
+          "skip"
+        ]
+      ]
+    },
+    {
+      "id": "management",
+      "name": "Строительство и управление",
+      "genres": [
+        "Симуляторы",
+        "Стратегии"
+      ],
+      "feedback": [
+        [
+          "steam-413150",
+          "like"
+        ],
+        [
+          "steam-367520",
+          "skip"
+        ],
+        [
+          "steam-590380",
+          "like"
+        ],
+        [
+          "steam-504230",
+          "skip"
+        ]
+      ]
+    },
+    {
+      "id": "quiet",
+      "name": "Спокойное исследование",
+      "genres": [
+        "Приключения"
+      ],
+      "feedback": [
+        [
+          "steam-383870",
+          "like"
+        ],
+        [
+          "steam-1145360",
+          "skip"
+        ],
+        [
+          "steam-413150",
+          "like"
+        ],
+        [
+          "steam-504230",
+          "skip"
+        ]
+      ]
+    },
+    {
+      "id": "two",
+      "name": "Логика и машины",
+      "genres": [],
+      "feedback": [
+        [
+          "steam-620",
+          "like"
+        ],
+        [
+          "steam-413150",
+          "skip"
+        ],
+        [
+          "steam-550320",
+          "like"
+        ],
+        [
+          "steam-1145360",
+          "skip"
+        ]
+      ]
+    },
+    {
+      "id": "platform",
+      "name": "Платформеры",
+      "genres": [
+        "Платформеры"
+      ],
+      "feedback": [
+        [
+          "steam-504230",
+          "like"
+        ],
+        [
+          "steam-227300",
+          "skip"
+        ],
+        [
+          "steam-367520",
+          "like"
+        ],
+        [
+          "steam-413150",
+          "skip"
+        ]
+      ]
+    },
+    {
+      "id": "tactics",
+      "name": "Тактика и расчёт",
+      "genres": [],
+      "feedback": [
+        [
+          "steam-590380",
+          "like"
+        ],
+        [
+          "steam-367520",
+          "skip"
+        ],
+        [
+          "steam-646570",
+          "like"
+        ],
+        [
+          "steam-227300",
+          "skip"
+        ]
+      ]
+    },
+    {
+      "id": "change",
+      "name": "Смена интереса",
+      "genres": [
+        "Стратегии"
+      ],
+      "feedback": [
+        [
+          "steam-1145360",
+          "like"
+        ],
+        [
+          "steam-590380",
+          "skip"
+        ],
+        [
+          "steam-504230",
+          "like"
+        ],
+        [
+          "steam-646570",
+          "skip"
+        ]
+      ]
+    },
+    {
+      "id": "driving",
+      "name": "Вождение без ралли",
+      "genres": [
+        "Гонки"
+      ],
+      "feedback": [
+        [
+          "steam-227300",
+          "like"
+        ],
+        [
+          "steam-550320",
+          "skip"
+        ],
+        [
+          "steam-413150",
+          "like"
+        ],
+        [
+          "steam-1145360",
+          "skip"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,502 @@
+[
+  {
+    "id": "steam-1145360",
+    "store": "steam",
+    "external_id": "1145360",
+    "title": "Hades",
+    "genre": "Экшен",
+    "tags": [
+      "Рогалик"
+    ],
+    "studio": "Supergiant Games",
+    "description": "Сбеги из подземного царства в роли Загрея. Собирай дары олимпийцев и пробивайся к поверхности, меняя тактику с каждой попыткой.",
+    "url": "https://store.steampowered.com/app/1145360/",
+    "art": "/assets/steam-1145360.jpg",
+    "order": 0,
+    "genres": [
+      "Экшен",
+      "Рогалик"
+    ],
+    "launch_url": "steam://run/1145360"
+  },
+  {
+    "id": "steam-367520",
+    "store": "steam",
+    "external_id": "367520",
+    "title": "Hollow Knight",
+    "genre": "Платформеры",
+    "tags": [
+      "Метроидвания"
+    ],
+    "studio": "Team Cherry",
+    "description": "Спустись в забытое королевство насекомых. За каждым поворотом ждут тайные тропы, странные жители и поединки на кончике гвоздя.",
+    "url": "https://store.steampowered.com/app/367520/",
+    "art": "/assets/steam-367520.jpg",
+    "order": 1,
+    "genres": [
+      "Платформеры",
+      "Экшен"
+    ],
+    "launch_url": "steam://run/367520"
+  },
+  {
+    "id": "steam-413150",
+    "store": "steam",
+    "external_id": "413150",
+    "title": "Stardew Valley",
+    "genre": "Симуляторы",
+    "tags": [
+      "Ферма"
+    ],
+    "studio": "ConcernedApe",
+    "description": "Преврати заросший участок в ферму, подружись с жителями долины и реши, чему посвятить следующий сезон.",
+    "url": "https://store.steampowered.com/app/413150/",
+    "art": "/assets/steam-413150.jpg",
+    "order": 2,
+    "genres": [
+      "Симуляторы",
+      "Ролевая игра"
+    ],
+    "launch_url": "steam://run/413150"
+  },
+  {
+    "id": "steam-753640",
+    "store": "steam",
+    "external_id": "753640",
+    "title": "Outer Wilds",
+    "genre": "Приключения",
+    "tags": [
+      "Исследование"
+    ],
+    "studio": "Mobius Digital",
+    "description": "Отправляйся в первый космический полёт. Исследуй маленькую солнечную систему и собирай по крупицам тайну временной петли.",
+    "url": "https://store.steampowered.com/app/753640/",
+    "art": "/assets/steam-753640.jpg",
+    "order": 3,
+    "genres": [
+      "Приключения",
+      "Головоломки"
+    ],
+    "launch_url": "steam://run/753640"
+  },
+  {
+    "id": "steam-646570",
+    "store": "steam",
+    "external_id": "646570",
+    "title": "Slay the Spire",
+    "genre": "Стратегии",
+    "tags": [
+      "Карточная"
+    ],
+    "studio": "Mega Crit",
+    "description": "Поднимайся по шпилю и собирай колоду на ходу. Иногда вовремя сброшенная карта ценнее редкой находки.",
+    "url": "https://store.steampowered.com/app/646570/",
+    "art": "/assets/steam-646570.jpg",
+    "order": 4,
+    "genres": [
+      "Стратегии",
+      "Рогалик"
+    ],
+    "launch_url": "steam://run/646570"
+  },
+  {
+    "id": "steam-620",
+    "store": "steam",
+    "external_id": "620",
+    "title": "Portal 2",
+    "genre": "Головоломки",
+    "tags": [
+      "Порталы"
+    ],
+    "studio": "Valve",
+    "description": "Соединяй стены порталами, перенаправляй лучи и ищи выход из испытательных камер заброшенной лаборатории.",
+    "url": "https://store.steampowered.com/app/620/",
+    "art": "/assets/steam-620.jpg",
+    "order": 5,
+    "genres": [
+      "Головоломки",
+      "Приключения"
+    ],
+    "launch_url": "steam://run/620"
+  },
+  {
+    "id": "steam-588650",
+    "store": "steam",
+    "external_id": "588650",
+    "title": "Dead Cells",
+    "genre": "Экшен",
+    "tags": [
+      "Рогалик"
+    ],
+    "studio": "Motion Twin",
+    "description": "Прокладывай путь через меняющийся остров. Сочетай оружие, осваивай уклонения и открывай новые маршруты после каждого забега.",
+    "url": "https://store.steampowered.com/app/588650/",
+    "art": "/assets/steam-588650.jpg",
+    "order": 6,
+    "genres": [
+      "Экшен",
+      "Платформеры"
+    ],
+    "launch_url": "steam://run/588650"
+  },
+  {
+    "id": "steam-504230",
+    "store": "steam",
+    "external_id": "504230",
+    "title": "Celeste",
+    "genre": "Платформеры",
+    "tags": [
+      "Точность"
+    ],
+    "studio": "Maddy Makes Games",
+    "description": "Помоги Мэдлин подняться на гору. Выверяй короткие рывки и находи собственный ритм на каждом новом участке пути.",
+    "url": "https://store.steampowered.com/app/504230/",
+    "art": "/assets/steam-504230.jpg",
+    "order": 7,
+    "genres": [
+      "Платформеры",
+      "Приключения"
+    ],
+    "launch_url": "steam://run/504230"
+  },
+  {
+    "id": "steam-383870",
+    "store": "steam",
+    "external_id": "383870",
+    "title": "Firewatch",
+    "genre": "Приключения",
+    "tags": [
+      "Сюжетная"
+    ],
+    "studio": "Campo Santo",
+    "description": "Проведи лето на пожарной вышке в Вайоминге. Изучай лес с картой и рацией, пока обычная смена превращается в загадку.",
+    "url": "https://store.steampowered.com/app/383870/",
+    "art": "/assets/steam-383870.jpg",
+    "order": 8,
+    "genres": [
+      "Приключения",
+      "Исследование"
+    ],
+    "launch_url": "steam://run/383870"
+  },
+  {
+    "id": "steam-210970",
+    "store": "steam",
+    "external_id": "210970",
+    "title": "The Witness",
+    "genre": "Головоломки",
+    "tags": [
+      "Исследование"
+    ],
+    "studio": "Thekla, Inc.",
+    "description": "Исследуй безлюдный остров и учись читать язык его панелей. Подсказкой может оказаться даже тень от ветки.",
+    "url": "https://store.steampowered.com/app/210970/",
+    "art": "/assets/steam-210970.jpg",
+    "order": 9,
+    "genres": [
+      "Головоломки",
+      "Приключения"
+    ],
+    "launch_url": "steam://run/210970"
+  },
+  {
+    "id": "steam-590380",
+    "store": "steam",
+    "external_id": "590380",
+    "title": "Into the Breach",
+    "genre": "Стратегии",
+    "tags": [
+      "Тактика"
+    ],
+    "studio": "Subset Games",
+    "description": "Командуй отрядом мехов на крошечных полях сражений. Враги показывают следующий ход, и у тебя есть время изменить исход.",
+    "url": "https://store.steampowered.com/app/590380/",
+    "art": "/assets/steam-590380.jpg",
+    "order": 10,
+    "genres": [
+      "Стратегии",
+      "Тактика"
+    ],
+    "launch_url": "steam://run/590380"
+  },
+  {
+    "id": "steam-427520",
+    "store": "steam",
+    "external_id": "427520",
+    "title": "Factorio",
+    "genre": "Симуляторы",
+    "tags": [
+      "Автоматизация"
+    ],
+    "studio": "Wube Software",
+    "description": "Собери фабрику на чужой планете. Протяни первую ленту, наладь поставки и наблюдай, как растут производственные цепочки.",
+    "url": "https://store.steampowered.com/app/427520/",
+    "art": "/assets/steam-427520.jpg",
+    "order": 11,
+    "genres": [
+      "Симуляторы",
+      "Стратегии"
+    ],
+    "launch_url": "steam://run/427520"
+  },
+  {
+    "id": "steam-257850",
+    "store": "steam",
+    "external_id": "257850",
+    "title": "Hyper Light Drifter",
+    "genre": "Экшен",
+    "tags": [
+      "Пиксельная"
+    ],
+    "studio": "Heart Machine",
+    "description": "Пересеки руины давно исчезнувшей цивилизации. Чередуй точные удары и быстрые рывки в мире, который рассказывает историю без слов.",
+    "url": "https://store.steampowered.com/app/257850/",
+    "art": "/assets/steam-257850.jpg",
+    "order": 12,
+    "genres": [
+      "Экшен",
+      "Приключения"
+    ],
+    "launch_url": "steam://run/257850"
+  },
+  {
+    "id": "steam-268910",
+    "store": "steam",
+    "external_id": "268910",
+    "title": "Cuphead",
+    "genre": "Платформеры",
+    "tags": [
+      "Боссы"
+    ],
+    "studio": "Studio MDHR",
+    "description": "Прорывайся сквозь каскады атак и изучай повадки боссов в мире рисованной мультипликации под джазовый аккомпанемент.",
+    "url": "https://store.steampowered.com/app/268910/",
+    "art": "/assets/steam-268910.jpg",
+    "order": 13,
+    "genres": [
+      "Платформеры",
+      "Экшен"
+    ],
+    "launch_url": "steam://run/268910"
+  },
+  {
+    "id": "steam-1055540",
+    "store": "steam",
+    "external_id": "1055540",
+    "title": "A Short Hike",
+    "genre": "Приключения",
+    "tags": [
+      "Исследование"
+    ],
+    "studio": "adamgryu",
+    "description": "Поднимись на вершину острова в своём темпе. Планируй над лесом, рыбачь и помогай встречным туристам.",
+    "url": "https://store.steampowered.com/app/1055540/",
+    "art": "/assets/steam-1055540.jpg",
+    "order": 14,
+    "genres": [
+      "Приключения",
+      "Платформеры"
+    ],
+    "launch_url": "steam://run/1055540"
+  },
+  {
+    "id": "steam-736260",
+    "store": "steam",
+    "external_id": "736260",
+    "title": "Baba Is You",
+    "genre": "Головоломки",
+    "tags": [
+      "Логика"
+    ],
+    "studio": "Hempuli",
+    "description": "Передвигай слова прямо на поле и меняй правила уровня. Стена может стать проходимой, а камень — главным героем.",
+    "url": "https://store.steampowered.com/app/736260/",
+    "art": "/assets/steam-736260.jpg",
+    "order": 15,
+    "genres": [
+      "Головоломки",
+      "Логика"
+    ],
+    "launch_url": "steam://run/736260"
+  },
+  {
+    "id": "steam-8930",
+    "store": "steam",
+    "external_id": "8930",
+    "title": "Civilization V",
+    "genre": "Стратегии",
+    "tags": [
+      "4X"
+    ],
+    "studio": "Firaxis Games",
+    "description": "Проведи цивилизацию через века. Выбирай место для городов, веди переговоры и решай, какой дорогой идти к победе.",
+    "url": "https://store.steampowered.com/app/8930/",
+    "art": "/assets/steam-8930.jpg",
+    "order": 16,
+    "genres": [
+      "Стратегии",
+      "Пошаговая стратегия"
+    ],
+    "launch_url": "steam://run/8930"
+  },
+  {
+    "id": "steam-227300",
+    "store": "steam",
+    "external_id": "227300",
+    "title": "Euro Truck Simulator 2",
+    "genre": "Симуляторы",
+    "tags": [
+      "Вождение"
+    ],
+    "studio": "SCS Software",
+    "description": "Вези грузы по европейским трассам. Освой парковку тяжёлого прицепа и постепенно собери собственный автопарк.",
+    "url": "https://store.steampowered.com/app/227300/",
+    "art": "/assets/steam-227300.jpg",
+    "order": 17,
+    "genres": [
+      "Симуляторы",
+      "Вождение"
+    ],
+    "launch_url": "steam://run/227300"
+  },
+  {
+    "id": "steam-774361",
+    "store": "steam",
+    "external_id": "774361",
+    "title": "Blasphemous",
+    "genre": "Экшен",
+    "tags": [
+      "Метроидвания"
+    ],
+    "studio": "The Game Kitchen",
+    "description": "Пройди с мечом через земли Кастодии. Ищи реликвии и изучай движения противников среди мрачной пиксельной архитектуры.",
+    "url": "https://store.steampowered.com/app/774361/",
+    "art": "/assets/steam-774361.jpg",
+    "order": 18,
+    "genres": [
+      "Экшен",
+      "Платформеры"
+    ],
+    "launch_url": "steam://run/774361"
+  },
+  {
+    "id": "steam-387290",
+    "store": "steam",
+    "external_id": "387290",
+    "title": "Ori and the Blind Forest: Definitive Edition",
+    "genre": "Платформеры",
+    "tags": [
+      "Метроидвания"
+    ],
+    "studio": "Moon Studios",
+    "description": "Веди маленького духа через угасающий лес. Новые способности превращают знакомые тропы в головокружительные маршруты.",
+    "url": "https://store.steampowered.com/app/387290/",
+    "art": "/assets/steam-387290.jpg",
+    "order": 19,
+    "genres": [
+      "Платформеры",
+      "Приключения"
+    ],
+    "launch_url": "steam://run/387290"
+  },
+  {
+    "id": "steam-638230",
+    "store": "steam",
+    "external_id": "638230",
+    "title": "Journey",
+    "genre": "Приключения",
+    "tags": [
+      "Атмосферная"
+    ],
+    "studio": "thatgamecompany",
+    "description": "Пройди через пески к далёкой вершине. Скользи по дюнам и общайся с попутчиком короткими музыкальными сигналами.",
+    "url": "https://store.steampowered.com/app/638230/",
+    "art": "/assets/steam-638230.jpg",
+    "order": 20,
+    "genres": [
+      "Приключения",
+      "Исследование"
+    ],
+    "launch_url": "steam://run/638230"
+  },
+  {
+    "id": "steam-557600",
+    "store": "steam",
+    "external_id": "557600",
+    "title": "Gorogoa",
+    "genre": "Головоломки",
+    "tags": [
+      "Иллюстрация"
+    ],
+    "studio": "Buried Signal",
+    "description": "Совмещай фрагменты рисованных сцен. За рамкой каждой картинки скрывается часть другой истории.",
+    "url": "https://store.steampowered.com/app/557600/",
+    "art": "/assets/steam-557600.jpg",
+    "order": 21,
+    "genres": [
+      "Головоломки",
+      "Приключения"
+    ],
+    "launch_url": "steam://run/557600"
+  },
+  {
+    "id": "steam-294100",
+    "store": "steam",
+    "external_id": "294100",
+    "title": "RimWorld",
+    "genre": "Стратегии",
+    "tags": [
+      "Колония"
+    ],
+    "studio": "Ludeon Studios",
+    "description": "Помоги поселенцам обжиться на далёкой планете. Распределяй работу и следи за отношениями, пока колония пишет свою историю.",
+    "url": "https://store.steampowered.com/app/294100/",
+    "art": "/assets/steam-294100.jpg",
+    "order": 22,
+    "genres": [
+      "Стратегии",
+      "Симуляторы"
+    ],
+    "launch_url": "steam://run/294100"
+  },
+  {
+    "id": "steam-1066780",
+    "store": "steam",
+    "external_id": "1066780",
+    "title": "Transport Fever 2",
+    "genre": "Симуляторы",
+    "tags": [
+      "Транспорт"
+    ],
+    "studio": "Urban Games",
+    "description": "Свяжи города маршрутами по земле, воде и воздуху. Настрой расписание и наблюдай, как новый вокзал меняет экономику района.",
+    "url": "https://store.steampowered.com/app/1066780/",
+    "art": "/assets/steam-1066780.jpg",
+    "order": 23,
+    "genres": [
+      "Симуляторы",
+      "Стратегии"
+    ],
+    "launch_url": "steam://run/1066780"
+  },
+  {
+    "id": "steam-550320",
+    "store": "steam",
+    "external_id": "550320",
+    "title": "art of rally",
+    "genre": "Гонки",
+    "tags": [
+      "Ралли"
+    ],
+    "studio": "Funselektor Labs Inc.",
+    "description": "Выводи классические раллийные машины на извилистые спецучастки. Выбирай точку торможения и ловко перекладывай машину из поворота в поворот.",
+    "url": "https://store.steampowered.com/app/550320/",
+    "art": "/assets/steam-550320.jpg",
+    "order": 34,
+    "genres": [
+      "Гонки",
+      "Симуляторы"
+    ],
+    "launch_url": "steam://run/550320"
+  }
+]

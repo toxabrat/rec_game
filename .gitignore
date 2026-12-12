@@ -1,0 +1,30 @@
+# Local environments and machine-specific files
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+.idea/
+.vscode/
+*.log
+.env
+.env.*
+!.env.example
+
+# Accounts, sessions and activity history
+var/
+*.sqlite*
+*.db
+*.db-*
+*.pem
+*.key
+.ssh/
+
+# Optional encoder downloads and temporary builds
+weights/
+.cache/
+build/
+dist/

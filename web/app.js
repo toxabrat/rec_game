@@ -1,0 +1,594 @@
+import {titleScreen,genreScreen,genreLibrary,refreshHand,dealGenres,collectGenres,revealGame} from './deck.js';
+import {icon} from './icons.js';
+import {posterFor} from './posters.js';
+const $ = selector => document.querySelector(selector);
+const main = $('#main'), dialog = $('#dialog'), modal = $('#modal-content');
+
+const pages={start:'Во что сыграть дальше?',genres:'Выбор жанров',feed:'Подбор',collection:'Коллекция'};
+const collectionTabs = {liked:'Интересные'};
+const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let state, games, week, day, busy=false;
+let collectionTab='liked', collectionQuery='', toastTimer, activeDetail='', draft=new Set();
+function currentPage() {
+  const page=location.hash.slice(1);
+  if(page==='start' || page==='genres') return page;
+  if(!state?.configured) return 'start';
+  return Object.hasOwn(pages,page) ? page : 'feed';
+}
+const likes = () => Object.keys(state.reactions).filter(id => state.reactions[id]==='like');
+function notify(message) {
+  const box = $('#toast');
+  box.textContent = message;
+  box.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>box.classList.remove('show'),2550);
+}
+async function request(path, body) {
+  const options = body===undefined ? {} : {method:'POST',keepalive:path==='event',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)};
+  const response = await fetch('/api/'+path,options);
+  const data = await response.json();
+  if(!response.ok) throw new Error(data.error || 'Не удалось связаться с сервером.');
+  return data;
+}
+function record(kind,game) {
+  request('event',{kind,game}).catch(e=>notify(e.message));
+}
+function accept(data) {
+  state=data;
+  games=Object.fromEntries(state.catalog.map(game=>[game.id,game]));
+}
+async function change(path, body) {
+  const data=await request(path,body);
+  accept(data);
+  await present();
+  return data;
+}
+async function present() {
+  if(currentPage()==='feed' && state.configured && state.feed.length && !state.current) {
+    accept(await request('card',{}));
+    if(state.roundStarted) notify('Новый круг');
+  }
+  render();
+}
+function showDialog(html) {
+  modal.innerHTML=html;
+  if(!dialog.open) dialog.showModal();
+}
+function dismiss() {
+  if(dialog.open) dialog.close();
+}
+const closeButton = () => `<button class="square" data-act="close" aria-label="Закрыть">${icon('close',17)}</button>`;
+function modalHeader(title) {
+  return `<div class="modal-top"><h2 id="modal-title">${title}</h2>${closeButton()}</div>`;
+}
+async function finishChoice() {
+  const picker=$('.picker');
+  const genres=[...draft];
+  picker.inert=true;
+  try {
+    const [data]=await Promise.all([
+      request('preferences',{genres}),
+      collectGenres(draft)
+    ]);
+    accept(data);
+    draft=new Set(state.preferences);
+    if(!picker.isConnected) return;
+    if(!state.current && state.feed.length) accept(await request('card',{}));
+    if(!picker.isConnected) return;
+    history.replaceState(null,'','#feed');
+    window.scrollTo(0,0);
+    render();
+    revealGame();
+    main.focus({preventScroll:true});
+  } catch (error) {
+    if(picker.isConnected) render();
+    throw error;
+  }
+}
+function genreLine(g) {
+  return `<span class="game-genres">${g.genres.map(label=>`<span>${esc(label)}</span>`).join('')}</span>`;
+}
+function launch(g) {
+  return `<a class="play-link" href="/play/${g.id}" target="_blank" rel="noopener noreferrer">${icon('play',16)}Играть в браузере</a>`;
+}
+function menuItems(){
+  return `<button data-act="edit-genres">${icon('layers',18)}Любимые жанры</button>
+    ${state.user?`<button data-act="logout">${icon('logout',18)}Выйти</button>`:`<button data-act="auth" data-value="login">${icon('user',18)}Войти в профиль</button>`}`;
+}
+function toggleMenu(show){
+  $('#account-menu').hidden=!show;
+  $('#profile').setAttribute('aria-expanded',String(show));
+}
+function nav() {
+  const page=currentPage();
+  const link=(key,label)=>`<a href="#${key}" aria-label="${label}" ${page===key?'aria-current="page"':''} class="nav-link">${label}${key==='collection' && likes().length ? `<span class="like-count">${likes().length}</span>` : ''}</a>`;
+  $('#nav').innerHTML=link('feed','Подбор')+link('collection','Коллекция');
+  const name=state.user;
+  const profile=$('#profile');
+  profile.setAttribute('aria-label',name?`Профиль ${name}`:'Гостевой профиль');
+  profile.innerHTML=`<span class="avatar">${name?esc(name[0].toUpperCase()):icon('user',19)}</span><span class="account-name">${esc(name||'Гость')}</span>${icon('chevrondown',16)}`;
+  $('#account-menu').innerHTML=menuItems();
+  toggleMenu(false);
+}
+function editGenres(){
+  draft=new Set(state.preferences);
+  showDialog(genreLibrary(state.genres,draft,true));
+  dialog.scrollTop=0;
+}
+function pageHead(title,trailing='') {
+  return `<header class="page-head"><h1>${title}<span>.</span></h1>${trailing}</header>`;
+}
+// Decorative previews never create impressions or reserve either game's place.
+function backs(trend){
+  const pool=state.feed.filter(id=>id!==state.current && id!==state.trendGame);
+  const chart=state.trendPeriod==='week'?week:day;
+  const upcoming=trend?chart.items.map(row=>row.id).filter(id=>pool.includes(id)):pool;
+  return upcoming.slice(0,2).map((id,i)=>`<div class="back-card ${i?'right':'left'}" aria-hidden="true">
+    <img src="${games[id].art}" draggable="false" alt="" fetchpriority="low">
+  </div>`).join('');
+}
+function hero(lane) {
+  const trend=lane==='trend';
+  const id=trend?state.trendGame:state.current;
+  if(!id) {
+    return `<section class="hero empty">${icon('deck',34)}<h2>Нет доступных игр</h2>
+      <p>Сохранённые игры доступны в коллекции.</p>
+      <a class="btn primary" data-collection="liked" href="#collection">Открыть коллекцию</a></section>`;
+  }
+  const collected=state.reactions[id]==='like';
+  const g=games[id], {copy,tone,x}=posterFor(g);
+  const size=g.title.length>24?'long':g.title.length>12?'medium':'';
+  const metric=trend && (state.trendPeriod==='week'?week:day).items.find(m=>m.id===id);
+  return `<article class="hero" aria-label="${trend?'В трендах':'Текущая рекомендация'}" style="--tone:${tone};--focus:${x}%">
+    <div class="poster-stack">
+      ${backs(trend)}
+      <div class="hero-art" data-swipe="${id}">
+        <img class="hero-image" src="${g.art}" alt="" draggable="false" fetchpriority="${trend?'auto':'high'}">
+        <div class="hero-copy">
+          ${metric?`<span class="growth">${icon('trend',17)}${metric.growth>0?'+':''}${metric.growth}% сохранений</span>`:''}
+          ${genreLine(g)}
+          ${collected?`<span class="in-collection">${icon('check',15)}В коллекции</span>`:''}
+          <h2 class="hero-title ${size}"><button data-act="details" data-game="${id}">${esc(g.title)}</button></h2>
+          <p>${esc(copy)}</p>
+          <div class="hero-links">${launch(g)}<button class="hero-detail" data-act="details" data-game="${id}">Подробнее ${icon('chevron',16)}</button></div>
+        </div>
+        <span class="signal" aria-hidden="true">${icon('heart',34)}${icon('close',38)}</span>
+      </div>
+    </div>
+    <div class="reaction-bar" role="group" aria-label="Оценить игру">
+      <button class="vote pass" data-act="skip" data-game="${id}" aria-keyshortcuts="ArrowLeft">${icon('close',23)}${collected?'Пропустить':'Неинтересно'}</button>
+      <button class="vote like" data-act="like" data-game="${id}" aria-keyshortcuts="ArrowRight">${icon('heart',20)}Интересно</button>
+    </div>
+  </article>`;
+}
+function feedPage(){
+  const controls=`<div class="deck-tools">
+    <button data-act="edit-genres">${icon('settings',17)}Жанры${state.preferences.length?` · ${state.preferences.length}`:''}</button>
+  </div>`;
+  const periods=`<div class="segmented" role="group" aria-label="Период трендов">${[['day','За сутки'],['week','За неделю']].map(([key,title])=>`<button data-act="period" data-value="${key}" aria-pressed="${state.trendPeriod===key}">${title}</button>`).join('')}</div>`;
+  return `<div class="single-feed">
+    <section class="lane" data-lane="feed" aria-label="Для тебя">
+      <header class="lane-head"><h1>Для тебя<span>.</span></h1>${controls}</header>
+      ${hero('feed')}
+    </section>
+    <section class="lane" data-lane="trend" aria-label="Тренды">
+      <header class="lane-head"><h2>Тренды<span>.</span></h2><span class="demo-info">Рост сохранений · Демоданные</span>${periods}</header>
+      ${hero('trend')}
+    </section>
+  </div>`;
+}
+let observer;
+function watchTrend(){
+  const el=$('[data-lane=trend] .hero-art');
+  if(!el || state.trendShown) return;
+  const game=el.dataset.swipe;
+  observer=new IntersectionObserver(entries=>{
+    if(!el.isConnected || !entries.some(e=>e.intersectionRatio>=.4)) return;
+    observer.disconnect();
+    request('trend-shown',{game}).then(data=>{
+      if(el.isConnected && data.trendGame===game && state.trendGame===game) {
+        if(state.nextRound && data.trendShown) notify('Новый круг');
+        state.trendShown=data.trendShown;
+        state.nextRound=data.nextRound;
+      }
+    }).catch(formError);
+  },{threshold:.4});
+  observer.observe(el);
+}
+function tile(id) {
+  const g=games[id];
+  return `<button class="tile" data-act="details" data-game="${id}" aria-label="Подробнее об игре ${esc(g.title)}">
+    <span class="tile-art"><img src="${g.art}" alt="" loading="lazy" style="object-position:${posterFor(g).x}% center"></span>
+    <span class="tile-copy"><span class="tile-name">${esc(g.title)}</span><span class="tile-meta">${esc(g.platform)}</span></span>
+    ${icon('chevron',18)}
+  </button>`;
+}
+const collectionItems=()=>collectionTab==='owned'?state.owned:likes();
+function collectionResults(){
+  const sections=new Map();
+  const term=collectionQuery.trim().toLowerCase();
+  for(const id of collectionItems()){
+    const g=games[id];
+    if(!g.title.toLowerCase().includes(term)) continue;
+    if(!sections.has(g.genre)) sections.set(g.genre,[]);
+    sections.get(g.genre).push(id);
+  }
+  if(!sections.size) return `<div class="empty"><h2>Ничего не найдено</h2><p>Попробуй другое название.</p></div>`;
+  return [...sections].map(([genre,ids])=>`<section class="shelf" style="--count:${ids.length}"><h2>${esc(genre)} <span>${ids.length}</span></h2><div class="games-grid">${ids.map(tile).join('')}</div></section>`).join('');
+}
+function collectionPage() {
+  const groups={liked:likes(),owned:state.owned}, items=collectionItems();
+  const fromSteam=collectionTab==='owned';
+  const importer=`<button class="btn" data-act="import">${icon('steam',17)}Импорт из Steam</button>`;
+  const search=`<label class="collection-search">${icon('search',18)}<input type="search" id="collection-search" aria-label="Поиск по коллекции" placeholder="Найти игру" value="${esc(collectionQuery)}"></label>`;
+  return pageHead('Коллекция',fromSteam && items.length?importer:'')+
+    `<div class="page-tools"><div class="tabs" role="group" aria-label="Раздел коллекции">${Object.entries(collectionTabs).map(([key,label])=>`<button data-act="tab" data-value="${key}" aria-pressed="${collectionTab===key}">${label} <span>${groups[key].length}</span></button>`).join('')}</div>${items.length?search:''}</div>`+
+    (items.length?`<div id="collection-results">${collectionResults()}</div>`:
+    `<div class="empty">${icon(fromSteam?'steam':'heart',32)}<h2>${fromSteam?'Библиотека Steam пока пуста':'Здесь будут твои игры'}</h2><p>${fromSteam?'Добавь игры по Steam App ID или ссылкам на магазин.':'Нажми «Интересно» в любой колоде. Мы разложим игры по жанрам.'}</p>${fromSteam?importer:'<a class="btn primary" href="#feed">Перейти к подбору</a>'}</div>`);
+}
+function render() {
+  observer?.disconnect();
+  const page=currentPage();
+  const entry=page==='start' || page==='genres';
+  document.body.dataset.page=page;
+  $('.topbar').hidden=entry;
+  document.title=pages[page]+' · Playdeck Duo';
+  if(!entry) nav();
+  switch(page){
+    case 'start': main.innerHTML=titleScreen(state); break;
+    case 'genres':
+      main.innerHTML=genreScreen(state.genres,draft);
+      dealGenres();
+      break;
+    case 'feed': main.innerHTML=feedPage();watchTrend();break;
+    case 'collection': main.innerHTML=collectionPage(); break;
+  }
+}
+const detailTrail=[];
+function relatedGames(game) {
+  const labels=new Set([...game.genres,...game.tags]);
+  const overlap=g=>[...new Set([...g.genres,...g.tags])].filter(name=>labels.has(name)).length;
+  return state.catalog
+    .filter(g=>g.id!==game.id && state.reactions[g.id]!=='skip')
+    .map(g=>({g,score:overlap(g)+(g.genre===game.genre?1:0)}))
+    .filter(item=>item.score>0).sort((a,b)=>b.score-a.score).slice(0,3);
+}
+function details(id, track=true) {
+  const g=games[id], steam=g.store==='steam', related=relatedGames(g);
+  activeDetail=id;
+  if(track) record('details',id);
+  showDialog(`<article class="game-detail">
+    <div class="detail-art" style="--tone:${posterFor(g).tone}">
+      <img class="detail-image" src="${g.art}" alt="">
+      ${detailTrail.length?`<button class="square prev-game" data-act="previous-detail" aria-label="К предыдущей игре">${icon('back',19)}</button>`:''}
+      ${closeButton()}
+    </div>
+    <div class="detail-body">
+      <div class="byline">${esc(g.platform)}</div>
+      <h2 id="modal-title">${esc(g.title)}</h2>
+      <p>${esc(g.description)}</p>
+
+      <div class="game-tags">${[...new Set([...g.genres,...g.tags])].map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+      <div class="detail-actions">${launch(g)} ${state.reactions[id]==='like'?`<button class="save-game" data-act="remove-like" data-game="${id}">Убрать из коллекции</button>`:''}
+        ${steam?`<a class="store-link" href="${esc(g.url)}" data-out="${g.id}" target="_blank" rel="noopener noreferrer">Магазин ${icon('external',15)}</a>`:''}
+      </div>
+      ${steam?'<p class="steam-help">Для запуска нужны Steam и игра в библиотеке.</p>':''}
+      ${related.length?`<div class="related"><h3>Похожие игры</h3><div class="similar-games">${related.map(({g:item})=>`<button data-act="similar" data-game="${item.id}"><img src="${item.art}" alt=""><span>${esc(item.title)}</span></button>`).join('')}</div></div>`:''}
+    </div>
+  </article>`);
+  if(track) dialog.scrollTop=0;
+}
+function auth(mode='register') {
+  activeDetail='';
+  const register=mode==='register';
+  const title=register?'Регистрация':'Вход в Playdeck';
+  const copy=register?'Твои жанры, ответы и коллекция сохранятся в новом профиле.':'Введи ник и пароль от профиля на этом компьютере.';
+  showDialog(`<div class="modal-pad">${modalHeader(title)}<p class="modal-copy">${copy}</p>
+    <form class="modal-form" id="auth-form" data-mode="${mode}"><label>Ник<input name="name" required minlength="3" maxlength="32" autocomplete="username"></label>
+    <label>Пароль<input type="password" name="password" required minlength="8" maxlength="128" placeholder="От 8 символов" autocomplete="${register?'new-password':'current-password'}"></label>
+    <p class="form-error" role="alert"></p><button class="btn primary">${register?'Зарегистрироваться':'Войти'}</button></form>
+    <div class="auth-switch">${register?'Уже есть профиль?':'Нет профиля?'} <button class="helper-link" data-act="auth" data-value="${register?'login':'register'}">${register?'Войти':'Зарегистрироваться'}</button></div>
+    </div>`);
+}
+function account(){
+  showDialog(`<div class="modal-pad">${modalHeader(esc(state.user||'Профиль'))}<div class="menu-items">${menuItems()}</div></div>`);
+}
+function resetDialog(){
+  showDialog(`<div class="modal-pad">${modalHeader('Сбросить профиль?')}<p class="modal-copy">${state.user?'Будет удалён этот локальный аккаунт, включая логин и пароль. ':''}Жанры, ответы, коллекция, импорт и журнал этого профиля будут удалены. Следующий подбор начнётся с чистого гостевого профиля.</p>
+    <div class="modal-actions"><button class="btn" data-act="edit-genres" autofocus>Отмена</button><button class="btn danger" data-act="reset">Сбросить полностью</button></div></div>`);
+}
+
+function importDialog() {
+  activeDetail='';
+  showDialog(`<div class="modal-pad">${modalHeader('Импорт из Steam')}<p class="modal-copy">Вставь ссылки на игры или их App ID. Совпадения из каталога появятся в коллекции и будут учтены в рекомендациях.</p>
+    <form id="import-form" class="modal-form"><label>Ссылки или App ID<textarea name="ids" required maxlength="40000" placeholder="1145360, 367520&#10;https://store.steampowered.com/app/413150/"></textarea></label>
+    <button type="button" class="helper-link" data-act="example">Подставить пример</button><p class="form-error" role="alert"></p><div class="result" role="status"></div><button class="btn primary">${icon('import',16)}Импортировать</button></form></div>`);
+}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function moveOut(face,like,offset) {
+  const box=face.parentElement.getBoundingClientRect();
+  const link=$('#nav [href="#collection"]').getBoundingClientRect();
+  const inView=link.top>=0 && link.bottom<box.top;
+  const x=inView?link.left+link.width/2-box.left-box.width/2:0;
+  const y=inView?link.top+link.height/2-box.top-box.height/2:-box.height*.9;
+  const fling=-Math.max(box.width*.95,innerWidth*.62);
+  const start=`translate3d(${offset}px,0,0) rotate(${offset*.026}deg) scale(1)`;
+  // Keep the departing cover opaque until the new title is fully uncovered.
+  const frames=like?[
+    {transform:start,opacity:1},
+    {transform:`translate3d(${offset*.6+x*.16}px,${y*.2}px,0) rotate(0deg) scale(.86)`,offset:.24,opacity:1},
+    {transform:`translate3d(${x*.84}px,${y*.82}px,0) rotate(0deg) scale(.24)`,offset:.8,opacity:1},
+    {transform:`translate3d(${x}px,${y}px,0) rotate(0deg) scale(.065)`,opacity:0}
+  ]:[
+    {transform:start,opacity:1},
+    {transform:`translate3d(${offset*.75+fling*.25}px,1%,0) rotate(-5deg) scale(.98)`,opacity:1,offset:.36},
+    {transform:`translate3d(${fling*.8}px,10%,0) rotate(-12deg) scale(.94)`,opacity:1,offset:.83},
+    {transform:`translate3d(${fling}px,16%,0) rotate(-15deg) scale(.93)`,opacity:0}
+  ];
+  const slide=face.animate(frames,{duration:like?395:340,easing:'cubic-bezier(.36,.03,.36,1)',fill:'forwards'});
+  const copy=face.querySelector('.hero-copy').animate([{opacity:1},{opacity:0}],{duration:like?130:190,fill:'forwards'});
+  return {finished:Promise.all([slide.finished,copy.finished]),cancel(){slide.cancel();copy.cancel();}};
+}
+async function dealUnderneath(stack,lane) {
+  // The response can reorder the games. Place the actual new face behind
+  // the outgoing one without replacing the controls midway through a gesture.
+  const template=document.createElement('template');
+  template.innerHTML=hero(lane);
+  const next=template.content.querySelector('.hero-art');
+  if(!next) return;
+  const style=template.content.querySelector('.hero').style;
+  next.style.setProperty('--tone',style.getPropertyValue('--tone'));
+  next.style.setProperty('--focus',style.getPropertyValue('--focus'));
+  next.inert=true;
+  next.setAttribute('aria-hidden','true');
+  next.removeAttribute('data-swipe');
+  next.classList.add('incoming');
+  const covers=[...template.content.querySelectorAll('.back-card')];
+  stack.append(...covers,next);
+  for(const cover of covers) cover.animate([{opacity:0},{opacity:1}],{duration:220,fill:'both'});
+  await next.querySelector('img').decode().catch(()=>{});
+  if(!stack.isConnected) return;
+  const deal=next.animate([
+    {transform:'translate3d(0,3%,0) scale(.92)',opacity:.45},
+    {transform:'translate3d(0,0,0) scale(1)',opacity:1}
+  ],{duration:280,easing:'cubic-bezier(.2,.72,.24,1)',fill:'both'});
+  await deal.finished;
+}
+async function reaction(kind,id,lane,offset=0){
+  if(currentPage()!=='feed' || !state.configured || !id || (lane==='trend'?state.trendGame:state.current)!==id) return;
+  const face=$(`[data-lane=${lane}] [data-swipe]`);
+  if(!face || face.dataset.swipe!==id) return;
+  const stack=face.parentElement, like=kind==='like';
+  const added=like && state.reactions[id]!=='like';
+  const exit=!reduced.matches && moveOut(face,like,offset);
+  try {
+    let data=await request('react',{kind,game:id,lane});
+    if(!data.current && data.feed.length && currentPage()==='feed') data=await request('card',{});
+    accept(data);
+    if(exit && face.isConnected) await Promise.all([exit.finished,dealUnderneath(stack,lane)]);
+    if(!face.isConnected) {await present();return;}
+    render();
+    if(data.roundStarted) notify(added?'Добавлено в коллекцию · Новый круг':'Новый круг');
+    else if(added) notify('Добавлено в коллекцию');
+    if(added){
+      if(!reduced.matches) $('.like-count')?.animate([
+        {transform:'scale(1)'},{transform:'scale(1.38)'},{transform:'scale(1)'}
+      ],{duration:265,easing:'ease-out'});
+    }
+  } finally {
+    if(exit) exit.cancel();
+    stack.querySelector('.incoming')?.remove();
+  }
+}
+function parseSteam(text) {
+  const tokens=text.trim().split(/[\s,;]+/).filter(Boolean);
+  return tokens.map(token=>{
+    if(/^\d{1,12}$/.test(token)) return token;
+    try {
+      const url=new URL(token);
+      const m=url.pathname.match(/^\/app\/(\d{1,12})(?:\/|$)/);
+      if(url.hostname==='store.steampowered.com' && /^https?:$/.test(url.protocol) && m) return m[1];
+    } catch {}
+    throw new Error('Введи Steam App ID или ссылку на игру в магазине Steam.');
+  });
+}
+function filterGenres(input) {
+  const normalize=s=>s.trim().toLowerCase().replaceAll('ё','е');
+  const term=normalize(input.value);
+  const cards=modal.querySelectorAll('.library-grid .genre-card');
+  for(const card of cards) card.hidden=!normalize(card.dataset.genre).includes(term);
+  modal.querySelector('[data-act=clear-search]').hidden=!input.value;
+  modal.querySelector('.no-genres').hidden=!!modal.querySelector('.genre-card:not([hidden])');
+}
+function clearSearch() {
+  const input=$('#genre-search');
+  input.value='';
+  filterGenres(input);
+  input.focus({preventScroll:true});
+}
+function formError(error) {
+  const msg=dialog.open && dialog.querySelector('.form-error');
+  if(msg) msg.textContent=error.message;
+  else notify(error.message);
+}
+async function safely(action) {
+  if(busy) return;
+  busy=true;
+  try {await action();} catch(e) {formError(e);} finally {busy=false;}
+}
+async function act(button) {
+  const {act:action,game:id,value}=button.dataset;
+  switch(action) {
+    case 'details': detailTrail.length=0;details(id);break;
+    case 'similar': detailTrail.push(activeDetail);details(id);break;
+    case 'previous-detail': if(detailTrail.length) details(detailTrail.pop());break;
+    case 'edit-genres': editGenres();break;
+    case 'apply-library':
+      await change('preferences',{genres:[...draft]});
+      dismiss();
+      break;
+    case 'remove-like':
+      await change('remove-like',{game:id});
+      dismiss();notify('Убрано из коллекции');break;
+    case 'like': case 'skip': await reaction(action,id,button.closest('[data-lane]').dataset.lane); break;
+    case 'begin': location.hash='genres'; break;
+    case 'open-deck': showDialog(genreLibrary(state.genres,draft)); break;
+    case 'clear-search': clearSearch(); break;
+    case 'genre': {
+      const genre=button.dataset.genre;
+      if(draft.has(genre)) draft.delete(genre); else draft.add(genre);
+      if(dialog.open) button.setAttribute('aria-pressed',String(draft.has(genre)));
+      else refreshHand(draft);
+      break;
+    }
+    case 'apply-genres': await finishChoice(); break;
+    case 'period': if(value!==state.trendPeriod) await change('period',{period:value});break;
+    case 'tab': collectionTab=value;collectionQuery='';render();break;
+    case 'auth': auth(value);break;
+    case 'account': account();break;
+    case 'confirm-reset': resetDialog();break;
+    case 'reset':
+      await change('reset',{confirm:true});
+      collectionTab='liked';collectionQuery='';draft=new Set();dismiss();history.replaceState(null,'','#start');render();
+      notify('Открыт чистый гостевой профиль');break;
+    case 'close': dismiss();break;
+    case 'import': importDialog();break;
+    case 'example': $('#import-form textarea').value='1145360, 367520, 413150';break;
+    case 'logout': await change('logout',{});collectionTab='liked';collectionQuery='';draft=new Set();history.replaceState(null,'','#start');render();dismiss();notify('Открыт новый гостевой профиль');break;
+    case 'retry': location.reload();break;
+  }
+}
+document.addEventListener('click',event=>{
+  if(!event.target.closest('#profile')) toggleMenu(false);
+  if(event.target.closest('[data-collection=liked]')) {collectionTab='liked';collectionQuery='';}
+  const link=event.target.closest('[data-out]');
+  if(link) record('store_open',link.dataset.out);
+  const steam=event.target.closest('[data-steam-launch]');
+  if(steam) record('launch_click',steam.dataset.steamLaunch);
+  const button=event.target.closest('[data-act]');
+  if(button) safely(()=>act(button));
+});
+document.addEventListener('submit',event=>{
+  const form=event.target;
+  if(!['auth-form','import-form'].includes(form.id)) return;
+  event.preventDefault();
+  safely(async()=>{
+    form.querySelector('.form-error').textContent='';
+    const data=new FormData(form);
+    if(form.id==='auth-form') {
+      accept(await request(form.dataset.mode,Object.fromEntries(data)));
+      collectionTab='liked';collectionQuery='';
+      history.replaceState(null,'',state.configured?'#feed':'#genres');
+      draft=new Set(state.preferences);
+      await present();dismiss();notify('Профиль открыт');
+    } else {
+      const ids=parseSteam(data.get('ids'));
+      const res=await change('import',{ids});
+      const box=form.querySelector('.result');
+      box.textContent=`Добавлено: ${res.imported}. Уже в библиотеке: ${res.matched-res.imported}. Вне каталога: ${res.unmatched}.`;
+      if(res.matched) {
+        const link=document.createElement('a');
+        link.className='helper-link';
+        link.href='#collection';link.textContent='Открыть коллекцию';
+        link.addEventListener('click',()=>{collectionTab='owned';collectionQuery='';dismiss();render();});
+        box.append(document.createElement('br'),link);
+      }
+    }
+  });
+});
+$('#profile').addEventListener('click',()=>toggleMenu($('#account-menu').hidden));
+document.addEventListener('focusin',event=>{
+  if(!event.target.closest('.nav-tools')) toggleMenu(false);
+});
+main.addEventListener('input',event=>{
+  if(event.target.id!=='collection-search') return;
+  collectionQuery=event.target.value;
+  $('#collection-results').innerHTML=collectionResults();
+});
+dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dismiss();}});
+dialog.addEventListener('input',event=>{
+  if(event.target.id==='genre-search') filterGenres(event.target);
+});
+dialog.addEventListener('keydown',event=>{
+  if(event.key==='Escape' && $('#genre-search')?.value) {
+    event.preventDefault();
+    clearSearch();
+  }
+});
+dialog.addEventListener('close',()=>{
+  if(dialog.open) return;
+  activeDetail='';
+  detailTrail.length=0;
+  if(modal.querySelector('.library[data-editing=false]') && currentPage()==='genres') refreshHand(draft);
+  modal.replaceChildren();
+});
+document.addEventListener('keydown',event=>{
+  if(currentPage()==='start' && !dialog.open && event.key==='Enter' && !event.repeat && event.target===document.body) {
+    document.querySelector('.play-start')?.click();
+    return;
+  }
+  if(!$('#account-menu').hidden){
+    if(event.key==='Escape'){toggleMenu(false);$('#profile').focus();}
+    return;
+  }
+  if(!state?.configured || dialog.open || currentPage()!=='feed' || event.repeat || event.metaKey || event.ctrlKey || event.altKey || /INPUT|TEXTAREA|SELECT/.test(event.target.tagName)) return;
+  if(['ArrowLeft','ArrowRight'].includes(event.key)) {
+    const visible=el=>{const r=el.getBoundingClientRect();return Math.max(0,Math.min(innerHeight,r.bottom)-Math.max(0,r.top));};
+    const art=[...main.querySelectorAll('[data-swipe]')].sort((a,b)=>visible(b)-visible(a))[0];
+    if(!art || !visible(art)) return;
+    event.preventDefault();
+    safely(()=>reaction(event.key==='ArrowRight'?'like':'skip',art.dataset.swipe,art.closest('[data-lane]').dataset.lane));
+  }
+});
+let drag;
+main.addEventListener('pointerdown',e=>{
+  const art=e.target.closest('[data-swipe]');
+  if(!art || !e.isPrimary || e.button!==0 || e.target.closest('button,a') || busy) return;
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,art};
+  art.setPointerCapture(e.pointerId);
+});
+main.addEventListener('pointermove',e=>{
+  if(!drag || drag.id!==e.pointerId) return;
+  const {x,y,art}=drag,dx=e.clientX-x;
+  if(Math.abs(dx)<6 || Math.abs(dx)<Math.abs(e.clientY-y)){
+    art.style.removeProperty('transform');
+    delete art.dataset.direction;
+    return;
+  }
+  art.dataset.direction=dx>0?'like':'skip';
+  if(!reduced.matches) art.style.transform=`translate3d(${dx}px,0,0) rotate(${dx*.026}deg)`;
+});
+function release(e){
+  if(!drag || drag.id!==e.pointerId) return;
+  const {art,x,y}=drag,dx=e.clientX-x;
+  drag=null;
+  delete art.dataset.direction;
+  art.style.removeProperty('transform');
+  if(e.type==='pointerup' && Math.abs(dx)>Math.min(85,art.clientWidth*.19) && Math.abs(dx)>Math.abs(e.clientY-y)*1.5){
+    const lane=art.closest('[data-lane]').dataset.lane;
+    safely(()=>reaction(dx>0?'like':'skip',art.dataset.swipe,lane,dx));
+  }
+}
+for(const type of ['pointerup','pointercancel','lostpointercapture']) main.addEventListener(type,release);
+window.addEventListener('hashchange',()=>{
+  if(!state) return;
+  toggleMenu(false);
+  dismiss();
+  $('#toast').classList.remove('show');
+  draft=new Set(state.preferences);
+  window.scrollTo(0,0);
+  present().catch(formError);
+});
+async function init() {
+  try {
+    const [data,w,d]=await Promise.all([request('state'),request('trends?period=week'),request('trends?period=day')]);
+    accept(data); week=w; day=d; draft=new Set(state.preferences);
+    if(!state.configured && location.hash==='#feed') accept(await request('preferences',{genres:[]}));
+    record('visit');await present();
+
+  } catch(e) {
+    main.innerHTML=`<div class="empty"><h2>Колоду не удалось загрузить</h2><p>${esc(e.message)}</p><button class="btn" data-act="retry">Повторить</button></div>`;
+  }
+}
+init();
+

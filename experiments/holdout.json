@@ -1,0 +1,74 @@
+{
+  "synthetic": true,
+  "candidates": [
+    "yandex-312160",
+    "yandex-400255",
+    "yandex-310840",
+    "yandex-485021",
+    "yandex-406522",
+    "yandex-171361",
+    "yandex-475929",
+    "yandex-416027",
+    "yandex-245094",
+    "yandex-376147",
+    "yandex-527211",
+    "yandex-384131",
+    "yandex-564419",
+    "yandex-98401",
+    "yandex-436884",
+    "yandex-208807",
+    "yandex-462421",
+    "yandex-347608",
+    "yandex-207425",
+    "yandex-266480",
+    "yandex-96447",
+    "yandex-96445",
+    "yandex-174460",
+    "yandex-222590",
+    "yandex-426625",
+    "yandex-477428",
+    "yandex-255149",
+    "yandex-372848",
+    "yandex-283956",
+    "yandex-504156",
+    "yandex-468748",
+    "yandex-586420",
+    "yandex-254814",
+    "yandex-197304",
+    "yandex-526227",
+    "yandex-224278",
+    "yandex-184642"
+  ],
+  "labels": {
+    "strategy": {
+      "rule": "Интерес к стратегиям, включая строительство и тактику.",
+      "relevant": [
+        "yandex-171361",
+        "yandex-475929",
+        "yandex-416027",
+        "yandex-245094",
+        "yandex-376147"
+      ]
+    },
+    "puzzle": {
+      "rule": "Интерес к головоломкам, включая задачи на память и внимание.",
+      "relevant": [
+        "yandex-312160",
+        "yandex-400255",
+        "yandex-310840",
+        "yandex-485021",
+        "yandex-406522"
+      ]
+    },
+    "racing": {
+      "rule": "Интерес к гонкам, включая дрифт и заезды с препятствиями.",
+      "relevant": [
+        "yandex-208807",
+        "yandex-462421",
+        "yandex-347608",
+        "yandex-207425",
+        "yandex-266480"
+      ]
+    }
+  }
+}

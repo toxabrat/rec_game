@@ -1,0 +1,5729 @@
+{
+ "fixed": {
+  "precision": 0.22,
+  "hit1": 0.2,
+  "ndcg": 0.22375,
+  "median_ms": 0.00071,
+  "p95_ms": 0.00083,
+  "profiles": {
+   "action": {
+    "precision": 0.4,
+    "hit1": 0,
+    "ndcg": 0.34519134224686937,
+    "median_ms": 0.00067,
+    "p95_ms": 0.00088,
+    "relevant_count": 6,
+    "top": [
+     "steam-753640",
+     "steam-588650",
+     "steam-210970",
+     "steam-427520",
+     "steam-257850"
+    ],
+    "hits": [
+     "steam-588650",
+     "steam-257850"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "2": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "4": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ]
+    }
+   },
+   "puzzle": {
+    "precision": 0.4,
+    "hit1": 1,
+    "ndcg": 0.5087403079104241,
+    "median_ms": 0.00067,
+    "p95_ms": 0.00075,
+    "relevant_count": 6,
+    "top": [
+     "steam-753640",
+     "steam-588650",
+     "steam-210970",
+     "steam-427520",
+     "steam-257850"
+    ],
+    "hits": [
+     "steam-753640",
+     "steam-210970"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "2": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "4": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ]
+    }
+   },
+   "racing": {
+    "precision": 0.0,
+    "hit1": 0,
+    "ndcg": 0.0,
+    "median_ms": 0.00071,
+    "p95_ms": 0.00075,
+    "relevant_count": 4,
+    "top": [
+     "steam-753640",
+     "steam-588650",
+     "steam-210970",
+     "steam-427520",
+     "steam-257850"
+    ],
+    "hits": [],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "2": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "4": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ]
+    }
+   },
+   "management": {
+    "precision": 0.2,
+    "hit1": 0,
+    "ndcg": 0.14606834984270645,
+    "median_ms": 0.00071,
+    "p95_ms": 0.00079,
+    "relevant_count": 6,
+    "top": [
+     "steam-753640",
+     "steam-588650",
+     "steam-210970",
+     "steam-427520",
+     "steam-257850"
+    ],
+    "hits": [
+     "steam-427520"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "2": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "4": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ]
+    }
+   },
+   "quiet": {
+    "precision": 0.4,
+    "hit1": 1,
+    "ndcg": 0.5087403079104241,
+    "median_ms": 0.00071,
+    "p95_ms": 0.00075,
+    "relevant_count": 6,
+    "top": [
+     "steam-753640",
+     "steam-588650",
+     "steam-210970",
+     "steam-427520",
+     "steam-257850"
+    ],
+    "hits": [
+     "steam-753640",
+     "steam-210970"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "2": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "4": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ]
+    }
+   },
+   "two": {
+    "precision": 0.2,
+    "hit1": 0,
+    "ndcg": 0.16958010263680806,
+    "median_ms": 0.00071,
+    "p95_ms": 0.00075,
+    "relevant_count": 9,
+    "top": [
+     "steam-753640",
+     "steam-588650",
+     "steam-210970",
+     "steam-427520",
+     "steam-257850"
+    ],
+    "hits": [
+     "steam-210970"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "2": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "4": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ]
+    }
+   },
+   "platform": {
+    "precision": 0.2,
+    "hit1": 0,
+    "ndcg": 0.21398626473452756,
+    "median_ms": 0.00071,
+    "p95_ms": 0.00071,
+    "relevant_count": 5,
+    "top": [
+     "steam-753640",
+     "steam-588650",
+     "steam-210970",
+     "steam-427520",
+     "steam-257850"
+    ],
+    "hits": [
+     "steam-588650"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "2": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "4": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ]
+    }
+   },
+   "tactics": {
+    "precision": 0.0,
+    "hit1": 0,
+    "ndcg": 0.0,
+    "median_ms": 0.00071,
+    "p95_ms": 0.00075,
+    "relevant_count": 5,
+    "top": [
+     "steam-753640",
+     "steam-588650",
+     "steam-210970",
+     "steam-427520",
+     "steam-257850"
+    ],
+    "hits": [],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "2": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "4": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ]
+    }
+   },
+   "change": {
+    "precision": 0.4,
+    "hit1": 0,
+    "ndcg": 0.34519134224686937,
+    "median_ms": 0.00079,
+    "p95_ms": 0.00088,
+    "relevant_count": 7,
+    "top": [
+     "steam-753640",
+     "steam-588650",
+     "steam-210970",
+     "steam-427520",
+     "steam-257850"
+    ],
+    "hits": [
+     "steam-588650",
+     "steam-257850"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "2": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "4": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ]
+    }
+   },
+   "driving": {
+    "precision": 0.0,
+    "hit1": 0,
+    "ndcg": 0.0,
+    "median_ms": 0.00079,
+    "p95_ms": 0.0025,
+    "relevant_count": 4,
+    "top": [
+     "steam-753640",
+     "steam-588650",
+     "steam-210970",
+     "steam-427520",
+     "steam-257850"
+    ],
+    "hits": [],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "2": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "4": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ]
+    }
+   }
+  },
+  "precision_by_steps": {
+   "0": 0.22,
+   "1": 0.22,
+   "2": 0.22,
+   "4": 0.22
+  }
+ },
+ "centroid": {
+  "precision": 0.84,
+  "hit1": 0.9,
+  "ndcg": 0.88286,
+  "median_ms": 0.01717,
+  "p95_ms": 0.02113,
+  "profiles": {
+   "action": {
+    "precision": 1.0,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.01912,
+    "p95_ms": 0.02233,
+    "relevant_count": 6,
+    "top": [
+     "steam-588650",
+     "steam-774361",
+     "steam-268910",
+     "yandex-182594",
+     "steam-257850"
+    ],
+    "hits": [
+     "steam-588650",
+     "steam-774361",
+     "steam-268910",
+     "yandex-182594",
+     "steam-257850"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "steam-588650",
+      "steam-257850",
+      "steam-774361",
+      "yandex-182594",
+      "steam-268910"
+     ],
+     "2": [
+      "steam-588650",
+      "steam-257850",
+      "steam-774361",
+      "yandex-182594",
+      "steam-268910"
+     ],
+     "4": [
+      "steam-588650",
+      "steam-774361",
+      "steam-268910",
+      "yandex-182594",
+      "steam-257850"
+     ]
+    }
+   },
+   "puzzle": {
+    "precision": 0.8,
+    "hit1": 1,
+    "ndcg": 0.8687949224876582,
+    "median_ms": 0.01721,
+    "p95_ms": 0.02212,
+    "relevant_count": 6,
+    "top": [
+     "steam-210970",
+     "steam-557600",
+     "steam-736260",
+     "yandex-284341",
+     "yandex-523385"
+    ],
+    "hits": [
+     "steam-210970",
+     "steam-557600",
+     "steam-736260",
+     "yandex-284341"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-210970",
+      "steam-736260",
+      "steam-557600",
+      "yandex-284341",
+      "steam-753640"
+     ],
+     "1": [
+      "steam-557600",
+      "steam-210970",
+      "steam-736260",
+      "yandex-284341",
+      "steam-753640"
+     ],
+     "2": [
+      "steam-210970",
+      "steam-557600",
+      "steam-736260",
+      "yandex-284341",
+      "steam-753640"
+     ],
+     "4": [
+      "steam-210970",
+      "steam-557600",
+      "steam-736260",
+      "yandex-284341",
+      "yandex-523385"
+     ]
+    }
+   },
+   "racing": {
+    "precision": 0.8,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.01725,
+    "p95_ms": 0.01767,
+    "relevant_count": 4,
+    "top": [
+     "yandex-194610",
+     "yandex-441069",
+     "yandex-193807",
+     "yandex-96291",
+     "yandex-457466"
+    ],
+    "hits": [
+     "yandex-194610",
+     "yandex-441069",
+     "yandex-193807",
+     "yandex-96291"
+    ],
+    "top_by_steps": {
+     "0": [
+      "yandex-194610",
+      "yandex-441069",
+      "yandex-96291",
+      "yandex-193807",
+      "steam-753640"
+     ],
+     "1": [
+      "yandex-194610",
+      "yandex-193807",
+      "yandex-96291",
+      "yandex-441069",
+      "yandex-457466"
+     ],
+     "2": [
+      "yandex-194610",
+      "yandex-193807",
+      "yandex-96291",
+      "yandex-441069",
+      "yandex-457466"
+     ],
+     "4": [
+      "yandex-194610",
+      "yandex-441069",
+      "yandex-193807",
+      "yandex-96291",
+      "yandex-457466"
+     ]
+    }
+   },
+   "management": {
+    "precision": 1.0,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.0171,
+    "p95_ms": 0.02208,
+    "relevant_count": 6,
+    "top": [
+     "steam-294100",
+     "yandex-457466",
+     "steam-1066780",
+     "steam-427520",
+     "yandex-523385"
+    ],
+    "hits": [
+     "steam-294100",
+     "yandex-457466",
+     "steam-1066780",
+     "steam-427520",
+     "yandex-523385"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-427520",
+      "steam-8930",
+      "steam-294100",
+      "steam-1066780",
+      "yandex-457466"
+     ],
+     "1": [
+      "yandex-457466",
+      "steam-1066780",
+      "steam-427520",
+      "steam-294100",
+      "yandex-523385"
+     ],
+     "2": [
+      "yandex-457466",
+      "steam-427520",
+      "steam-1066780",
+      "steam-294100",
+      "yandex-523385"
+     ],
+     "4": [
+      "steam-294100",
+      "yandex-457466",
+      "steam-1066780",
+      "steam-427520",
+      "yandex-523385"
+     ]
+    }
+   },
+   "quiet": {
+    "precision": 0.8,
+    "hit1": 1,
+    "ndcg": 0.8539316501572937,
+    "median_ms": 0.01721,
+    "p95_ms": 0.018,
+    "relevant_count": 6,
+    "top": [
+     "steam-753640",
+     "steam-638230",
+     "steam-1055540",
+     "yandex-235128",
+     "yandex-457466"
+    ],
+    "hits": [
+     "steam-753640",
+     "steam-638230",
+     "steam-1055540",
+     "yandex-457466"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-1055540",
+      "steam-638230",
+      "yandex-235128",
+      "steam-210970"
+     ],
+     "1": [
+      "steam-753640",
+      "steam-1055540",
+      "steam-638230",
+      "yandex-235128",
+      "steam-210970"
+     ],
+     "2": [
+      "steam-1055540",
+      "steam-753640",
+      "steam-638230",
+      "yandex-235128",
+      "steam-210970"
+     ],
+     "4": [
+      "steam-753640",
+      "steam-638230",
+      "steam-1055540",
+      "yandex-235128",
+      "yandex-457466"
+     ]
+    }
+   },
+   "two": {
+    "precision": 1.0,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.01706,
+    "p95_ms": 0.01733,
+    "relevant_count": 9,
+    "top": [
+     "yandex-194610",
+     "yandex-193807",
+     "steam-210970",
+     "steam-557600",
+     "yandex-96291"
+    ],
+    "hits": [
+     "yandex-194610",
+     "yandex-193807",
+     "steam-210970",
+     "steam-557600",
+     "yandex-96291"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "steam-557600",
+      "steam-210970",
+      "steam-736260",
+      "yandex-284341",
+      "steam-753640"
+     ],
+     "2": [
+      "steam-557600",
+      "steam-210970",
+      "steam-736260",
+      "yandex-284341",
+      "steam-753640"
+     ],
+     "4": [
+      "yandex-194610",
+      "yandex-193807",
+      "steam-210970",
+      "steam-557600",
+      "yandex-96291"
+     ]
+    }
+   },
+   "platform": {
+    "precision": 0.8,
+    "hit1": 1,
+    "ndcg": 0.8687949224876582,
+    "median_ms": 0.01717,
+    "p95_ms": 0.01733,
+    "relevant_count": 5,
+    "top": [
+     "steam-387290",
+     "steam-268910",
+     "yandex-263344",
+     "steam-774361",
+     "steam-1055540"
+    ],
+    "hits": [
+     "steam-387290",
+     "steam-268910",
+     "yandex-263344",
+     "steam-774361"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-268910",
+      "steam-387290",
+      "yandex-263344",
+      "steam-588650",
+      "steam-1055540"
+     ],
+     "1": [
+      "steam-387290",
+      "yandex-263344",
+      "steam-268910",
+      "steam-1055540",
+      "steam-588650"
+     ],
+     "2": [
+      "steam-387290",
+      "yandex-263344",
+      "steam-268910",
+      "steam-1055540",
+      "steam-588650"
+     ],
+     "4": [
+      "steam-387290",
+      "steam-268910",
+      "yandex-263344",
+      "steam-774361",
+      "steam-1055540"
+     ]
+    }
+   },
+   "tactics": {
+    "precision": 0.6,
+    "hit1": 1,
+    "ndcg": 0.7227265726449519,
+    "median_ms": 0.017,
+    "p95_ms": 0.02117,
+    "relevant_count": 5,
+    "top": [
+     "yandex-523385",
+     "steam-8930",
+     "steam-294100",
+     "steam-753640",
+     "yandex-235128"
+    ],
+    "hits": [
+     "yandex-523385",
+     "steam-8930",
+     "steam-294100"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "yandex-523385",
+      "steam-294100",
+      "steam-8930",
+      "steam-1066780",
+      "steam-427520"
+     ],
+     "2": [
+      "yandex-523385",
+      "steam-294100",
+      "steam-8930",
+      "steam-427520",
+      "steam-1066780"
+     ],
+     "4": [
+      "yandex-523385",
+      "steam-8930",
+      "steam-294100",
+      "steam-753640",
+      "yandex-235128"
+     ]
+    }
+   },
+   "change": {
+    "precision": 1.0,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.01708,
+    "p95_ms": 0.01729,
+    "relevant_count": 7,
+    "top": [
+     "steam-588650",
+     "steam-257850",
+     "steam-268910",
+     "steam-774361",
+     "steam-387290"
+    ],
+    "hits": [
+     "steam-588650",
+     "steam-257850",
+     "steam-268910",
+     "steam-774361",
+     "steam-387290"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-8930",
+      "steam-294100",
+      "yandex-523385",
+      "steam-427520",
+      "steam-1066780"
+     ],
+     "1": [
+      "steam-588650",
+      "steam-257850",
+      "steam-774361",
+      "yandex-182594",
+      "steam-8930"
+     ],
+     "2": [
+      "steam-588650",
+      "steam-774361",
+      "steam-257850",
+      "yandex-182594",
+      "steam-268910"
+     ],
+     "4": [
+      "steam-588650",
+      "steam-257850",
+      "steam-268910",
+      "steam-774361",
+      "steam-387290"
+     ]
+    }
+   },
+   "driving": {
+    "precision": 0.6,
+    "hit1": 0,
+    "ndcg": 0.5143371794949736,
+    "median_ms": 0.01725,
+    "p95_ms": 0.01821,
+    "relevant_count": 4,
+    "top": [
+     "yandex-457466",
+     "steam-427520",
+     "steam-1066780",
+     "yandex-441069",
+     "yandex-194610"
+    ],
+    "hits": [
+     "steam-1066780",
+     "yandex-441069",
+     "yandex-194610"
+    ],
+    "top_by_steps": {
+     "0": [
+      "yandex-194610",
+      "yandex-441069",
+      "yandex-96291",
+      "yandex-193807",
+      "steam-753640"
+     ],
+     "1": [
+      "steam-427520",
+      "yandex-457466",
+      "steam-1066780",
+      "yandex-441069",
+      "yandex-194610"
+     ],
+     "2": [
+      "steam-427520",
+      "steam-1066780",
+      "yandex-457466",
+      "yandex-441069",
+      "yandex-194610"
+     ],
+     "4": [
+      "yandex-457466",
+      "steam-427520",
+      "steam-1066780",
+      "yandex-441069",
+      "yandex-194610"
+     ]
+    }
+   }
+  },
+  "precision_by_steps": {
+   "0": 0.56,
+   "1": 0.82,
+   "2": 0.84,
+   "4": 0.84
+  }
+ },
+ "bge_ru+meta": {
+  "precision": 0.88,
+  "hit1": 0.9,
+  "ndcg": 0.912,
+  "median_ms": 0.05242,
+  "p95_ms": 0.05738,
+  "profiles": {
+   "action": {
+    "precision": 1.0,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.0526,
+    "p95_ms": 0.0595,
+    "relevant_count": 6,
+    "top": [
+     "steam-588650",
+     "steam-268910",
+     "steam-774361",
+     "steam-387290",
+     "yandex-182594"
+    ],
+    "hits": [
+     "steam-588650",
+     "steam-268910",
+     "steam-774361",
+     "steam-387290",
+     "yandex-182594"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "steam-588650",
+      "steam-257850",
+      "steam-774361",
+      "yandex-182594",
+      "steam-268910"
+     ],
+     "2": [
+      "steam-588650",
+      "steam-257850",
+      "steam-774361",
+      "yandex-182594",
+      "steam-268910"
+     ],
+     "4": [
+      "steam-588650",
+      "steam-268910",
+      "steam-774361",
+      "steam-387290",
+      "yandex-182594"
+     ]
+    }
+   },
+   "puzzle": {
+    "precision": 0.8,
+    "hit1": 1,
+    "ndcg": 0.8687949224876582,
+    "median_ms": 0.05229,
+    "p95_ms": 0.05833,
+    "relevant_count": 6,
+    "top": [
+     "steam-557600",
+     "steam-210970",
+     "steam-736260",
+     "yandex-284341",
+     "yandex-523385"
+    ],
+    "hits": [
+     "steam-557600",
+     "steam-210970",
+     "steam-736260",
+     "yandex-284341"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-210970",
+      "steam-736260",
+      "steam-557600",
+      "yandex-284341",
+      "steam-753640"
+     ],
+     "1": [
+      "steam-557600",
+      "steam-210970",
+      "steam-736260",
+      "yandex-284341",
+      "steam-753640"
+     ],
+     "2": [
+      "steam-557600",
+      "steam-210970",
+      "yandex-284341",
+      "steam-736260",
+      "steam-753640"
+     ],
+     "4": [
+      "steam-557600",
+      "steam-210970",
+      "steam-736260",
+      "yandex-284341",
+      "yandex-523385"
+     ]
+    }
+   },
+   "racing": {
+    "precision": 0.8,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.0526,
+    "p95_ms": 0.05796,
+    "relevant_count": 4,
+    "top": [
+     "yandex-194610",
+     "yandex-193807",
+     "yandex-441069",
+     "yandex-96291",
+     "yandex-457466"
+    ],
+    "hits": [
+     "yandex-194610",
+     "yandex-193807",
+     "yandex-441069",
+     "yandex-96291"
+    ],
+    "top_by_steps": {
+     "0": [
+      "yandex-194610",
+      "yandex-441069",
+      "yandex-96291",
+      "yandex-193807",
+      "steam-753640"
+     ],
+     "1": [
+      "yandex-194610",
+      "yandex-193807",
+      "yandex-441069",
+      "yandex-96291",
+      "steam-427520"
+     ],
+     "2": [
+      "yandex-194610",
+      "yandex-193807",
+      "yandex-441069",
+      "yandex-96291",
+      "yandex-457466"
+     ],
+     "4": [
+      "yandex-194610",
+      "yandex-193807",
+      "yandex-441069",
+      "yandex-96291",
+      "yandex-457466"
+     ]
+    }
+   },
+   "management": {
+    "precision": 1.0,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.05212,
+    "p95_ms": 0.05738,
+    "relevant_count": 6,
+    "top": [
+     "yandex-457466",
+     "yandex-523385",
+     "steam-294100",
+     "steam-8930",
+     "steam-427520"
+    ],
+    "hits": [
+     "yandex-457466",
+     "yandex-523385",
+     "steam-294100",
+     "steam-8930",
+     "steam-427520"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-427520",
+      "steam-8930",
+      "steam-294100",
+      "steam-1066780",
+      "yandex-457466"
+     ],
+     "1": [
+      "yandex-457466",
+      "steam-427520",
+      "steam-1066780",
+      "steam-294100",
+      "steam-8930"
+     ],
+     "2": [
+      "yandex-457466",
+      "steam-427520",
+      "steam-1066780",
+      "steam-294100",
+      "steam-8930"
+     ],
+     "4": [
+      "yandex-457466",
+      "yandex-523385",
+      "steam-294100",
+      "steam-8930",
+      "steam-427520"
+     ]
+    }
+   },
+   "quiet": {
+    "precision": 0.8,
+    "hit1": 1,
+    "ndcg": 0.8539316501572937,
+    "median_ms": 0.05244,
+    "p95_ms": 0.05654,
+    "relevant_count": 6,
+    "top": [
+     "steam-753640",
+     "steam-638230",
+     "steam-1055540",
+     "yandex-235128",
+     "yandex-457466"
+    ],
+    "hits": [
+     "steam-753640",
+     "steam-638230",
+     "steam-1055540",
+     "yandex-457466"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-1055540",
+      "steam-638230",
+      "yandex-235128",
+      "steam-210970"
+     ],
+     "1": [
+      "steam-753640",
+      "steam-638230",
+      "steam-1055540",
+      "yandex-235128",
+      "steam-210970"
+     ],
+     "2": [
+      "steam-753640",
+      "steam-638230",
+      "steam-1055540",
+      "yandex-235128",
+      "steam-210970"
+     ],
+     "4": [
+      "steam-753640",
+      "steam-638230",
+      "steam-1055540",
+      "yandex-235128",
+      "yandex-457466"
+     ]
+    }
+   },
+   "two": {
+    "precision": 1.0,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.05229,
+    "p95_ms": 0.05783,
+    "relevant_count": 9,
+    "top": [
+     "yandex-194610",
+     "steam-557600",
+     "steam-210970",
+     "yandex-193807",
+     "steam-736260"
+    ],
+    "hits": [
+     "yandex-194610",
+     "steam-557600",
+     "steam-210970",
+     "yandex-193807",
+     "steam-736260"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "steam-557600",
+      "steam-210970",
+      "steam-736260",
+      "yandex-284341",
+      "steam-753640"
+     ],
+     "2": [
+      "steam-557600",
+      "steam-210970",
+      "steam-736260",
+      "yandex-284341",
+      "steam-753640"
+     ],
+     "4": [
+      "yandex-194610",
+      "steam-557600",
+      "steam-210970",
+      "yandex-193807",
+      "steam-736260"
+     ]
+    }
+   },
+   "platform": {
+    "precision": 1.0,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.0526,
+    "p95_ms": 0.05779,
+    "relevant_count": 5,
+    "top": [
+     "steam-387290",
+     "steam-268910",
+     "yandex-263344",
+     "steam-774361",
+     "steam-588650"
+    ],
+    "hits": [
+     "steam-387290",
+     "steam-268910",
+     "yandex-263344",
+     "steam-774361",
+     "steam-588650"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-268910",
+      "steam-387290",
+      "yandex-263344",
+      "steam-588650",
+      "steam-1055540"
+     ],
+     "1": [
+      "steam-387290",
+      "yandex-263344",
+      "steam-268910",
+      "steam-1055540",
+      "steam-774361"
+     ],
+     "2": [
+      "steam-387290",
+      "yandex-263344",
+      "steam-268910",
+      "steam-1055540",
+      "steam-774361"
+     ],
+     "4": [
+      "steam-387290",
+      "steam-268910",
+      "yandex-263344",
+      "steam-774361",
+      "steam-588650"
+     ]
+    }
+   },
+   "tactics": {
+    "precision": 1.0,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.0521,
+    "p95_ms": 0.05608,
+    "relevant_count": 5,
+    "top": [
+     "yandex-523385",
+     "steam-8930",
+     "steam-294100",
+     "yandex-284341",
+     "steam-736260"
+    ],
+    "hits": [
+     "yandex-523385",
+     "steam-8930",
+     "steam-294100",
+     "yandex-284341",
+     "steam-736260"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "yandex-523385",
+      "steam-294100",
+      "steam-8930",
+      "steam-1066780",
+      "steam-427520"
+     ],
+     "2": [
+      "yandex-523385",
+      "steam-294100",
+      "steam-8930",
+      "steam-1066780",
+      "steam-427520"
+     ],
+     "4": [
+      "yandex-523385",
+      "steam-8930",
+      "steam-294100",
+      "yandex-284341",
+      "steam-736260"
+     ]
+    }
+   },
+   "change": {
+    "precision": 1.0,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.05271,
+    "p95_ms": 0.05725,
+    "relevant_count": 7,
+    "top": [
+     "steam-588650",
+     "steam-387290",
+     "steam-257850",
+     "steam-774361",
+     "yandex-182594"
+    ],
+    "hits": [
+     "steam-588650",
+     "steam-387290",
+     "steam-257850",
+     "steam-774361",
+     "yandex-182594"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-8930",
+      "steam-294100",
+      "yandex-523385",
+      "steam-427520",
+      "steam-1066780"
+     ],
+     "1": [
+      "steam-588650",
+      "steam-257850",
+      "steam-774361",
+      "yandex-182594",
+      "yandex-523385"
+     ],
+     "2": [
+      "steam-588650",
+      "steam-257850",
+      "steam-774361",
+      "yandex-182594",
+      "steam-268910"
+     ],
+     "4": [
+      "steam-588650",
+      "steam-387290",
+      "steam-257850",
+      "steam-774361",
+      "yandex-182594"
+     ]
+    }
+   },
+   "driving": {
+    "precision": 0.4,
+    "hit1": 0,
+    "ndcg": 0.3973220069685352,
+    "median_ms": 0.05208,
+    "p95_ms": 0.05513,
+    "relevant_count": 4,
+    "top": [
+     "yandex-457466",
+     "steam-1066780",
+     "steam-427520",
+     "steam-294100",
+     "yandex-441069"
+    ],
+    "hits": [
+     "steam-1066780",
+     "yandex-441069"
+    ],
+    "top_by_steps": {
+     "0": [
+      "yandex-194610",
+      "yandex-441069",
+      "yandex-96291",
+      "yandex-193807",
+      "steam-753640"
+     ],
+     "1": [
+      "steam-1066780",
+      "steam-427520",
+      "yandex-457466",
+      "yandex-441069",
+      "yandex-194610"
+     ],
+     "2": [
+      "steam-1066780",
+      "steam-427520",
+      "yandex-457466",
+      "yandex-441069",
+      "steam-294100"
+     ],
+     "4": [
+      "yandex-457466",
+      "steam-1066780",
+      "steam-427520",
+      "steam-294100",
+      "yandex-441069"
+     ]
+    }
+   }
+  },
+  "precision_by_steps": {
+   "0": 0.56,
+   "1": 0.82,
+   "2": 0.82,
+   "4": 0.88
+  }
+ },
+ "e5_ru+meta": {
+  "precision": 0.86,
+  "hit1": 0.9,
+  "ndcg": 0.90037,
+  "median_ms": 0.05242,
+  "p95_ms": 0.05846,
+  "profiles": {
+   "action": {
+    "precision": 1.0,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.05227,
+    "p95_ms": 0.06,
+    "relevant_count": 6,
+    "top": [
+     "steam-588650",
+     "steam-268910",
+     "steam-387290",
+     "steam-774361",
+     "yandex-182594"
+    ],
+    "hits": [
+     "steam-588650",
+     "steam-268910",
+     "steam-387290",
+     "steam-774361",
+     "yandex-182594"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "steam-588650",
+      "steam-774361",
+      "steam-257850",
+      "yandex-182594",
+      "steam-268910"
+     ],
+     "2": [
+      "steam-588650",
+      "steam-774361",
+      "steam-257850",
+      "yandex-182594",
+      "steam-268910"
+     ],
+     "4": [
+      "steam-588650",
+      "steam-268910",
+      "steam-387290",
+      "steam-774361",
+      "yandex-182594"
+     ]
+    }
+   },
+   "puzzle": {
+    "precision": 0.8,
+    "hit1": 1,
+    "ndcg": 0.8687949224876582,
+    "median_ms": 0.05223,
+    "p95_ms": 0.05733,
+    "relevant_count": 6,
+    "top": [
+     "steam-557600",
+     "steam-210970",
+     "steam-736260",
+     "yandex-284341",
+     "yandex-523385"
+    ],
+    "hits": [
+     "steam-557600",
+     "steam-210970",
+     "steam-736260",
+     "yandex-284341"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-210970",
+      "steam-736260",
+      "steam-557600",
+      "yandex-284341",
+      "steam-753640"
+     ],
+     "1": [
+      "steam-557600",
+      "steam-210970",
+      "steam-736260",
+      "yandex-284341",
+      "yandex-235128"
+     ],
+     "2": [
+      "steam-557600",
+      "steam-210970",
+      "steam-736260",
+      "yandex-284341",
+      "yandex-235128"
+     ],
+     "4": [
+      "steam-557600",
+      "steam-210970",
+      "steam-736260",
+      "yandex-284341",
+      "yandex-523385"
+     ]
+    }
+   },
+   "racing": {
+    "precision": 0.8,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.05283,
+    "p95_ms": 0.06046,
+    "relevant_count": 4,
+    "top": [
+     "yandex-194610",
+     "yandex-193807",
+     "yandex-96291",
+     "yandex-441069",
+     "steam-1066780"
+    ],
+    "hits": [
+     "yandex-194610",
+     "yandex-193807",
+     "yandex-96291",
+     "yandex-441069"
+    ],
+    "top_by_steps": {
+     "0": [
+      "yandex-194610",
+      "yandex-441069",
+      "yandex-96291",
+      "yandex-193807",
+      "steam-753640"
+     ],
+     "1": [
+      "yandex-194610",
+      "yandex-193807",
+      "yandex-96291",
+      "yandex-441069",
+      "steam-1066780"
+     ],
+     "2": [
+      "yandex-194610",
+      "yandex-193807",
+      "yandex-96291",
+      "yandex-441069",
+      "yandex-457466"
+     ],
+     "4": [
+      "yandex-194610",
+      "yandex-193807",
+      "yandex-96291",
+      "yandex-441069",
+      "steam-1066780"
+     ]
+    }
+   },
+   "management": {
+    "precision": 1.0,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.05208,
+    "p95_ms": 0.05742,
+    "relevant_count": 6,
+    "top": [
+     "yandex-457466",
+     "yandex-523385",
+     "steam-427520",
+     "steam-8930",
+     "steam-294100"
+    ],
+    "hits": [
+     "yandex-457466",
+     "yandex-523385",
+     "steam-427520",
+     "steam-8930",
+     "steam-294100"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-427520",
+      "steam-8930",
+      "steam-294100",
+      "steam-1066780",
+      "yandex-457466"
+     ],
+     "1": [
+      "yandex-457466",
+      "steam-427520",
+      "steam-1066780",
+      "steam-294100",
+      "steam-8930"
+     ],
+     "2": [
+      "yandex-457466",
+      "steam-427520",
+      "steam-1066780",
+      "steam-294100",
+      "steam-8930"
+     ],
+     "4": [
+      "yandex-457466",
+      "yandex-523385",
+      "steam-427520",
+      "steam-8930",
+      "steam-294100"
+     ]
+    }
+   },
+   "quiet": {
+    "precision": 0.8,
+    "hit1": 1,
+    "ndcg": 0.8687949224876582,
+    "median_ms": 0.0524,
+    "p95_ms": 0.05862,
+    "relevant_count": 6,
+    "top": [
+     "steam-753640",
+     "steam-638230",
+     "steam-1055540",
+     "yandex-457466",
+     "yandex-235128"
+    ],
+    "hits": [
+     "steam-753640",
+     "steam-638230",
+     "steam-1055540",
+     "yandex-457466"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-1055540",
+      "steam-638230",
+      "yandex-235128",
+      "steam-210970"
+     ],
+     "1": [
+      "steam-1055540",
+      "steam-753640",
+      "steam-638230",
+      "yandex-235128",
+      "steam-210970"
+     ],
+     "2": [
+      "steam-1055540",
+      "steam-638230",
+      "steam-753640",
+      "yandex-235128",
+      "steam-210970"
+     ],
+     "4": [
+      "steam-753640",
+      "steam-638230",
+      "steam-1055540",
+      "yandex-457466",
+      "yandex-235128"
+     ]
+    }
+   },
+   "two": {
+    "precision": 1.0,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.05279,
+    "p95_ms": 0.05596,
+    "relevant_count": 9,
+    "top": [
+     "yandex-194610",
+     "yandex-193807",
+     "steam-557600",
+     "steam-210970",
+     "yandex-96291"
+    ],
+    "hits": [
+     "yandex-194610",
+     "yandex-193807",
+     "steam-557600",
+     "steam-210970",
+     "yandex-96291"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "steam-557600",
+      "steam-210970",
+      "steam-736260",
+      "yandex-284341",
+      "yandex-235128"
+     ],
+     "2": [
+      "steam-557600",
+      "steam-210970",
+      "steam-736260",
+      "yandex-284341",
+      "yandex-235128"
+     ],
+     "4": [
+      "yandex-194610",
+      "yandex-193807",
+      "steam-557600",
+      "steam-210970",
+      "yandex-96291"
+     ]
+    }
+   },
+   "platform": {
+    "precision": 1.0,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.05254,
+    "p95_ms": 0.05317,
+    "relevant_count": 5,
+    "top": [
+     "steam-387290",
+     "steam-268910",
+     "yandex-263344",
+     "steam-774361",
+     "steam-588650"
+    ],
+    "hits": [
+     "steam-387290",
+     "steam-268910",
+     "yandex-263344",
+     "steam-774361",
+     "steam-588650"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-268910",
+      "steam-387290",
+      "yandex-263344",
+      "steam-588650",
+      "steam-1055540"
+     ],
+     "1": [
+      "steam-387290",
+      "yandex-263344",
+      "steam-268910",
+      "steam-1055540",
+      "steam-774361"
+     ],
+     "2": [
+      "steam-387290",
+      "yandex-263344",
+      "steam-268910",
+      "steam-1055540",
+      "steam-774361"
+     ],
+     "4": [
+      "steam-387290",
+      "steam-268910",
+      "yandex-263344",
+      "steam-774361",
+      "steam-588650"
+     ]
+    }
+   },
+   "tactics": {
+    "precision": 0.8,
+    "hit1": 1,
+    "ndcg": 0.8687949224876582,
+    "median_ms": 0.05212,
+    "p95_ms": 0.05625,
+    "relevant_count": 5,
+    "top": [
+     "yandex-523385",
+     "steam-8930",
+     "steam-294100",
+     "yandex-284341",
+     "yandex-193807"
+    ],
+    "hits": [
+     "yandex-523385",
+     "steam-8930",
+     "steam-294100",
+     "yandex-284341"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "yandex-523385",
+      "steam-8930",
+      "steam-294100",
+      "steam-1066780",
+      "steam-427520"
+     ],
+     "2": [
+      "yandex-523385",
+      "steam-8930",
+      "steam-294100",
+      "steam-1066780",
+      "steam-427520"
+     ],
+     "4": [
+      "yandex-523385",
+      "steam-8930",
+      "steam-294100",
+      "yandex-284341",
+      "yandex-193807"
+     ]
+    }
+   },
+   "change": {
+    "precision": 1.0,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.05252,
+    "p95_ms": 0.05642,
+    "relevant_count": 7,
+    "top": [
+     "steam-588650",
+     "steam-387290",
+     "steam-774361",
+     "steam-257850",
+     "yandex-263344"
+    ],
+    "hits": [
+     "steam-588650",
+     "steam-387290",
+     "steam-774361",
+     "steam-257850",
+     "yandex-263344"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-8930",
+      "steam-294100",
+      "yandex-523385",
+      "steam-427520",
+      "steam-1066780"
+     ],
+     "1": [
+      "steam-588650",
+      "steam-774361",
+      "steam-257850",
+      "yandex-182594",
+      "yandex-523385"
+     ],
+     "2": [
+      "steam-588650",
+      "steam-774361",
+      "steam-257850",
+      "yandex-182594",
+      "steam-268910"
+     ],
+     "4": [
+      "steam-588650",
+      "steam-387290",
+      "steam-774361",
+      "steam-257850",
+      "yandex-263344"
+     ]
+    }
+   },
+   "driving": {
+    "precision": 0.4,
+    "hit1": 0,
+    "ndcg": 0.3973220069685352,
+    "median_ms": 0.05258,
+    "p95_ms": 0.05667,
+    "relevant_count": 4,
+    "top": [
+     "yandex-457466",
+     "steam-1066780",
+     "steam-427520",
+     "steam-294100",
+     "yandex-441069"
+    ],
+    "hits": [
+     "steam-1066780",
+     "yandex-441069"
+    ],
+    "top_by_steps": {
+     "0": [
+      "yandex-194610",
+      "yandex-441069",
+      "yandex-96291",
+      "yandex-193807",
+      "steam-753640"
+     ],
+     "1": [
+      "steam-1066780",
+      "yandex-457466",
+      "steam-427520",
+      "yandex-194610",
+      "yandex-441069"
+     ],
+     "2": [
+      "steam-1066780",
+      "yandex-457466",
+      "steam-427520",
+      "yandex-441069",
+      "yandex-194610"
+     ],
+     "4": [
+      "yandex-457466",
+      "steam-1066780",
+      "steam-427520",
+      "steam-294100",
+      "yandex-441069"
+     ]
+    }
+   }
+  },
+  "precision_by_steps": {
+   "0": 0.56,
+   "1": 0.84,
+   "2": 0.86,
+   "4": 0.86
+  }
+ },
+ "clip+meta": {
+  "precision": 0.84,
+  "hit1": 1.0,
+  "ndcg": 0.9004,
+  "median_ms": 0.06617,
+  "p95_ms": 0.07162,
+  "profiles": {
+   "action": {
+    "precision": 1.0,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.06667,
+    "p95_ms": 0.0735,
+    "relevant_count": 6,
+    "top": [
+     "steam-588650",
+     "steam-774361",
+     "steam-387290",
+     "yandex-182594",
+     "steam-268910"
+    ],
+    "hits": [
+     "steam-588650",
+     "steam-774361",
+     "steam-387290",
+     "yandex-182594",
+     "steam-268910"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "steam-588650",
+      "steam-774361",
+      "yandex-182594",
+      "steam-257850",
+      "steam-294100"
+     ],
+     "2": [
+      "steam-588650",
+      "steam-774361",
+      "yandex-182594",
+      "steam-257850",
+      "steam-294100"
+     ],
+     "4": [
+      "steam-588650",
+      "steam-774361",
+      "steam-387290",
+      "yandex-182594",
+      "steam-268910"
+     ]
+    }
+   },
+   "puzzle": {
+    "precision": 0.8,
+    "hit1": 1,
+    "ndcg": 0.8687949224876582,
+    "median_ms": 0.06675,
+    "p95_ms": 0.07254,
+    "relevant_count": 6,
+    "top": [
+     "steam-557600",
+     "steam-210970",
+     "steam-736260",
+     "yandex-284341",
+     "yandex-523385"
+    ],
+    "hits": [
+     "steam-557600",
+     "steam-210970",
+     "steam-736260",
+     "yandex-284341"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-210970",
+      "steam-736260",
+      "steam-557600",
+      "yandex-284341",
+      "steam-753640"
+     ],
+     "1": [
+      "steam-557600",
+      "steam-210970",
+      "steam-736260",
+      "yandex-284341",
+      "steam-753640"
+     ],
+     "2": [
+      "steam-557600",
+      "steam-210970",
+      "steam-736260",
+      "yandex-284341",
+      "steam-753640"
+     ],
+     "4": [
+      "steam-557600",
+      "steam-210970",
+      "steam-736260",
+      "yandex-284341",
+      "yandex-523385"
+     ]
+    }
+   },
+   "racing": {
+    "precision": 0.8,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.06625,
+    "p95_ms": 0.06979,
+    "relevant_count": 4,
+    "top": [
+     "yandex-194610",
+     "yandex-193807",
+     "yandex-441069",
+     "yandex-96291",
+     "steam-1066780"
+    ],
+    "hits": [
+     "yandex-194610",
+     "yandex-193807",
+     "yandex-441069",
+     "yandex-96291"
+    ],
+    "top_by_steps": {
+     "0": [
+      "yandex-194610",
+      "yandex-441069",
+      "yandex-96291",
+      "yandex-193807",
+      "steam-753640"
+     ],
+     "1": [
+      "yandex-194610",
+      "yandex-193807",
+      "yandex-441069",
+      "yandex-96291",
+      "steam-1055540"
+     ],
+     "2": [
+      "yandex-194610",
+      "yandex-193807",
+      "yandex-441069",
+      "yandex-96291",
+      "steam-1055540"
+     ],
+     "4": [
+      "yandex-194610",
+      "yandex-193807",
+      "yandex-441069",
+      "yandex-96291",
+      "steam-1066780"
+     ]
+    }
+   },
+   "management": {
+    "precision": 1.0,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.06563,
+    "p95_ms": 0.07117,
+    "relevant_count": 6,
+    "top": [
+     "yandex-457466",
+     "yandex-523385",
+     "steam-294100",
+     "steam-427520",
+     "steam-8930"
+    ],
+    "hits": [
+     "yandex-457466",
+     "yandex-523385",
+     "steam-294100",
+     "steam-427520",
+     "steam-8930"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-427520",
+      "steam-8930",
+      "steam-294100",
+      "steam-1066780",
+      "yandex-457466"
+     ],
+     "1": [
+      "yandex-457466",
+      "steam-427520",
+      "steam-1066780",
+      "steam-294100",
+      "yandex-523385"
+     ],
+     "2": [
+      "yandex-457466",
+      "steam-427520",
+      "steam-1066780",
+      "steam-294100",
+      "yandex-523385"
+     ],
+     "4": [
+      "yandex-457466",
+      "yandex-523385",
+      "steam-294100",
+      "steam-427520",
+      "steam-8930"
+     ]
+    }
+   },
+   "quiet": {
+    "precision": 0.8,
+    "hit1": 1,
+    "ndcg": 0.8539316501572937,
+    "median_ms": 0.06619,
+    "p95_ms": 0.07279,
+    "relevant_count": 6,
+    "top": [
+     "steam-753640",
+     "steam-638230",
+     "steam-1055540",
+     "yandex-235128",
+     "yandex-457466"
+    ],
+    "hits": [
+     "steam-753640",
+     "steam-638230",
+     "steam-1055540",
+     "yandex-457466"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-1055540",
+      "steam-638230",
+      "yandex-235128",
+      "steam-210970"
+     ],
+     "1": [
+      "steam-753640",
+      "steam-638230",
+      "steam-1055540",
+      "yandex-235128",
+      "steam-210970"
+     ],
+     "2": [
+      "steam-753640",
+      "steam-638230",
+      "steam-1055540",
+      "yandex-235128",
+      "steam-210970"
+     ],
+     "4": [
+      "steam-753640",
+      "steam-638230",
+      "steam-1055540",
+      "yandex-235128",
+      "yandex-457466"
+     ]
+    }
+   },
+   "two": {
+    "precision": 1.0,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.06673,
+    "p95_ms": 0.06725,
+    "relevant_count": 9,
+    "top": [
+     "yandex-194610",
+     "steam-557600",
+     "yandex-193807",
+     "steam-210970",
+     "yandex-441069"
+    ],
+    "hits": [
+     "yandex-194610",
+     "steam-557600",
+     "yandex-193807",
+     "steam-210970",
+     "yandex-441069"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "steam-557600",
+      "steam-210970",
+      "steam-736260",
+      "yandex-284341",
+      "steam-753640"
+     ],
+     "2": [
+      "steam-557600",
+      "steam-210970",
+      "steam-736260",
+      "yandex-284341",
+      "steam-753640"
+     ],
+     "4": [
+      "yandex-194610",
+      "steam-557600",
+      "yandex-193807",
+      "steam-210970",
+      "yandex-441069"
+     ]
+    }
+   },
+   "platform": {
+    "precision": 1.0,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.06623,
+    "p95_ms": 0.06896,
+    "relevant_count": 5,
+    "top": [
+     "steam-387290",
+     "steam-268910",
+     "yandex-263344",
+     "steam-774361",
+     "steam-588650"
+    ],
+    "hits": [
+     "steam-387290",
+     "steam-268910",
+     "yandex-263344",
+     "steam-774361",
+     "steam-588650"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-268910",
+      "steam-387290",
+      "yandex-263344",
+      "steam-588650",
+      "steam-1055540"
+     ],
+     "1": [
+      "steam-387290",
+      "yandex-263344",
+      "steam-268910",
+      "steam-1055540",
+      "steam-588650"
+     ],
+     "2": [
+      "steam-387290",
+      "yandex-263344",
+      "steam-268910",
+      "steam-1055540",
+      "steam-588650"
+     ],
+     "4": [
+      "steam-387290",
+      "steam-268910",
+      "yandex-263344",
+      "steam-774361",
+      "steam-588650"
+     ]
+    }
+   },
+   "tactics": {
+    "precision": 0.6,
+    "hit1": 1,
+    "ndcg": 0.7227265726449519,
+    "median_ms": 0.06129,
+    "p95_ms": 0.06838,
+    "relevant_count": 5,
+    "top": [
+     "yandex-523385",
+     "steam-294100",
+     "steam-8930",
+     "steam-753640",
+     "steam-588650"
+    ],
+    "hits": [
+     "yandex-523385",
+     "steam-294100",
+     "steam-8930"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "steam-294100",
+      "yandex-523385",
+      "steam-8930",
+      "steam-427520",
+      "steam-753640"
+     ],
+     "2": [
+      "yandex-523385",
+      "steam-294100",
+      "steam-8930",
+      "steam-427520",
+      "steam-753640"
+     ],
+     "4": [
+      "yandex-523385",
+      "steam-294100",
+      "steam-8930",
+      "steam-753640",
+      "steam-588650"
+     ]
+    }
+   },
+   "change": {
+    "precision": 1.0,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.06112,
+    "p95_ms": 0.06846,
+    "relevant_count": 7,
+    "top": [
+     "steam-588650",
+     "steam-387290",
+     "steam-774361",
+     "yandex-182594",
+     "yandex-263344"
+    ],
+    "hits": [
+     "steam-588650",
+     "steam-387290",
+     "steam-774361",
+     "yandex-182594",
+     "yandex-263344"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-8930",
+      "steam-294100",
+      "yandex-523385",
+      "steam-427520",
+      "steam-1066780"
+     ],
+     "1": [
+      "steam-588650",
+      "steam-774361",
+      "yandex-182594",
+      "steam-257850",
+      "steam-294100"
+     ],
+     "2": [
+      "steam-588650",
+      "steam-774361",
+      "yandex-182594",
+      "steam-257850",
+      "steam-294100"
+     ],
+     "4": [
+      "steam-588650",
+      "steam-387290",
+      "steam-774361",
+      "yandex-182594",
+      "yandex-263344"
+     ]
+    }
+   },
+   "driving": {
+    "precision": 0.4,
+    "hit1": 1,
+    "ndcg": 0.5585075862632192,
+    "median_ms": 0.06167,
+    "p95_ms": 0.072,
+    "relevant_count": 4,
+    "top": [
+     "steam-1066780",
+     "yandex-457466",
+     "steam-427520",
+     "yandex-441069",
+     "steam-753640"
+    ],
+    "hits": [
+     "steam-1066780",
+     "yandex-441069"
+    ],
+    "top_by_steps": {
+     "0": [
+      "yandex-194610",
+      "yandex-441069",
+      "yandex-96291",
+      "yandex-193807",
+      "steam-753640"
+     ],
+     "1": [
+      "steam-1066780",
+      "yandex-441069",
+      "steam-427520",
+      "yandex-457466",
+      "yandex-194610"
+     ],
+     "2": [
+      "steam-1066780",
+      "steam-427520",
+      "yandex-457466",
+      "yandex-441069",
+      "yandex-194610"
+     ],
+     "4": [
+      "steam-1066780",
+      "yandex-457466",
+      "steam-427520",
+      "yandex-441069",
+      "steam-753640"
+     ]
+    }
+   }
+  },
+  "precision_by_steps": {
+   "0": 0.56,
+   "1": 0.8,
+   "2": 0.8,
+   "4": 0.84
+  }
+ },
+ "mix+meta": {
+  "precision": 0.84,
+  "hit1": 0.9,
+  "ndcg": 0.88599,
+  "median_ms": 0.06496,
+  "p95_ms": 0.07104,
+  "profiles": {
+   "action": {
+    "precision": 1.0,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.0619,
+    "p95_ms": 0.07225,
+    "relevant_count": 6,
+    "top": [
+     "steam-588650",
+     "steam-387290",
+     "steam-268910",
+     "steam-774361",
+     "yandex-182594"
+    ],
+    "hits": [
+     "steam-588650",
+     "steam-387290",
+     "steam-268910",
+     "steam-774361",
+     "yandex-182594"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "steam-588650",
+      "steam-774361",
+      "yandex-182594",
+      "steam-257850",
+      "steam-268910"
+     ],
+     "2": [
+      "steam-588650",
+      "steam-774361",
+      "yandex-182594",
+      "steam-257850",
+      "steam-268910"
+     ],
+     "4": [
+      "steam-588650",
+      "steam-387290",
+      "steam-268910",
+      "steam-774361",
+      "yandex-182594"
+     ]
+    }
+   },
+   "puzzle": {
+    "precision": 0.8,
+    "hit1": 1,
+    "ndcg": 0.8687949224876582,
+    "median_ms": 0.06096,
+    "p95_ms": 0.06975,
+    "relevant_count": 6,
+    "top": [
+     "steam-557600",
+     "steam-210970",
+     "steam-736260",
+     "yandex-284341",
+     "yandex-523385"
+    ],
+    "hits": [
+     "steam-557600",
+     "steam-210970",
+     "steam-736260",
+     "yandex-284341"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-210970",
+      "steam-736260",
+      "steam-557600",
+      "yandex-284341",
+      "steam-753640"
+     ],
+     "1": [
+      "steam-557600",
+      "steam-210970",
+      "steam-736260",
+      "yandex-284341",
+      "steam-753640"
+     ],
+     "2": [
+      "steam-557600",
+      "steam-210970",
+      "steam-736260",
+      "yandex-284341",
+      "steam-753640"
+     ],
+     "4": [
+      "steam-557600",
+      "steam-210970",
+      "steam-736260",
+      "yandex-284341",
+      "yandex-523385"
+     ]
+    }
+   },
+   "racing": {
+    "precision": 0.8,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.06535,
+    "p95_ms": 0.06921,
+    "relevant_count": 4,
+    "top": [
+     "yandex-194610",
+     "yandex-193807",
+     "yandex-441069",
+     "yandex-96291",
+     "steam-1066780"
+    ],
+    "hits": [
+     "yandex-194610",
+     "yandex-193807",
+     "yandex-441069",
+     "yandex-96291"
+    ],
+    "top_by_steps": {
+     "0": [
+      "yandex-194610",
+      "yandex-441069",
+      "yandex-96291",
+      "yandex-193807",
+      "steam-753640"
+     ],
+     "1": [
+      "yandex-194610",
+      "yandex-193807",
+      "yandex-441069",
+      "yandex-96291",
+      "steam-1066780"
+     ],
+     "2": [
+      "yandex-194610",
+      "yandex-193807",
+      "yandex-441069",
+      "yandex-96291",
+      "yandex-457466"
+     ],
+     "4": [
+      "yandex-194610",
+      "yandex-193807",
+      "yandex-441069",
+      "yandex-96291",
+      "steam-1066780"
+     ]
+    }
+   },
+   "management": {
+    "precision": 1.0,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.06479,
+    "p95_ms": 0.07083,
+    "relevant_count": 6,
+    "top": [
+     "yandex-457466",
+     "yandex-523385",
+     "steam-294100",
+     "steam-427520",
+     "steam-8930"
+    ],
+    "hits": [
+     "yandex-457466",
+     "yandex-523385",
+     "steam-294100",
+     "steam-427520",
+     "steam-8930"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-427520",
+      "steam-8930",
+      "steam-294100",
+      "steam-1066780",
+      "yandex-457466"
+     ],
+     "1": [
+      "yandex-457466",
+      "steam-427520",
+      "steam-1066780",
+      "steam-294100",
+      "yandex-523385"
+     ],
+     "2": [
+      "yandex-457466",
+      "steam-427520",
+      "steam-1066780",
+      "steam-294100",
+      "yandex-523385"
+     ],
+     "4": [
+      "yandex-457466",
+      "yandex-523385",
+      "steam-294100",
+      "steam-427520",
+      "steam-8930"
+     ]
+    }
+   },
+   "quiet": {
+    "precision": 0.8,
+    "hit1": 1,
+    "ndcg": 0.8539316501572937,
+    "median_ms": 0.06554,
+    "p95_ms": 0.07125,
+    "relevant_count": 6,
+    "top": [
+     "steam-753640",
+     "steam-638230",
+     "steam-1055540",
+     "yandex-235128",
+     "yandex-457466"
+    ],
+    "hits": [
+     "steam-753640",
+     "steam-638230",
+     "steam-1055540",
+     "yandex-457466"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-1055540",
+      "steam-638230",
+      "yandex-235128",
+      "steam-210970"
+     ],
+     "1": [
+      "steam-753640",
+      "steam-1055540",
+      "steam-638230",
+      "yandex-235128",
+      "steam-210970"
+     ],
+     "2": [
+      "steam-753640",
+      "steam-1055540",
+      "steam-638230",
+      "yandex-235128",
+      "steam-210970"
+     ],
+     "4": [
+      "steam-753640",
+      "steam-638230",
+      "steam-1055540",
+      "yandex-235128",
+      "yandex-457466"
+     ]
+    }
+   },
+   "two": {
+    "precision": 1.0,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.06554,
+    "p95_ms": 0.06875,
+    "relevant_count": 9,
+    "top": [
+     "yandex-194610",
+     "yandex-193807",
+     "steam-557600",
+     "steam-210970",
+     "yandex-441069"
+    ],
+    "hits": [
+     "yandex-194610",
+     "yandex-193807",
+     "steam-557600",
+     "steam-210970",
+     "yandex-441069"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "steam-557600",
+      "steam-210970",
+      "steam-736260",
+      "yandex-284341",
+      "steam-753640"
+     ],
+     "2": [
+      "steam-557600",
+      "steam-210970",
+      "steam-736260",
+      "yandex-284341",
+      "steam-753640"
+     ],
+     "4": [
+      "yandex-194610",
+      "yandex-193807",
+      "steam-557600",
+      "steam-210970",
+      "yandex-441069"
+     ]
+    }
+   },
+   "platform": {
+    "precision": 1.0,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.065,
+    "p95_ms": 0.07137,
+    "relevant_count": 5,
+    "top": [
+     "steam-387290",
+     "steam-268910",
+     "yandex-263344",
+     "steam-774361",
+     "steam-588650"
+    ],
+    "hits": [
+     "steam-387290",
+     "steam-268910",
+     "yandex-263344",
+     "steam-774361",
+     "steam-588650"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-268910",
+      "steam-387290",
+      "yandex-263344",
+      "steam-588650",
+      "steam-1055540"
+     ],
+     "1": [
+      "steam-387290",
+      "yandex-263344",
+      "steam-268910",
+      "steam-1055540",
+      "steam-588650"
+     ],
+     "2": [
+      "steam-387290",
+      "yandex-263344",
+      "steam-268910",
+      "steam-1055540",
+      "steam-588650"
+     ],
+     "4": [
+      "steam-387290",
+      "steam-268910",
+      "yandex-263344",
+      "steam-774361",
+      "steam-588650"
+     ]
+    }
+   },
+   "tactics": {
+    "precision": 0.6,
+    "hit1": 1,
+    "ndcg": 0.7227265726449519,
+    "median_ms": 0.06446,
+    "p95_ms": 0.07129,
+    "relevant_count": 5,
+    "top": [
+     "yandex-523385",
+     "steam-8930",
+     "steam-294100",
+     "steam-753640",
+     "steam-588650"
+    ],
+    "hits": [
+     "yandex-523385",
+     "steam-8930",
+     "steam-294100"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "yandex-523385",
+      "steam-294100",
+      "steam-8930",
+      "steam-427520",
+      "steam-1066780"
+     ],
+     "2": [
+      "yandex-523385",
+      "steam-294100",
+      "steam-8930",
+      "steam-427520",
+      "steam-1066780"
+     ],
+     "4": [
+      "yandex-523385",
+      "steam-8930",
+      "steam-294100",
+      "steam-753640",
+      "steam-588650"
+     ]
+    }
+   },
+   "change": {
+    "precision": 1.0,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.06485,
+    "p95_ms": 0.07079,
+    "relevant_count": 7,
+    "top": [
+     "steam-588650",
+     "steam-387290",
+     "steam-774361",
+     "yandex-182594",
+     "steam-257850"
+    ],
+    "hits": [
+     "steam-588650",
+     "steam-387290",
+     "steam-774361",
+     "yandex-182594",
+     "steam-257850"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-8930",
+      "steam-294100",
+      "yandex-523385",
+      "steam-427520",
+      "steam-1066780"
+     ],
+     "1": [
+      "steam-588650",
+      "steam-774361",
+      "yandex-182594",
+      "steam-257850",
+      "steam-294100"
+     ],
+     "2": [
+      "steam-588650",
+      "steam-774361",
+      "yandex-182594",
+      "steam-257850",
+      "steam-294100"
+     ],
+     "4": [
+      "steam-588650",
+      "steam-387290",
+      "steam-774361",
+      "yandex-182594",
+      "steam-257850"
+     ]
+    }
+   },
+   "driving": {
+    "precision": 0.4,
+    "hit1": 0,
+    "ndcg": 0.4144299250118475,
+    "median_ms": 0.0649,
+    "p95_ms": 0.07292,
+    "relevant_count": 4,
+    "top": [
+     "yandex-457466",
+     "steam-1066780",
+     "steam-427520",
+     "yandex-441069",
+     "steam-294100"
+    ],
+    "hits": [
+     "steam-1066780",
+     "yandex-441069"
+    ],
+    "top_by_steps": {
+     "0": [
+      "yandex-194610",
+      "yandex-441069",
+      "yandex-96291",
+      "yandex-193807",
+      "steam-753640"
+     ],
+     "1": [
+      "steam-1066780",
+      "yandex-457466",
+      "steam-427520",
+      "yandex-441069",
+      "yandex-194610"
+     ],
+     "2": [
+      "steam-1066780",
+      "yandex-457466",
+      "steam-427520",
+      "yandex-441069",
+      "yandex-194610"
+     ],
+     "4": [
+      "yandex-457466",
+      "steam-1066780",
+      "steam-427520",
+      "yandex-441069",
+      "steam-294100"
+     ]
+    }
+   }
+  },
+  "precision_by_steps": {
+   "0": 0.56,
+   "1": 0.82,
+   "2": 0.82,
+   "4": 0.84
+  }
+ },
+ "e5": {
+  "precision": 0.84,
+  "hit1": 0.9,
+  "ndcg": 0.8793,
+  "median_ms": 0.0175,
+  "p95_ms": 0.02104,
+  "profiles": {
+   "action": {
+    "precision": 0.8,
+    "hit1": 1,
+    "ndcg": 0.8687949224876582,
+    "median_ms": 0.01837,
+    "p95_ms": 0.03258,
+    "relevant_count": 6,
+    "top": [
+     "steam-588650",
+     "steam-774361",
+     "steam-268910",
+     "steam-387290",
+     "steam-557600"
+    ],
+    "hits": [
+     "steam-588650",
+     "steam-774361",
+     "steam-268910",
+     "steam-387290"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "steam-588650",
+      "steam-774361",
+      "steam-736260",
+      "steam-557600",
+      "steam-257850"
+     ],
+     "2": [
+      "steam-588650",
+      "steam-774361",
+      "steam-257850",
+      "steam-268910",
+      "steam-557600"
+     ],
+     "4": [
+      "steam-588650",
+      "steam-774361",
+      "steam-268910",
+      "steam-387290",
+      "steam-557600"
+     ]
+    }
+   },
+   "puzzle": {
+    "precision": 1.0,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.01713,
+    "p95_ms": 0.02088,
+    "relevant_count": 6,
+    "top": [
+     "steam-557600",
+     "steam-736260",
+     "steam-210970",
+     "yandex-284341",
+     "yandex-235128"
+    ],
+    "hits": [
+     "steam-557600",
+     "steam-736260",
+     "steam-210970",
+     "yandex-284341",
+     "yandex-235128"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-210970",
+      "steam-736260",
+      "steam-557600",
+      "yandex-284341",
+      "steam-753640"
+     ],
+     "1": [
+      "steam-557600",
+      "steam-736260",
+      "steam-210970",
+      "yandex-284341",
+      "yandex-235128"
+     ],
+     "2": [
+      "steam-557600",
+      "steam-210970",
+      "steam-736260",
+      "yandex-284341",
+      "yandex-235128"
+     ],
+     "4": [
+      "steam-557600",
+      "steam-736260",
+      "steam-210970",
+      "yandex-284341",
+      "yandex-235128"
+     ]
+    }
+   },
+   "racing": {
+    "precision": 0.8,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.01717,
+    "p95_ms": 0.02604,
+    "relevant_count": 4,
+    "top": [
+     "yandex-194610",
+     "yandex-193807",
+     "yandex-96291",
+     "yandex-441069",
+     "steam-1066780"
+    ],
+    "hits": [
+     "yandex-194610",
+     "yandex-193807",
+     "yandex-96291",
+     "yandex-441069"
+    ],
+    "top_by_steps": {
+     "0": [
+      "yandex-194610",
+      "yandex-441069",
+      "yandex-96291",
+      "yandex-193807",
+      "steam-753640"
+     ],
+     "1": [
+      "yandex-194610",
+      "yandex-193807",
+      "yandex-96291",
+      "yandex-441069",
+      "yandex-263344"
+     ],
+     "2": [
+      "yandex-194610",
+      "yandex-193807",
+      "yandex-96291",
+      "yandex-441069",
+      "yandex-263344"
+     ],
+     "4": [
+      "yandex-194610",
+      "yandex-193807",
+      "yandex-96291",
+      "yandex-441069",
+      "steam-1066780"
+     ]
+    }
+   },
+   "management": {
+    "precision": 1.0,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.01675,
+    "p95_ms": 0.01738,
+    "relevant_count": 6,
+    "top": [
+     "yandex-457466",
+     "steam-294100",
+     "steam-427520",
+     "steam-1066780",
+     "steam-8930"
+    ],
+    "hits": [
+     "yandex-457466",
+     "steam-294100",
+     "steam-427520",
+     "steam-1066780",
+     "steam-8930"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-427520",
+      "steam-8930",
+      "steam-294100",
+      "steam-1066780",
+      "yandex-457466"
+     ],
+     "1": [
+      "yandex-457466",
+      "steam-294100",
+      "steam-427520",
+      "steam-1066780",
+      "steam-8930"
+     ],
+     "2": [
+      "yandex-457466",
+      "steam-294100",
+      "steam-427520",
+      "steam-1066780",
+      "steam-8930"
+     ],
+     "4": [
+      "yandex-457466",
+      "steam-294100",
+      "steam-427520",
+      "steam-1066780",
+      "steam-8930"
+     ]
+    }
+   },
+   "quiet": {
+    "precision": 0.6,
+    "hit1": 1,
+    "ndcg": 0.6548086577531307,
+    "median_ms": 0.01677,
+    "p95_ms": 0.01804,
+    "relevant_count": 6,
+    "top": [
+     "yandex-457466",
+     "yandex-235128",
+     "steam-753640",
+     "steam-1055540",
+     "steam-294100"
+    ],
+    "hits": [
+     "yandex-457466",
+     "steam-753640",
+     "steam-1055540"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-1055540",
+      "steam-638230",
+      "yandex-235128",
+      "steam-210970"
+     ],
+     "1": [
+      "steam-1055540",
+      "steam-753640",
+      "steam-638230",
+      "yandex-235128",
+      "steam-210970"
+     ],
+     "2": [
+      "steam-1055540",
+      "steam-638230",
+      "steam-753640",
+      "steam-210970",
+      "yandex-235128"
+     ],
+     "4": [
+      "yandex-457466",
+      "yandex-235128",
+      "steam-753640",
+      "steam-1055540",
+      "steam-294100"
+     ]
+    }
+   },
+   "two": {
+    "precision": 1.0,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.01638,
+    "p95_ms": 0.01758,
+    "relevant_count": 9,
+    "top": [
+     "yandex-194610",
+     "yandex-96291",
+     "yandex-193807",
+     "steam-557600",
+     "yandex-284341"
+    ],
+    "hits": [
+     "yandex-194610",
+     "yandex-96291",
+     "yandex-193807",
+     "steam-557600",
+     "yandex-284341"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "steam-557600",
+      "yandex-235128",
+      "steam-736260",
+      "steam-210970",
+      "yandex-284341"
+     ],
+     "2": [
+      "steam-557600",
+      "steam-210970",
+      "yandex-284341",
+      "yandex-235128",
+      "steam-736260"
+     ],
+     "4": [
+      "yandex-194610",
+      "yandex-96291",
+      "yandex-193807",
+      "steam-557600",
+      "yandex-284341"
+     ]
+    }
+   },
+   "platform": {
+    "precision": 1.0,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.01796,
+    "p95_ms": 0.02142,
+    "relevant_count": 5,
+    "top": [
+     "steam-387290",
+     "steam-774361",
+     "steam-268910",
+     "steam-588650",
+     "yandex-263344"
+    ],
+    "hits": [
+     "steam-387290",
+     "steam-774361",
+     "steam-268910",
+     "steam-588650",
+     "yandex-263344"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-268910",
+      "steam-387290",
+      "yandex-263344",
+      "steam-588650",
+      "steam-1055540"
+     ],
+     "1": [
+      "steam-387290",
+      "yandex-263344",
+      "steam-268910",
+      "steam-1055540",
+      "steam-774361"
+     ],
+     "2": [
+      "steam-387290",
+      "steam-268910",
+      "steam-1055540",
+      "steam-774361",
+      "yandex-263344"
+     ],
+     "4": [
+      "steam-387290",
+      "steam-774361",
+      "steam-268910",
+      "steam-588650",
+      "yandex-263344"
+     ]
+    }
+   },
+   "tactics": {
+    "precision": 0.8,
+    "hit1": 1,
+    "ndcg": 0.8687949224876582,
+    "median_ms": 0.01748,
+    "p95_ms": 0.01771,
+    "relevant_count": 5,
+    "top": [
+     "yandex-523385",
+     "yandex-284341",
+     "steam-294100",
+     "steam-8930",
+     "steam-1055540"
+    ],
+    "hits": [
+     "yandex-523385",
+     "yandex-284341",
+     "steam-294100",
+     "steam-8930"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "yandex-182594",
+      "yandex-441069",
+      "steam-774361",
+      "yandex-523385",
+      "steam-8930"
+     ],
+     "2": [
+      "yandex-441069",
+      "yandex-182594",
+      "yandex-193807",
+      "steam-294100",
+      "steam-8930"
+     ],
+     "4": [
+      "yandex-523385",
+      "yandex-284341",
+      "steam-294100",
+      "steam-8930",
+      "steam-1055540"
+     ]
+    }
+   },
+   "change": {
+    "precision": 0.6,
+    "hit1": 1,
+    "ndcg": 0.639945385422766,
+    "median_ms": 0.01783,
+    "p95_ms": 0.02113,
+    "relevant_count": 7,
+    "top": [
+     "steam-588650",
+     "yandex-523385",
+     "steam-387290",
+     "steam-8930",
+     "steam-774361"
+    ],
+    "hits": [
+     "steam-588650",
+     "steam-387290",
+     "steam-774361"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-8930",
+      "steam-294100",
+      "yandex-523385",
+      "steam-427520",
+      "steam-1066780"
+     ],
+     "1": [
+      "yandex-523385",
+      "steam-8930",
+      "steam-588650",
+      "steam-294100",
+      "steam-774361"
+     ],
+     "2": [
+      "steam-588650",
+      "yandex-523385",
+      "steam-8930",
+      "steam-294100",
+      "steam-257850"
+     ],
+     "4": [
+      "steam-588650",
+      "yandex-523385",
+      "steam-387290",
+      "steam-8930",
+      "steam-774361"
+     ]
+    }
+   },
+   "driving": {
+    "precision": 0.8,
+    "hit1": 0,
+    "ndcg": 0.7606395682357036,
+    "median_ms": 0.01804,
+    "p95_ms": 0.01821,
+    "relevant_count": 4,
+    "top": [
+     "yandex-457466",
+     "yandex-194610",
+     "yandex-96291",
+     "yandex-441069",
+     "steam-1066780"
+    ],
+    "hits": [
+     "yandex-194610",
+     "yandex-96291",
+     "yandex-441069",
+     "steam-1066780"
+    ],
+    "top_by_steps": {
+     "0": [
+      "yandex-194610",
+      "yandex-441069",
+      "yandex-96291",
+      "yandex-193807",
+      "steam-753640"
+     ],
+     "1": [
+      "yandex-194610",
+      "yandex-441069",
+      "yandex-96291",
+      "yandex-193807",
+      "steam-1066780"
+     ],
+     "2": [
+      "yandex-441069",
+      "yandex-96291",
+      "steam-1066780",
+      "yandex-194610",
+      "yandex-193807"
+     ],
+     "4": [
+      "yandex-457466",
+      "yandex-194610",
+      "yandex-96291",
+      "yandex-441069",
+      "steam-1066780"
+     ]
+    }
+   }
+  },
+  "precision_by_steps": {
+   "0": 0.56,
+   "1": 0.76,
+   "2": 0.78,
+   "4": 0.84
+  }
+ },
+ "clip": {
+  "precision": 0.52,
+  "hit1": 0.6,
+  "ndcg": 0.56904,
+  "median_ms": 0.01792,
+  "p95_ms": 0.01879,
+  "profiles": {
+   "action": {
+    "precision": 0.6,
+    "hit1": 1,
+    "ndcg": 0.6548086577531307,
+    "median_ms": 0.0175,
+    "p95_ms": 0.01783,
+    "relevant_count": 6,
+    "top": [
+     "steam-774361",
+     "steam-294100",
+     "steam-588650",
+     "yandex-182594",
+     "yandex-523385"
+    ],
+    "hits": [
+     "steam-774361",
+     "steam-588650",
+     "yandex-182594"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "steam-294100",
+      "steam-774361",
+      "steam-588650",
+      "yandex-182594",
+      "steam-257850"
+     ],
+     "2": [
+      "steam-294100",
+      "steam-774361",
+      "steam-588650",
+      "yandex-182594",
+      "yandex-523385"
+     ],
+     "4": [
+      "steam-774361",
+      "steam-294100",
+      "steam-588650",
+      "yandex-182594",
+      "yandex-523385"
+     ]
+    }
+   },
+   "puzzle": {
+    "precision": 0.6,
+    "hit1": 1,
+    "ndcg": 0.7227265726449519,
+    "median_ms": 0.01796,
+    "p95_ms": 0.02113,
+    "relevant_count": 6,
+    "top": [
+     "steam-753640",
+     "steam-557600",
+     "steam-210970",
+     "steam-588650",
+     "steam-257850"
+    ],
+    "hits": [
+     "steam-753640",
+     "steam-557600",
+     "steam-210970"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-210970",
+      "steam-736260",
+      "steam-557600",
+      "yandex-284341",
+      "steam-753640"
+     ],
+     "1": [
+      "steam-557600",
+      "steam-753640",
+      "steam-210970",
+      "steam-774361",
+      "steam-736260"
+     ],
+     "2": [
+      "steam-557600",
+      "steam-753640",
+      "steam-210970",
+      "steam-736260",
+      "steam-638230"
+     ],
+     "4": [
+      "steam-753640",
+      "steam-557600",
+      "steam-210970",
+      "steam-588650",
+      "steam-257850"
+     ]
+    }
+   },
+   "racing": {
+    "precision": 0.8,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.01817,
+    "p95_ms": 0.0185,
+    "relevant_count": 4,
+    "top": [
+     "yandex-441069",
+     "yandex-194610",
+     "yandex-193807",
+     "yandex-96291",
+     "steam-1066780"
+    ],
+    "hits": [
+     "yandex-441069",
+     "yandex-194610",
+     "yandex-193807",
+     "yandex-96291"
+    ],
+    "top_by_steps": {
+     "0": [
+      "yandex-194610",
+      "yandex-441069",
+      "yandex-96291",
+      "yandex-193807",
+      "steam-753640"
+     ],
+     "1": [
+      "yandex-441069",
+      "yandex-193807",
+      "yandex-194610",
+      "yandex-96291",
+      "steam-1055540"
+     ],
+     "2": [
+      "yandex-441069",
+      "yandex-194610",
+      "yandex-193807",
+      "yandex-96291",
+      "steam-1055540"
+     ],
+     "4": [
+      "yandex-441069",
+      "yandex-194610",
+      "yandex-193807",
+      "yandex-96291",
+      "steam-1066780"
+     ]
+    }
+   },
+   "management": {
+    "precision": 0.4,
+    "hit1": 0,
+    "ndcg": 0.34519134224686937,
+    "median_ms": 0.01798,
+    "p95_ms": 0.02063,
+    "relevant_count": 6,
+    "top": [
+     "steam-753640",
+     "steam-427520",
+     "steam-557600",
+     "steam-210970",
+     "steam-1066780"
+    ],
+    "hits": [
+     "steam-427520",
+     "steam-1066780"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-427520",
+      "steam-8930",
+      "steam-294100",
+      "steam-1066780",
+      "yandex-457466"
+     ],
+     "1": [
+      "steam-753640",
+      "steam-427520",
+      "yandex-457466",
+      "steam-294100",
+      "yandex-523385"
+     ],
+     "2": [
+      "steam-427520",
+      "steam-753640",
+      "steam-1055540",
+      "steam-210970",
+      "yandex-457466"
+     ],
+     "4": [
+      "steam-753640",
+      "steam-427520",
+      "steam-557600",
+      "steam-210970",
+      "steam-1066780"
+     ]
+    }
+   },
+   "quiet": {
+    "precision": 0.8,
+    "hit1": 1,
+    "ndcg": 0.8539316501572937,
+    "median_ms": 0.01792,
+    "p95_ms": 0.01825,
+    "relevant_count": 6,
+    "top": [
+     "steam-753640",
+     "steam-1055540",
+     "steam-638230",
+     "yandex-235128",
+     "steam-557600"
+    ],
+    "hits": [
+     "steam-753640",
+     "steam-1055540",
+     "steam-638230",
+     "steam-557600"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-1055540",
+      "steam-638230",
+      "yandex-235128",
+      "steam-210970"
+     ],
+     "1": [
+      "steam-753640",
+      "steam-638230",
+      "steam-1055540",
+      "yandex-235128",
+      "steam-557600"
+     ],
+     "2": [
+      "steam-753640",
+      "steam-1055540",
+      "steam-638230",
+      "yandex-235128",
+      "steam-557600"
+     ],
+     "4": [
+      "steam-753640",
+      "steam-1055540",
+      "steam-638230",
+      "yandex-235128",
+      "steam-557600"
+     ]
+    }
+   },
+   "two": {
+    "precision": 0.2,
+    "hit1": 0,
+    "ndcg": 0.21398626473452756,
+    "median_ms": 0.01758,
+    "p95_ms": 0.01771,
+    "relevant_count": 9,
+    "top": [
+     "steam-753640",
+     "steam-557600",
+     "steam-257850",
+     "steam-638230",
+     "steam-1055540"
+    ],
+    "hits": [
+     "steam-557600"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "steam-753640",
+      "steam-774361",
+      "steam-588650",
+      "steam-557600",
+      "steam-638230"
+     ],
+     "2": [
+      "steam-774361",
+      "steam-588650",
+      "steam-753640",
+      "steam-557600",
+      "steam-1066780"
+     ],
+     "4": [
+      "steam-753640",
+      "steam-557600",
+      "steam-257850",
+      "steam-638230",
+      "steam-1055540"
+     ]
+    }
+   },
+   "platform": {
+    "precision": 0.8,
+    "hit1": 1,
+    "ndcg": 0.8687949224876582,
+    "median_ms": 0.01796,
+    "p95_ms": 0.01858,
+    "relevant_count": 5,
+    "top": [
+     "steam-387290",
+     "steam-588650",
+     "yandex-263344",
+     "steam-774361",
+     "steam-294100"
+    ],
+    "hits": [
+     "steam-387290",
+     "steam-588650",
+     "yandex-263344",
+     "steam-774361"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-268910",
+      "steam-387290",
+      "yandex-263344",
+      "steam-588650",
+      "steam-1055540"
+     ],
+     "1": [
+      "steam-387290",
+      "yandex-263344",
+      "steam-268910",
+      "steam-588650",
+      "steam-736260"
+     ],
+     "2": [
+      "steam-387290",
+      "yandex-263344",
+      "steam-268910",
+      "steam-588650",
+      "steam-257850"
+     ],
+     "4": [
+      "steam-387290",
+      "steam-588650",
+      "yandex-263344",
+      "steam-774361",
+      "steam-294100"
+     ]
+    }
+   },
+   "tactics": {
+    "precision": 0.0,
+    "hit1": 0,
+    "ndcg": 0.0,
+    "median_ms": 0.01744,
+    "p95_ms": 0.02075,
+    "relevant_count": 5,
+    "top": [
+     "steam-588650",
+     "steam-257850",
+     "steam-753640",
+     "steam-774361",
+     "steam-557600"
+    ],
+    "hits": [],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "steam-753640",
+      "steam-257850",
+      "steam-588650",
+      "steam-557600",
+      "steam-210970"
+     ],
+     "2": [
+      "steam-753640",
+      "steam-257850",
+      "steam-557600",
+      "steam-210970",
+      "steam-588650"
+     ],
+     "4": [
+      "steam-588650",
+      "steam-257850",
+      "steam-753640",
+      "steam-774361",
+      "steam-557600"
+     ]
+    }
+   },
+   "change": {
+    "precision": 0.4,
+    "hit1": 0,
+    "ndcg": 0.27727342735504823,
+    "median_ms": 0.01775,
+    "p95_ms": 0.01796,
+    "relevant_count": 7,
+    "top": [
+     "steam-294100",
+     "steam-8930",
+     "yandex-523385",
+     "yandex-182594",
+     "yandex-263344"
+    ],
+    "hits": [
+     "yandex-182594",
+     "yandex-263344"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-8930",
+      "steam-294100",
+      "yandex-523385",
+      "steam-427520",
+      "steam-1066780"
+     ],
+     "1": [
+      "steam-294100",
+      "yandex-523385",
+      "steam-8930",
+      "steam-774361",
+      "steam-588650"
+     ],
+     "2": [
+      "steam-294100",
+      "yandex-523385",
+      "steam-8930",
+      "steam-774361",
+      "yandex-182594"
+     ],
+     "4": [
+      "steam-294100",
+      "steam-8930",
+      "yandex-523385",
+      "yandex-182594",
+      "yandex-263344"
+     ]
+    }
+   },
+   "driving": {
+    "precision": 0.6,
+    "hit1": 1,
+    "ndcg": 0.75369761125927,
+    "median_ms": 0.018,
+    "p95_ms": 0.01879,
+    "relevant_count": 4,
+    "top": [
+     "yandex-441069",
+     "yandex-193807",
+     "yandex-96291",
+     "yandex-194610",
+     "steam-753640"
+    ],
+    "hits": [
+     "yandex-441069",
+     "yandex-96291",
+     "yandex-194610"
+    ],
+    "top_by_steps": {
+     "0": [
+      "yandex-194610",
+      "yandex-441069",
+      "yandex-96291",
+      "yandex-193807",
+      "steam-753640"
+     ],
+     "1": [
+      "yandex-441069",
+      "yandex-194610",
+      "yandex-96291",
+      "yandex-193807",
+      "steam-1066780"
+     ],
+     "2": [
+      "yandex-441069",
+      "steam-1066780",
+      "yandex-194610",
+      "yandex-96291",
+      "yandex-193807"
+     ],
+     "4": [
+      "yandex-441069",
+      "yandex-193807",
+      "yandex-96291",
+      "yandex-194610",
+      "steam-753640"
+     ]
+    }
+   }
+  },
+  "precision_by_steps": {
+   "0": 0.56,
+   "1": 0.62,
+   "2": 0.56,
+   "4": 0.52
+  }
+ },
+ "mix": {
+  "precision": 0.72,
+  "hit1": 0.8,
+  "ndcg": 0.76586,
+  "median_ms": 0.01787,
+  "p95_ms": 0.02063,
+  "profiles": {
+   "action": {
+    "precision": 0.8,
+    "hit1": 1,
+    "ndcg": 0.8687949224876582,
+    "median_ms": 0.0174,
+    "p95_ms": 0.01817,
+    "relevant_count": 6,
+    "top": [
+     "steam-774361",
+     "steam-588650",
+     "yandex-182594",
+     "steam-387290",
+     "steam-294100"
+    ],
+    "hits": [
+     "steam-774361",
+     "steam-588650",
+     "yandex-182594",
+     "steam-387290"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "steam-588650",
+      "steam-774361",
+      "steam-294100",
+      "yandex-182594",
+      "steam-257850"
+     ],
+     "2": [
+      "steam-774361",
+      "steam-588650",
+      "yandex-182594",
+      "steam-294100",
+      "yandex-523385"
+     ],
+     "4": [
+      "steam-774361",
+      "steam-588650",
+      "yandex-182594",
+      "steam-387290",
+      "steam-294100"
+     ]
+    }
+   },
+   "puzzle": {
+    "precision": 1.0,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.018,
+    "p95_ms": 0.02092,
+    "relevant_count": 6,
+    "top": [
+     "steam-557600",
+     "steam-753640",
+     "steam-210970",
+     "steam-736260",
+     "yandex-284341"
+    ],
+    "hits": [
+     "steam-557600",
+     "steam-753640",
+     "steam-210970",
+     "steam-736260",
+     "yandex-284341"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-210970",
+      "steam-736260",
+      "steam-557600",
+      "yandex-284341",
+      "steam-753640"
+     ],
+     "1": [
+      "steam-557600",
+      "steam-210970",
+      "steam-736260",
+      "steam-753640",
+      "yandex-284341"
+     ],
+     "2": [
+      "steam-557600",
+      "steam-210970",
+      "steam-753640",
+      "steam-736260",
+      "yandex-284341"
+     ],
+     "4": [
+      "steam-557600",
+      "steam-753640",
+      "steam-210970",
+      "steam-736260",
+      "yandex-284341"
+     ]
+    }
+   },
+   "racing": {
+    "precision": 0.8,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.01804,
+    "p95_ms": 0.01829,
+    "relevant_count": 4,
+    "top": [
+     "yandex-194610",
+     "yandex-441069",
+     "yandex-193807",
+     "yandex-96291",
+     "steam-1066780"
+    ],
+    "hits": [
+     "yandex-194610",
+     "yandex-441069",
+     "yandex-193807",
+     "yandex-96291"
+    ],
+    "top_by_steps": {
+     "0": [
+      "yandex-194610",
+      "yandex-441069",
+      "yandex-96291",
+      "yandex-193807",
+      "steam-753640"
+     ],
+     "1": [
+      "yandex-194610",
+      "yandex-193807",
+      "yandex-441069",
+      "yandex-96291",
+      "steam-257850"
+     ],
+     "2": [
+      "yandex-194610",
+      "yandex-193807",
+      "yandex-441069",
+      "yandex-96291",
+      "yandex-263344"
+     ],
+     "4": [
+      "yandex-194610",
+      "yandex-441069",
+      "yandex-193807",
+      "yandex-96291",
+      "steam-1066780"
+     ]
+    }
+   },
+   "management": {
+    "precision": 1.0,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.01787,
+    "p95_ms": 0.02092,
+    "relevant_count": 6,
+    "top": [
+     "steam-427520",
+     "yandex-457466",
+     "steam-294100",
+     "steam-1066780",
+     "yandex-523385"
+    ],
+    "hits": [
+     "steam-427520",
+     "yandex-457466",
+     "steam-294100",
+     "steam-1066780",
+     "yandex-523385"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-427520",
+      "steam-8930",
+      "steam-294100",
+      "steam-1066780",
+      "yandex-457466"
+     ],
+     "1": [
+      "yandex-457466",
+      "steam-294100",
+      "steam-427520",
+      "yandex-523385",
+      "steam-8930"
+     ],
+     "2": [
+      "yandex-457466",
+      "steam-427520",
+      "steam-294100",
+      "steam-1066780",
+      "steam-8930"
+     ],
+     "4": [
+      "steam-427520",
+      "yandex-457466",
+      "steam-294100",
+      "steam-1066780",
+      "yandex-523385"
+     ]
+    }
+   },
+   "quiet": {
+    "precision": 0.8,
+    "hit1": 1,
+    "ndcg": 0.830419897363192,
+    "median_ms": 0.018,
+    "p95_ms": 0.02142,
+    "relevant_count": 6,
+    "top": [
+     "steam-753640",
+     "steam-1055540",
+     "yandex-235128",
+     "steam-638230",
+     "steam-557600"
+    ],
+    "hits": [
+     "steam-753640",
+     "steam-1055540",
+     "steam-638230",
+     "steam-557600"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-1055540",
+      "steam-638230",
+      "yandex-235128",
+      "steam-210970"
+     ],
+     "1": [
+      "steam-753640",
+      "steam-1055540",
+      "steam-638230",
+      "yandex-235128",
+      "steam-210970"
+     ],
+     "2": [
+      "steam-753640",
+      "steam-1055540",
+      "steam-638230",
+      "yandex-235128",
+      "steam-210970"
+     ],
+     "4": [
+      "steam-753640",
+      "steam-1055540",
+      "yandex-235128",
+      "steam-638230",
+      "steam-557600"
+     ]
+    }
+   },
+   "two": {
+    "precision": 0.6,
+    "hit1": 1,
+    "ndcg": 0.6992148198508501,
+    "median_ms": 0.0175,
+    "p95_ms": 0.02067,
+    "relevant_count": 9,
+    "top": [
+     "yandex-194610",
+     "steam-557600",
+     "steam-753640",
+     "yandex-441069",
+     "steam-257850"
+    ],
+    "hits": [
+     "yandex-194610",
+     "steam-557600",
+     "yandex-441069"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "steam-557600",
+      "steam-753640",
+      "steam-588650",
+      "steam-774361",
+      "steam-210970"
+     ],
+     "2": [
+      "steam-774361",
+      "steam-557600",
+      "steam-588650",
+      "steam-753640",
+      "steam-257850"
+     ],
+     "4": [
+      "yandex-194610",
+      "steam-557600",
+      "steam-753640",
+      "yandex-441069",
+      "steam-257850"
+     ]
+    }
+   },
+   "platform": {
+    "precision": 1.0,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.01787,
+    "p95_ms": 0.01833,
+    "relevant_count": 5,
+    "top": [
+     "steam-387290",
+     "steam-774361",
+     "steam-268910",
+     "steam-588650",
+     "yandex-263344"
+    ],
+    "hits": [
+     "steam-387290",
+     "steam-774361",
+     "steam-268910",
+     "steam-588650",
+     "yandex-263344"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-268910",
+      "steam-387290",
+      "yandex-263344",
+      "steam-588650",
+      "steam-1055540"
+     ],
+     "1": [
+      "steam-387290",
+      "yandex-263344",
+      "steam-268910",
+      "steam-1055540",
+      "steam-588650"
+     ],
+     "2": [
+      "steam-387290",
+      "yandex-263344",
+      "steam-268910",
+      "steam-1055540",
+      "steam-588650"
+     ],
+     "4": [
+      "steam-387290",
+      "steam-774361",
+      "steam-268910",
+      "steam-588650",
+      "yandex-263344"
+     ]
+    }
+   },
+   "tactics": {
+    "precision": 0.0,
+    "hit1": 0,
+    "ndcg": 0.0,
+    "median_ms": 0.01744,
+    "p95_ms": 0.02017,
+    "relevant_count": 5,
+    "top": [
+     "steam-588650",
+     "steam-753640",
+     "steam-774361",
+     "steam-257850",
+     "steam-638230"
+    ],
+    "hits": [],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "steam-753640",
+      "steam-588650",
+      "steam-257850",
+      "steam-774361",
+      "steam-557600"
+     ],
+     "2": [
+      "steam-753640",
+      "steam-210970",
+      "steam-557600",
+      "steam-1055540",
+      "steam-427520"
+     ],
+     "4": [
+      "steam-588650",
+      "steam-753640",
+      "steam-774361",
+      "steam-257850",
+      "steam-638230"
+     ]
+    }
+   },
+   "change": {
+    "precision": 0.4,
+    "hit1": 0,
+    "ndcg": 0.27727342735504823,
+    "median_ms": 0.01779,
+    "p95_ms": 0.02142,
+    "relevant_count": 7,
+    "top": [
+     "steam-294100",
+     "yandex-523385",
+     "steam-8930",
+     "steam-588650",
+     "steam-387290"
+    ],
+    "hits": [
+     "steam-588650",
+     "steam-387290"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-8930",
+      "steam-294100",
+      "yandex-523385",
+      "steam-427520",
+      "steam-1066780"
+     ],
+     "1": [
+      "steam-294100",
+      "yandex-523385",
+      "steam-8930",
+      "steam-588650",
+      "steam-774361"
+     ],
+     "2": [
+      "steam-294100",
+      "yandex-523385",
+      "steam-8930",
+      "steam-588650",
+      "steam-774361"
+     ],
+     "4": [
+      "steam-294100",
+      "yandex-523385",
+      "steam-8930",
+      "steam-588650",
+      "steam-387290"
+     ]
+    }
+   },
+   "driving": {
+    "precision": 0.8,
+    "hit1": 1,
+    "ndcg": 0.9828920819566879,
+    "median_ms": 0.018,
+    "p95_ms": 0.01862,
+    "relevant_count": 4,
+    "top": [
+     "yandex-441069",
+     "yandex-96291",
+     "yandex-194610",
+     "yandex-193807",
+     "steam-1066780"
+    ],
+    "hits": [
+     "yandex-441069",
+     "yandex-96291",
+     "yandex-194610",
+     "steam-1066780"
+    ],
+    "top_by_steps": {
+     "0": [
+      "yandex-194610",
+      "yandex-441069",
+      "yandex-96291",
+      "yandex-193807",
+      "steam-753640"
+     ],
+     "1": [
+      "yandex-441069",
+      "yandex-194610",
+      "yandex-96291",
+      "yandex-193807",
+      "steam-1066780"
+     ],
+     "2": [
+      "yandex-441069",
+      "steam-1066780",
+      "yandex-194610",
+      "yandex-96291",
+      "yandex-193807"
+     ],
+     "4": [
+      "yandex-441069",
+      "yandex-96291",
+      "yandex-194610",
+      "yandex-193807",
+      "steam-1066780"
+     ]
+    }
+   }
+  },
+  "precision_by_steps": {
+   "0": 0.56,
+   "1": 0.68,
+   "2": 0.64,
+   "4": 0.72
+  }
+ },
+ "ridge": {
+  "precision": 0.68,
+  "hit1": 0.8,
+  "ndcg": 0.73984,
+  "median_ms": 0.02725,
+  "p95_ms": 0.02958,
+  "profiles": {
+   "action": {
+    "precision": 0.8,
+    "hit1": 1,
+    "ndcg": 0.8687949224876582,
+    "median_ms": 0.02712,
+    "p95_ms": 0.02833,
+    "relevant_count": 6,
+    "top": [
+     "steam-774361",
+     "steam-588650",
+     "steam-387290",
+     "yandex-182594",
+     "steam-294100"
+    ],
+    "hits": [
+     "steam-774361",
+     "steam-588650",
+     "steam-387290",
+     "yandex-182594"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "steam-588650",
+      "steam-774361",
+      "steam-294100",
+      "yandex-182594",
+      "steam-257850"
+     ],
+     "2": [
+      "steam-774361",
+      "steam-588650",
+      "steam-294100",
+      "yandex-182594",
+      "yandex-523385"
+     ],
+     "4": [
+      "steam-774361",
+      "steam-588650",
+      "steam-387290",
+      "yandex-182594",
+      "steam-294100"
+     ]
+    }
+   },
+   "puzzle": {
+    "precision": 0.8,
+    "hit1": 1,
+    "ndcg": 0.8687949224876582,
+    "median_ms": 0.0274,
+    "p95_ms": 0.02954,
+    "relevant_count": 6,
+    "top": [
+     "steam-557600",
+     "steam-753640",
+     "steam-210970",
+     "steam-736260",
+     "steam-588650"
+    ],
+    "hits": [
+     "steam-557600",
+     "steam-753640",
+     "steam-210970",
+     "steam-736260"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-210970",
+      "steam-736260",
+      "steam-557600",
+      "yandex-284341",
+      "steam-753640"
+     ],
+     "1": [
+      "steam-557600",
+      "steam-210970",
+      "steam-736260",
+      "yandex-284341",
+      "steam-753640"
+     ],
+     "2": [
+      "steam-557600",
+      "steam-210970",
+      "steam-736260",
+      "steam-753640",
+      "yandex-284341"
+     ],
+     "4": [
+      "steam-557600",
+      "steam-753640",
+      "steam-210970",
+      "steam-736260",
+      "steam-588650"
+     ]
+    }
+   },
+   "racing": {
+    "precision": 0.8,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.02744,
+    "p95_ms": 0.03042,
+    "relevant_count": 4,
+    "top": [
+     "yandex-194610",
+     "yandex-441069",
+     "yandex-193807",
+     "yandex-96291",
+     "steam-1066780"
+    ],
+    "hits": [
+     "yandex-194610",
+     "yandex-441069",
+     "yandex-193807",
+     "yandex-96291"
+    ],
+    "top_by_steps": {
+     "0": [
+      "yandex-194610",
+      "yandex-441069",
+      "yandex-96291",
+      "yandex-193807",
+      "steam-753640"
+     ],
+     "1": [
+      "yandex-194610",
+      "yandex-193807",
+      "yandex-441069",
+      "yandex-96291",
+      "steam-257850"
+     ],
+     "2": [
+      "yandex-194610",
+      "yandex-193807",
+      "yandex-441069",
+      "yandex-96291",
+      "yandex-263344"
+     ],
+     "4": [
+      "yandex-194610",
+      "yandex-441069",
+      "yandex-193807",
+      "yandex-96291",
+      "steam-1066780"
+     ]
+    }
+   },
+   "management": {
+    "precision": 0.8,
+    "hit1": 1,
+    "ndcg": 0.8687949224876582,
+    "median_ms": 0.0271,
+    "p95_ms": 0.03021,
+    "relevant_count": 6,
+    "top": [
+     "steam-427520",
+     "yandex-457466",
+     "steam-294100",
+     "steam-1066780",
+     "steam-753640"
+    ],
+    "hits": [
+     "steam-427520",
+     "yandex-457466",
+     "steam-294100",
+     "steam-1066780"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-427520",
+      "steam-8930",
+      "steam-294100",
+      "steam-1066780",
+      "yandex-457466"
+     ],
+     "1": [
+      "yandex-457466",
+      "steam-294100",
+      "steam-427520",
+      "yandex-523385",
+      "steam-8930"
+     ],
+     "2": [
+      "yandex-457466",
+      "steam-427520",
+      "steam-294100",
+      "steam-1066780",
+      "steam-8930"
+     ],
+     "4": [
+      "steam-427520",
+      "yandex-457466",
+      "steam-294100",
+      "steam-1066780",
+      "steam-753640"
+     ]
+    }
+   },
+   "quiet": {
+    "precision": 0.8,
+    "hit1": 1,
+    "ndcg": 0.830419897363192,
+    "median_ms": 0.02725,
+    "p95_ms": 0.02742,
+    "relevant_count": 6,
+    "top": [
+     "steam-753640",
+     "steam-1055540",
+     "yandex-235128",
+     "steam-638230",
+     "steam-210970"
+    ],
+    "hits": [
+     "steam-753640",
+     "steam-1055540",
+     "steam-638230",
+     "steam-210970"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-1055540",
+      "steam-638230",
+      "yandex-235128",
+      "steam-210970"
+     ],
+     "1": [
+      "steam-753640",
+      "steam-1055540",
+      "steam-638230",
+      "yandex-235128",
+      "steam-210970"
+     ],
+     "2": [
+      "steam-753640",
+      "steam-1055540",
+      "steam-638230",
+      "yandex-235128",
+      "steam-210970"
+     ],
+     "4": [
+      "steam-753640",
+      "steam-1055540",
+      "yandex-235128",
+      "steam-638230",
+      "steam-210970"
+     ]
+    }
+   },
+   "two": {
+    "precision": 0.6,
+    "hit1": 1,
+    "ndcg": 0.6843515475204855,
+    "median_ms": 0.02683,
+    "p95_ms": 0.02725,
+    "relevant_count": 9,
+    "top": [
+     "yandex-194610",
+     "steam-557600",
+     "steam-753640",
+     "steam-257850",
+     "yandex-441069"
+    ],
+    "hits": [
+     "yandex-194610",
+     "steam-557600",
+     "yandex-441069"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "steam-557600",
+      "steam-753640",
+      "steam-588650",
+      "steam-774361",
+      "steam-210970"
+     ],
+     "2": [
+      "steam-774361",
+      "steam-557600",
+      "steam-588650",
+      "steam-753640",
+      "steam-257850"
+     ],
+     "4": [
+      "yandex-194610",
+      "steam-557600",
+      "steam-753640",
+      "steam-257850",
+      "yandex-441069"
+     ]
+    }
+   },
+   "platform": {
+    "precision": 1.0,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.02729,
+    "p95_ms": 0.03183,
+    "relevant_count": 5,
+    "top": [
+     "steam-387290",
+     "steam-774361",
+     "steam-588650",
+     "steam-268910",
+     "yandex-263344"
+    ],
+    "hits": [
+     "steam-387290",
+     "steam-774361",
+     "steam-588650",
+     "steam-268910",
+     "yandex-263344"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-268910",
+      "steam-387290",
+      "yandex-263344",
+      "steam-588650",
+      "steam-1055540"
+     ],
+     "1": [
+      "steam-387290",
+      "yandex-263344",
+      "steam-268910",
+      "steam-1055540",
+      "steam-588650"
+     ],
+     "2": [
+      "steam-387290",
+      "yandex-263344",
+      "steam-268910",
+      "steam-1055540",
+      "steam-588650"
+     ],
+     "4": [
+      "steam-387290",
+      "steam-774361",
+      "steam-588650",
+      "steam-268910",
+      "yandex-263344"
+     ]
+    }
+   },
+   "tactics": {
+    "precision": 0.0,
+    "hit1": 0,
+    "ndcg": 0.0,
+    "median_ms": 0.02679,
+    "p95_ms": 0.0315,
+    "relevant_count": 5,
+    "top": [
+     "steam-753640",
+     "steam-588650",
+     "steam-638230",
+     "steam-257850",
+     "steam-774361"
+    ],
+    "hits": [],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "steam-753640",
+      "steam-588650",
+      "steam-257850",
+      "steam-774361",
+      "steam-557600"
+     ],
+     "2": [
+      "steam-753640",
+      "steam-210970",
+      "steam-557600",
+      "steam-1055540",
+      "steam-427520"
+     ],
+     "4": [
+      "steam-753640",
+      "steam-588650",
+      "steam-638230",
+      "steam-257850",
+      "steam-774361"
+     ]
+    }
+   },
+   "change": {
+    "precision": 0.4,
+    "hit1": 0,
+    "ndcg": 0.27727342735504823,
+    "median_ms": 0.02715,
+    "p95_ms": 0.03,
+    "relevant_count": 7,
+    "top": [
+     "steam-294100",
+     "yandex-523385",
+     "steam-8930",
+     "steam-588650",
+     "yandex-182594"
+    ],
+    "hits": [
+     "steam-588650",
+     "yandex-182594"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-8930",
+      "steam-294100",
+      "yandex-523385",
+      "steam-427520",
+      "steam-1066780"
+     ],
+     "1": [
+      "steam-294100",
+      "yandex-523385",
+      "steam-8930",
+      "steam-588650",
+      "steam-774361"
+     ],
+     "2": [
+      "steam-294100",
+      "yandex-523385",
+      "steam-8930",
+      "steam-588650",
+      "steam-774361"
+     ],
+     "4": [
+      "steam-294100",
+      "yandex-523385",
+      "steam-8930",
+      "steam-588650",
+      "yandex-182594"
+     ]
+    }
+   },
+   "driving": {
+    "precision": 0.8,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.02729,
+    "p95_ms": 0.02763,
+    "relevant_count": 4,
+    "top": [
+     "yandex-441069",
+     "yandex-96291",
+     "steam-1066780",
+     "yandex-194610",
+     "yandex-193807"
+    ],
+    "hits": [
+     "yandex-441069",
+     "yandex-96291",
+     "steam-1066780",
+     "yandex-194610"
+    ],
+    "top_by_steps": {
+     "0": [
+      "yandex-194610",
+      "yandex-441069",
+      "yandex-96291",
+      "yandex-193807",
+      "steam-753640"
+     ],
+     "1": [
+      "yandex-441069",
+      "yandex-194610",
+      "yandex-96291",
+      "yandex-193807",
+      "steam-1066780"
+     ],
+     "2": [
+      "yandex-441069",
+      "yandex-96291",
+      "yandex-194610",
+      "steam-1066780",
+      "yandex-193807"
+     ],
+     "4": [
+      "yandex-441069",
+      "yandex-96291",
+      "steam-1066780",
+      "yandex-194610",
+      "yandex-193807"
+     ]
+    }
+   }
+  },
+  "precision_by_steps": {
+   "0": 0.56,
+   "1": 0.68,
+   "2": 0.64,
+   "4": 0.68
+  }
+ },
+ "turns": {
+  "precision": 0.74,
+  "hit1": 0.8,
+  "ndcg": 0.76588,
+  "median_ms": 0.02808,
+  "p95_ms": 0.03271,
+  "profiles": {
+   "action": {
+    "precision": 0.8,
+    "hit1": 1,
+    "ndcg": 0.8539316501572937,
+    "median_ms": 0.0299,
+    "p95_ms": 0.04521,
+    "relevant_count": 6,
+    "top": [
+     "steam-774361",
+     "steam-588650",
+     "steam-387290",
+     "steam-294100",
+     "steam-268910"
+    ],
+    "hits": [
+     "steam-774361",
+     "steam-588650",
+     "steam-387290",
+     "steam-268910"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "steam-588650",
+      "steam-774361",
+      "steam-294100",
+      "yandex-182594",
+      "steam-257850"
+     ],
+     "2": [
+      "steam-774361",
+      "steam-588650",
+      "yandex-182594",
+      "steam-294100",
+      "yandex-523385"
+     ],
+     "4": [
+      "steam-774361",
+      "steam-588650",
+      "steam-387290",
+      "steam-294100",
+      "steam-268910"
+     ]
+    }
+   },
+   "puzzle": {
+    "precision": 1.0,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.02808,
+    "p95_ms": 0.02875,
+    "relevant_count": 6,
+    "top": [
+     "steam-557600",
+     "steam-753640",
+     "steam-210970",
+     "steam-736260",
+     "yandex-284341"
+    ],
+    "hits": [
+     "steam-557600",
+     "steam-753640",
+     "steam-210970",
+     "steam-736260",
+     "yandex-284341"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-210970",
+      "steam-736260",
+      "steam-557600",
+      "yandex-284341",
+      "steam-753640"
+     ],
+     "1": [
+      "steam-557600",
+      "steam-210970",
+      "steam-736260",
+      "steam-753640",
+      "yandex-284341"
+     ],
+     "2": [
+      "steam-557600",
+      "steam-210970",
+      "steam-753640",
+      "steam-736260",
+      "yandex-284341"
+     ],
+     "4": [
+      "steam-557600",
+      "steam-753640",
+      "steam-210970",
+      "steam-736260",
+      "yandex-284341"
+     ]
+    }
+   },
+   "racing": {
+    "precision": 0.8,
+    "hit1": 1,
+    "ndcg": 0.9828920819566879,
+    "median_ms": 0.02817,
+    "p95_ms": 0.02908,
+    "relevant_count": 4,
+    "top": [
+     "yandex-194610",
+     "yandex-441069",
+     "yandex-193807",
+     "steam-1066780",
+     "yandex-96291"
+    ],
+    "hits": [
+     "yandex-194610",
+     "yandex-441069",
+     "yandex-193807",
+     "yandex-96291"
+    ],
+    "top_by_steps": {
+     "0": [
+      "yandex-194610",
+      "yandex-441069",
+      "yandex-96291",
+      "yandex-193807",
+      "steam-753640"
+     ],
+     "1": [
+      "yandex-194610",
+      "yandex-193807",
+      "yandex-441069",
+      "yandex-96291",
+      "steam-257850"
+     ],
+     "2": [
+      "yandex-194610",
+      "yandex-193807",
+      "yandex-441069",
+      "yandex-96291",
+      "yandex-263344"
+     ],
+     "4": [
+      "yandex-194610",
+      "yandex-441069",
+      "yandex-193807",
+      "steam-1066780",
+      "yandex-96291"
+     ]
+    }
+   },
+   "management": {
+    "precision": 1.0,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.02796,
+    "p95_ms": 0.02954,
+    "relevant_count": 6,
+    "top": [
+     "yandex-457466",
+     "steam-427520",
+     "steam-294100",
+     "steam-1066780",
+     "yandex-523385"
+    ],
+    "hits": [
+     "yandex-457466",
+     "steam-427520",
+     "steam-294100",
+     "steam-1066780",
+     "yandex-523385"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-427520",
+      "steam-8930",
+      "steam-294100",
+      "steam-1066780",
+      "yandex-457466"
+     ],
+     "1": [
+      "yandex-457466",
+      "steam-294100",
+      "steam-427520",
+      "yandex-523385",
+      "steam-8930"
+     ],
+     "2": [
+      "yandex-457466",
+      "steam-427520",
+      "steam-294100",
+      "steam-1066780",
+      "steam-8930"
+     ],
+     "4": [
+      "yandex-457466",
+      "steam-427520",
+      "steam-294100",
+      "steam-1066780",
+      "yandex-523385"
+     ]
+    }
+   },
+   "quiet": {
+    "precision": 0.8,
+    "hit1": 1,
+    "ndcg": 0.7860137352654724,
+    "median_ms": 0.02792,
+    "p95_ms": 0.02821,
+    "relevant_count": 6,
+    "top": [
+     "steam-753640",
+     "yandex-235128",
+     "steam-1055540",
+     "steam-638230",
+     "steam-210970"
+    ],
+    "hits": [
+     "steam-753640",
+     "steam-1055540",
+     "steam-638230",
+     "steam-210970"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-1055540",
+      "steam-638230",
+      "yandex-235128",
+      "steam-210970"
+     ],
+     "1": [
+      "steam-753640",
+      "steam-1055540",
+      "steam-638230",
+      "yandex-235128",
+      "steam-210970"
+     ],
+     "2": [
+      "steam-753640",
+      "steam-1055540",
+      "steam-638230",
+      "yandex-235128",
+      "steam-210970"
+     ],
+     "4": [
+      "steam-753640",
+      "yandex-235128",
+      "steam-1055540",
+      "steam-638230",
+      "steam-210970"
+     ]
+    }
+   },
+   "two": {
+    "precision": 0.8,
+    "hit1": 1,
+    "ndcg": 0.8539316501572937,
+    "median_ms": 0.02758,
+    "p95_ms": 0.03554,
+    "relevant_count": 9,
+    "top": [
+     "yandex-194610",
+     "steam-557600",
+     "yandex-193807",
+     "steam-753640",
+     "yandex-441069"
+    ],
+    "hits": [
+     "yandex-194610",
+     "steam-557600",
+     "yandex-193807",
+     "yandex-441069"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "steam-557600",
+      "steam-753640",
+      "steam-588650",
+      "steam-774361",
+      "steam-210970"
+     ],
+     "2": [
+      "steam-774361",
+      "steam-557600",
+      "steam-588650",
+      "steam-753640",
+      "steam-257850"
+     ],
+     "4": [
+      "yandex-194610",
+      "steam-557600",
+      "yandex-193807",
+      "steam-753640",
+      "yandex-441069"
+     ]
+    }
+   },
+   "platform": {
+    "precision": 1.0,
+    "hit1": 1,
+    "ndcg": 1.0,
+    "median_ms": 0.02798,
+    "p95_ms": 0.02925,
+    "relevant_count": 5,
+    "top": [
+     "steam-774361",
+     "steam-387290",
+     "steam-588650",
+     "yandex-263344",
+     "steam-268910"
+    ],
+    "hits": [
+     "steam-774361",
+     "steam-387290",
+     "steam-588650",
+     "yandex-263344",
+     "steam-268910"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-268910",
+      "steam-387290",
+      "yandex-263344",
+      "steam-588650",
+      "steam-1055540"
+     ],
+     "1": [
+      "steam-387290",
+      "yandex-263344",
+      "steam-268910",
+      "steam-1055540",
+      "steam-588650"
+     ],
+     "2": [
+      "steam-387290",
+      "yandex-263344",
+      "steam-268910",
+      "steam-1055540",
+      "steam-588650"
+     ],
+     "4": [
+      "steam-774361",
+      "steam-387290",
+      "steam-588650",
+      "yandex-263344",
+      "steam-268910"
+     ]
+    }
+   },
+   "tactics": {
+    "precision": 0.0,
+    "hit1": 0,
+    "ndcg": 0.0,
+    "median_ms": 0.0276,
+    "p95_ms": 0.03096,
+    "relevant_count": 5,
+    "top": [
+     "steam-774361",
+     "steam-753640",
+     "steam-588650",
+     "steam-257850",
+     "steam-638230"
+    ],
+    "hits": [],
+    "top_by_steps": {
+     "0": [
+      "steam-753640",
+      "steam-588650",
+      "steam-210970",
+      "steam-427520",
+      "steam-257850"
+     ],
+     "1": [
+      "steam-753640",
+      "steam-588650",
+      "steam-257850",
+      "steam-774361",
+      "steam-557600"
+     ],
+     "2": [
+      "steam-753640",
+      "steam-210970",
+      "steam-557600",
+      "steam-1055540",
+      "steam-427520"
+     ],
+     "4": [
+      "steam-774361",
+      "steam-753640",
+      "steam-588650",
+      "steam-257850",
+      "steam-638230"
+     ]
+    }
+   },
+   "change": {
+    "precision": 0.4,
+    "hit1": 0,
+    "ndcg": 0.27727342735504823,
+    "median_ms": 0.02969,
+    "p95_ms": 0.03008,
+    "relevant_count": 7,
+    "top": [
+     "steam-294100",
+     "steam-8930",
+     "yandex-523385",
+     "steam-387290",
+     "steam-588650"
+    ],
+    "hits": [
+     "steam-387290",
+     "steam-588650"
+    ],
+    "top_by_steps": {
+     "0": [
+      "steam-8930",
+      "steam-294100",
+      "yandex-523385",
+      "steam-427520",
+      "steam-1066780"
+     ],
+     "1": [
+      "steam-294100",
+      "yandex-523385",
+      "steam-8930",
+      "steam-588650",
+      "steam-774361"
+     ],
+     "2": [
+      "steam-294100",
+      "yandex-523385",
+      "steam-8930",
+      "steam-588650",
+      "steam-774361"
+     ],
+     "4": [
+      "steam-294100",
+      "steam-8930",
+      "yandex-523385",
+      "steam-387290",
+      "steam-588650"
+     ]
+    }
+   },
+   "driving": {
+    "precision": 0.8,
+    "hit1": 1,
+    "ndcg": 0.9047172294870751,
+    "median_ms": 0.02996,
+    "p95_ms": 0.03042,
+    "relevant_count": 4,
+    "top": [
+     "yandex-441069",
+     "yandex-193807",
+     "steam-1066780",
+     "yandex-96291",
+     "yandex-194610"
+    ],
+    "hits": [
+     "yandex-441069",
+     "steam-1066780",
+     "yandex-96291",
+     "yandex-194610"
+    ],
+    "top_by_steps": {
+     "0": [
+      "yandex-194610",
+      "yandex-441069",
+      "yandex-96291",
+      "yandex-193807",
+      "steam-753640"
+     ],
+     "1": [
+      "yandex-441069",
+      "yandex-194610",
+      "yandex-96291",
+      "yandex-193807",
+      "steam-1066780"
+     ],
+     "2": [
+      "yandex-441069",
+      "steam-1066780",
+      "yandex-194610",
+      "yandex-96291",
+      "yandex-193807"
+     ],
+     "4": [
+      "yandex-441069",
+      "yandex-193807",
+      "steam-1066780",
+      "yandex-96291",
+      "yandex-194610"
+     ]
+    }
+   }
+  },
+  "precision_by_steps": {
+   "0": 0.56,
+   "1": 0.68,
+   "2": 0.64,
+   "4": 0.74
+  }
+ }
+}

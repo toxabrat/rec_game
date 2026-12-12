@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Playdeck · Обложка или название?</title>
+  <link rel="icon" href="mark.svg"><link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="vision.css">
+  <script defer src="vision-data.js"></script><script defer src="vision.js"></script>
+</head>
+<body>
+  <header><a class="brand" href="./">playdeck<span>.</span></a>
+    <div class="tabs"><button id="compare" aria-pressed="true">Сравнение</button><button id="live" aria-pressed="false">Своя колода</button></div>
+    <a class="old" href="lab.html">Первый тест ↗</a></header>
+  <main>
+    <section id="replay">
+      <h1>Два вкуса<span>.</span> Одна колода<span>.</span></h1>
+      <p class="lead">383 игры из Яндекс Игр · 150 тестовых сценариев · 12 способов подобрать пятёрку</p>
+      <div class="tools">
+        <label>Раздел<select id="group"></select></label>
+        <label>Что нравится<select id="target"></select></label>
+        <label>Набор ответов<select id="turn"><option value="1">№ 1</option><option value="2">№ 2</option><option value="3" selected>№ 3</option></select></label>
+        <label>Первый метод<select id="one"></select></label>
+        <label>Второй метод<select id="two"></select></label>
+      </div>
+      <div id="actions"></div>
+      <div id="result" aria-live="polite"></div>
+      <p class="legend">Рамка отмечает совпадение с одним из интересов. Цвета разделяют интересы. Нажми на игру, чтобы открыть её в новой вкладке.</p>
+      <section class="summary">
+        <h2>Что работает на всей выборке<span>.</span></h2>
+        <p>Первые три столбца показывают долю совпадений в топ‑5 внутри раздела. «Оба в пятёрке» проверяет, попали ли в неё оба интереса. Последние два столбца относятся к поиску среди всех 323 игр без фильтра раздела.</p>
+        <div class="scroll"><table>
+          <thead><tr><th>Метод</th><th>В среднем</th><th>Один вкус</th><th>Два вкуса</th><th>Оба в пятёрке</th><th>Без фильтра</th><th>CPU, медиана</th></tr></thead>
+          <tbody id="metrics"></tbody>
+        </table></div>
+        <p>Нажми на метод, чтобы поставить его во второй ряд. Прочерк означает, что замера нет.</p>
+      </section>
+      <section class="summary">
+        <h2>Что показать после отказа<span>?</span></h2>
+        <p>В 180 отдельных симуляциях первая игра не подошла. Сколько раз удалось найти нужную тему за две следующие карточки?</p>
+        <div id="cold"></div>
+        <p>Для симуляции использовали только 60 примеров для ответов. Успех означает совпадение с тегом, а не запуск игры или возвращение человека. В тесте на 323 играх эти примеры исключены из выдачи.</p>
+      </section>
+    </section>
+    <section id="sandbox" hidden>
+      <h1>Проверь на себе<span>.</span></h1>
+      <p class="lead">Оценивай игры и переключай методы на тех же ответах. История остаётся в этой вкладке до перезагрузки.</p>
+      <div class="tools">
+        <label>Раздел<select id="area"></select></label>
+        <label>Как подбирать<select id="algo"><option value="mix">Название + обложка</option><option value="e5">Только название</option><option value="clip">Только обложка</option><option value="turns">По очереди от лайков</option></select></label>
+        <button id="undo">Отменить ответ</button><button id="startover">Сначала</button>
+      </div>
+      <div id="stage" aria-live="polite"></div>
+      <div class="votes"><button id="skip">← &nbsp; Неинтересно</button><button id="like">Интересно &nbsp; →</button></div>
+      <p id="reason"></p>
+      <div id="saved"></div>
+    </section>
+  </main>
+</body>
+</html>

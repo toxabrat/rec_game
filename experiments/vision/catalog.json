@@ -1,0 +1,4538 @@
+[
+ {
+  "group": "Симуляторы",
+  "id": 236028,
+  "title": "Кулинарная Мания",
+  "cats": [
+   5,
+   137
+  ],
+  "studio": 3,
+  "cover": "https://avatars.mds.yandex.net/get-games/2977039/2a000001896867689a37943192486538acc4/pjpg464x261",
+  "sha256": "1a560548750853b2e2cbf12a411cb681850ec1fa63ea38e293370e963f8eacab"
+ },
+ {
+  "group": "Головоломки",
+  "id": 342793,
+  "title": "Пони Чат - Играй и Общайся",
+  "cats": [
+   5,
+   9
+  ],
+  "studio": 27063,
+  "cover": "https://avatars.mds.yandex.net/get-games/13012056/2a000001a1b67adade8fc61592d0525d5a38/pjpg464x261",
+  "sha256": "3ef774bfe8a3c801a4f41cafd287b6b03b732a6559f2f8b7252f81e839855576"
+ },
+ {
+  "group": "Спорт",
+  "id": 99720,
+  "title": "Бильярд: шар 8 мания",
+  "cats": [
+   5,
+   19
+  ],
+  "studio": 3,
+  "cover": "https://avatars.mds.yandex.net/get-games/1890793/2a00000172320aa70826e7786c71558cd5dd/pjpg464x261",
+  "sha256": "389f5da9914ee9fb5b9a914e3c90bda48a4e02826bc7ea7c7a474546ad91ec0f"
+ },
+ {
+  "group": "Спорт",
+  "id": 169521,
+  "title": "Billiard",
+  "cats": [
+   17
+  ],
+  "studio": 33471,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881957/2a0000017a52ecad5bb276979f09b6e0065f/pjpg464x261",
+  "sha256": "3097e78cfe2fda354eaa89b305ea52eb742f22fc6f72fa5d408123e6146c8e5b"
+ },
+ {
+  "group": "Головоломки",
+  "id": 371112,
+  "title": "Мастер судоку",
+  "cats": [
+   5,
+   12
+  ],
+  "studio": 89009,
+  "cover": "https://avatars.mds.yandex.net/get-games/3006389/2a000001927f3846543cb5eb4fc1c1732e14/pjpg464x261",
+  "sha256": "d8c6c2a7c114071815410bc8daab667ff71a88f543ebbae491e07709180d3558"
+ },
+ {
+  "group": "Вождение",
+  "id": 511663,
+  "title": "Че пацаны Эндуро Крос Мотоспорт",
+  "cats": [
+   8,
+   16
+  ],
+  "studio": 157330,
+  "cover": "https://avatars.mds.yandex.net/get-games/6300668/2a0000019e8ebf4924996c4268b780fa81d2/pjpg464x261",
+  "sha256": "3c636608948c8ddebaa0ab3e9b0ddb57840b979e63a24c49f8410439286f2cda"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 159609,
+  "title": "Зонк",
+  "cats": [
+   19,
+   56
+  ],
+  "studio": 3212,
+  "cover": "https://avatars.mds.yandex.net/get-games/2977039/2a0000017ab036ba25f7579e4de86f1c29ca/pjpg464x261",
+  "sha256": "da97c2e5637609281c95b64af0b000b8d79386c8ef8f7ba410f642a4384581cc"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 234165,
+  "title": "Рыбалка в Чернобыле!",
+  "cats": [
+   5
+  ],
+  "studio": 1773,
+  "cover": "https://avatars.mds.yandex.net/get-games/11385414/2a00000196aec01d3d29b8121b2016c0c5a1/pjpg464x261",
+  "sha256": "cf6077b9fed9b9040aaca79e4aa382e15a728fc482d659196b3bd967321296ea"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 336977,
+  "title": "Магнат супермаркета",
+  "cats": [
+   16,
+   137
+  ],
+  "studio": 84742,
+  "cover": "https://avatars.mds.yandex.net/get-games/17955142/2a000001a1e91bdd782dc9899e1d340890c1/pjpg464x261",
+  "sha256": "0472d1f3587bf1184f70e4017d7060efd1ca00c24e98a8b6cc7b470d9b9baeca"
+ },
+ {
+  "group": "Головоломки",
+  "id": 376930,
+  "title": "Блок Пазл: Блочная Головоломка",
+  "cats": [
+   5,
+   12
+  ],
+  "studio": 91684,
+  "cover": "https://avatars.mds.yandex.net/get-games/1892995/2a000001924138183567e5c617c46bfe2011/pjpg464x261",
+  "sha256": "8c557dd0b9362c510dfc8d70af669b91e8cb12ab3ce887e25d607c4d94ccbe9f"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 209464,
+  "title": "Реальная Рыбалка",
+  "cats": [
+   16,
+   8
+  ],
+  "studio": 45228,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881371/2a00000188440a324d9fbe77c2fcbab9d714/pjpg464x261",
+  "sha256": "007a221ac0c9c8af21b73a812cfd3f40092fa2bb1f377c128f44272ea9d9e812"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 448723,
+  "title": "Шахматные задачи: Найдешь лучший ход?",
+  "cats": [
+   12,
+   19
+  ],
+  "studio": 113554,
+  "cover": "https://avatars.mds.yandex.net/get-games/10152950/2a0000019db6851c095ba771e2197ad9c72b/pjpg464x261",
+  "sha256": "1578bc59a92b6406343bfd94ad2c0c5e212a6627511087637ea98b9e083cf623"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 613761,
+  "title": "Уютный город",
+  "cats": [
+   16,
+   137
+  ],
+  "studio": 86748,
+  "cover": "https://avatars.mds.yandex.net/get-games/14244614/2a000001a118041977cb7797d7f77651834d/pjpg464x261",
+  "sha256": "1419fa1ddaed414a82a70e4ac1ecc7632047023a14452b97c00ddd0ab1f1e75d"
+ },
+ {
+  "group": "Головоломки",
+  "id": 490938,
+  "title": "Блокомания",
+  "cats": [
+   12,
+   5
+  ],
+  "studio": 84730,
+  "cover": "https://avatars.mds.yandex.net/get-games/16928287/2a0000019dbee600cd35d02351866dc0c320/pjpg464x261",
+  "sha256": "9d9e7da9df2184a55c0b1ec9f5ce1cb1a27748661ca639f1e82a367b5afe7012"
+ },
+ {
+  "group": "Головоломки",
+  "id": 517212,
+  "title": "Endless Dungeon 2",
+  "cats": [
+   170,
+   134
+  ],
+  "studio": 134602,
+  "cover": "https://avatars.mds.yandex.net/get-games/14244614/2a0000019e3fc3970d1f4d494345744e916a/pjpg464x261",
+  "sha256": "79b66b27b7fa31f9e6d8f20725fe13fdae474ca621aec5690423b08b5edccb5c"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 289801,
+  "title": "Управляй самолетом!",
+  "cats": [
+   5,
+   16
+  ],
+  "studio": 73675,
+  "cover": "https://avatars.mds.yandex.net/get-games/10152950/2a000001909185f45c0e208845dd4399a63a/pjpg464x261",
+  "sha256": "a6fad6967cd6491de69339efa47a400dd7c309984fffbc100e39bef0d293d558"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 148226,
+  "title": "World Poker Club",
+  "cats": [
+   135
+  ],
+  "studio": 43059,
+  "cover": "https://avatars.mds.yandex.net/get-games/1890793/2a00000179b25aad08838aa4b1bb557fcc08/pjpg464x261",
+  "sha256": "2fd186fa9fb8c8110163278f51763416c7c76dc389eeb9c9f56b4e9e8bc782aa"
+ },
+ {
+  "group": "Головоломки",
+  "id": 509186,
+  "title": "Судоку Ру",
+  "cats": [
+   12
+  ],
+  "studio": 119339,
+  "cover": "https://avatars.mds.yandex.net/get-games/18762293/2a000001a260e028d29e3546c19db41270c5/pjpg464x261",
+  "sha256": "49d1b6db069e9234b92cf82cf8ce26e6d73b5ce874ba529baad31fd0fbd9c956"
+ },
+ {
+  "group": "Головоломки",
+  "id": 215844,
+  "title": "Маджонг Плитки",
+  "cats": [
+   12,
+   19
+  ],
+  "studio": 423,
+  "cover": "https://avatars.mds.yandex.net/get-games/10152950/2a0000018bf205066496bc440d8c71c4fba7/pjpg464x261",
+  "sha256": "d0d90b120b3217a01f6b54030d3d201bda84ce02b8d1f65a7cbc0a5186c628c4"
+ },
+ {
+  "group": "Головоломки",
+  "id": 393138,
+  "title": "Судоку 2.0",
+  "cats": [
+   12
+  ],
+  "studio": 390,
+  "cover": "https://avatars.mds.yandex.net/get-games/17696815/2a0000019a2b1fbc8966eaf1381804eec091/pjpg464x261",
+  "sha256": "8d18cfbea3866737ee50a2b50bb3e37cd425764c5493a3974c946f99a59b4d45"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 222036,
+  "title": "Мини-отель",
+  "cats": [
+   3,
+   16
+  ],
+  "studio": 45685,
+  "cover": "https://avatars.mds.yandex.net/get-games/2977039/2a000001887cb0907c9850b66a2a8b27d916/pjpg464x261",
+  "sha256": "0825c6650ca9fa5e10dda5541e97e141388456f9d6366b880e94c27cca993976"
+ },
+ {
+  "group": "Головоломки",
+  "id": 262762,
+  "title": "Головоломки - сборник",
+  "cats": [
+   12
+  ],
+  "studio": 70422,
+  "cover": "https://avatars.mds.yandex.net/get-games/1892995/2a00000193c06a38aaaf868f270ab2f84634/pjpg464x261",
+  "sha256": "e670bfb0c38d1f9ec909c2141a3326ebbb9b7be8d3b3994dc2d096edb3398344"
+ },
+ {
+  "group": "Головоломки",
+  "id": 502902,
+  "title": "Классический Судоку",
+  "cats": [
+   12,
+   19
+  ],
+  "studio": 113554,
+  "cover": "https://avatars.mds.yandex.net/get-games/17955142/2a0000019c9bec9086bceb5b2d97162c1784/pjpg464x261",
+  "sha256": "73838b82e3e31dda67b846224197d72b8d3ed1f72b4b54ee2a646e3f15f27031"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 551743,
+  "title": "Пиццерия у кота",
+  "cats": [
+   3,
+   16
+  ],
+  "studio": 135839,
+  "cover": "https://avatars.mds.yandex.net/get-games/3006389/2a000001a1011f1423575d81e420c058e69c/pjpg464x261",
+  "sha256": "c74976185be7d0e41b6104a18a9560d1aaa81021d0039b97fbb56ee05c95e231"
+ },
+ {
+  "group": "Вождение",
+  "id": 523987,
+  "title": "Real City Bikes",
+  "cats": [
+   8
+  ],
+  "studio": 144710,
+  "cover": "https://avatars.mds.yandex.net/get-games/12797757/2a0000019ee185483c9ac2535e9250e96be5/pjpg464x261",
+  "sha256": "d1f616e7907f613c06c3dbd336fd78901d7f957e2a98b35c91c7816c41146125"
+ },
+ {
+  "group": "Спорт",
+  "id": 522559,
+  "title": "Обби: Сломай Стены для Брейнрот",
+  "cats": [
+   3,
+   5
+  ],
+  "studio": 117740,
+  "cover": "https://avatars.mds.yandex.net/get-games/17955142/2a0000019dbfae3cc4c6a21ae808bd02cc40/pjpg464x261",
+  "sha256": "26eb43363a3e499af5f2ffe55de947ee1a7a774dab4162f11c8b1b5c2e763019"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 226635,
+  "title": "Шахматы классические",
+  "cats": [
+   56,
+   19
+  ],
+  "studio": 54981,
+  "cover": "https://avatars.mds.yandex.net/get-games/13012056/2a000001970b759916b84ce3712eac8c0cc8/pjpg464x261",
+  "sha256": "46ea24b67c71a952f560ad416c85a070698032550215279757354c3e213d95d0"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 171361,
+  "title": "Соединенное королевство",
+  "cats": [
+   18,
+   137
+  ],
+  "studio": 34850,
+  "cover": "https://avatars.mds.yandex.net/get-games/11385414/2a000001a2604981d7bfc5546901cda221da/pjpg464x261",
+  "sha256": "c878b20f08811a462c52aaa86db9ed62f8f8111f7bb39e052c75a3ff96f3002f"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 450363,
+  "title": "Построй Остров!",
+  "cats": [
+   5,
+   16
+  ],
+  "studio": 79610,
+  "cover": "https://avatars.mds.yandex.net/get-games/1892995/2a0000019fc2e1e137afcb9955565b796bbe/pjpg464x261",
+  "sha256": "2022e57c4f2712debef4415ee8e7f2f1fa9ad3904d9f561c7b7ef428c4e29866"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 441445,
+  "title": "Банк Онлайн: мод много денег",
+  "cats": [
+   8,
+   16
+  ],
+  "studio": 52178,
+  "cover": "https://avatars.mds.yandex.net/get-games/3006389/2a000001a07a73d3b77efdfa1634f9795045/pjpg464x261",
+  "sha256": "1d96cef3dd7063574261cddfd956e0457d1fb2ad86450edb22aae7f155294949"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 503886,
+  "title": "Шахматы Линия фронта",
+  "cats": [
+   19,
+   18
+  ],
+  "studio": 123134,
+  "cover": "https://avatars.mds.yandex.net/get-games/2977039/2a0000019eb0ffad355e25601f803ecf929c/pjpg464x261",
+  "sha256": "b2549d7ddbdee64c536b6686cc972afd5b81ad3eee7e9a53978902f0e90a329b"
+ },
+ {
+  "group": "Головоломки",
+  "id": 593066,
+  "title": "Тапдоку: Головоломки",
+  "cats": [
+   12,
+   5
+  ],
+  "studio": 46563,
+  "cover": "https://avatars.mds.yandex.net/get-games/2977039/2a000001a1784683b03828b0df5e76cd288e/pjpg464x261",
+  "sha256": "f0353500f4ecd3760319ae77595365a8d40557ef23209f2a1e9d272fa22f5821"
+ },
+ {
+  "group": "Спорт",
+  "id": 437012,
+  "title": "Босс качалки",
+  "cats": [
+   5,
+   16
+  ],
+  "studio": 46676,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881957/2a000001a0ce5d50dc227773820781dd5349/pjpg464x261",
+  "sha256": "e9a8b9c66534e8ab5f312193cc4ae2460c709799b7ac0cff926f2236fea1c86b"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 509219,
+  "title": "Шахматы Фишчесс",
+  "cats": [
+   19
+  ],
+  "studio": 113554,
+  "cover": "https://avatars.mds.yandex.net/get-games/1890793/2a0000019d1c3dca97872055ee386942de8f/pjpg464x261",
+  "sha256": "7c5a3c220a10dd8da7d8cfaf7ca408d46c4c7b090798e8a2141bc8e6c48a1497"
+ },
+ {
+  "group": "Спорт",
+  "id": 409671,
+  "title": "Бу, Испугался 5: Тюрьма Барри",
+  "cats": [
+   2,
+   239
+  ],
+  "studio": 81563,
+  "cover": "https://avatars.mds.yandex.net/get-games/6238841/2a000001953a319d12790c5586f6c597753c/pjpg464x261",
+  "sha256": "2d4078dc19b888cd11c340849105efd3f272dfeb348641b2ccc823a43e2a80f0"
+ },
+ {
+  "group": "Головоломки",
+  "id": 293469,
+  "title": "Шметрис",
+  "cats": [
+   3,
+   12
+  ],
+  "studio": 134435,
+  "cover": "https://avatars.mds.yandex.net/get-games/6238841/2a0000019223231dc2c5da09264408267d88/pjpg464x261",
+  "sha256": "93fb75f92a4f689b92599233d70cbaa96257e474cce80a2721e504bc7c509099"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 245574,
+  "title": "Рыбалка Онлайн",
+  "cats": [
+   8,
+   16
+  ],
+  "studio": 44876,
+  "cover": "https://avatars.mds.yandex.net/get-games/6238841/2a000001a25fe86805bda2559943942cd1ba/pjpg464x261",
+  "sha256": "b1799b5835034f63d05905755c9f5bb22b1217e228a6199ce73fda3ecb7b2038"
+ },
+ {
+  "group": "Спорт",
+  "id": 173214,
+  "title": "Снукер",
+  "cats": [
+   5,
+   17
+  ],
+  "studio": 734,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881371/2a0000017cc7433ec40e9f37630bca8a1dfd/pjpg464x261",
+  "sha256": "7a5682446a5232ba038fd8c32b7c29193af2d26e18968db217f1bade6c7e7e83"
+ },
+ {
+  "group": "Головоломки",
+  "id": 477240,
+  "title": "Уютный Маджонг",
+  "cats": [
+   12,
+   19
+  ],
+  "studio": 127347,
+  "cover": "https://avatars.mds.yandex.net/get-games/1890793/2a0000019f3f8b4b42fd17f403bd62447840/pjpg464x261",
+  "sha256": "98835a0fd42e8242ba51dc0793ca5fe6acb97c34375a6294cccf525df86fdc23"
+ },
+ {
+  "group": "Головоломки",
+  "id": 503034,
+  "title": "Лабиринт Стрелок Пазл",
+  "cats": [
+   12,
+   5
+  ],
+  "studio": 118850,
+  "cover": "https://avatars.mds.yandex.net/get-games/6238841/2a000001a08bb09455946b8bfe4e0ca34e9f/pjpg464x261",
+  "sha256": "c93d3938c036f959c4ae1b4aa5ec546ca01050e2ca8b6dbad4b98eb07bc8c4b9"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 172331,
+  "title": "Backgammon Plus",
+  "cats": [
+   19
+  ],
+  "studio": 34187,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881371/2a0000017af7193fb4f08a83bc6ed58da423/pjpg464x261",
+  "sha256": "289eb224180e38999120698494ec4e9b344a7a926be0732e7d0fe318d107412e"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 492278,
+  "title": "Рыбалка",
+  "cats": [
+   8,
+   16
+  ],
+  "studio": 65517,
+  "cover": "https://avatars.mds.yandex.net/get-games/17955142/2a0000019c5139062519e000f4cd9f2db5df/pjpg464x261",
+  "sha256": "e566e31578724b993d4f3a4db0daddf9a1083ba9ed4753bcbe379a7c8095ea1f"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 293288,
+  "title": "Чужой: Вкусная Ферма",
+  "cats": [
+   5
+  ],
+  "studio": 928,
+  "cover": "https://avatars.mds.yandex.net/get-games/2977039/2a00000190a132ce0dd1550184caadde6deb/pjpg464x261",
+  "sha256": "b8fc465dc337a801ecafa1084d92fd567aa90798585f9a3d68664d521ceb3dca"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 198451,
+  "title": "Шашки онлайн",
+  "cats": [
+   12,
+   19
+  ],
+  "studio": 36442,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881364/2a0000018f0b321a0fc0009d407f14eb8b3a/pjpg464x261",
+  "sha256": "11f9eeff1e43b7a1c366d2f0185ac83a3f578df439b5896bf48a22046c4f3150"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 501381,
+  "title": "Крипто-Магнат",
+  "cats": [
+   16,
+   137
+  ],
+  "studio": 137921,
+  "cover": "https://avatars.mds.yandex.net/get-games/17921938/2a000001a1a695e84c33d5fcc46b616c14f6/pjpg464x261",
+  "sha256": "499b978688bc6f374779f5205a252f7bd761b3d899d58132432ca684b2b650b8"
+ },
+ {
+  "group": "Головоломки",
+  "id": 425801,
+  "title": "Блок Мастер - Супер Пазл!",
+  "cats": [
+   12,
+   5
+  ],
+  "studio": 141341,
+  "cover": "https://avatars.mds.yandex.net/get-games/6300668/2a0000019617fbc5be0fbad15e069f33c5b0/pjpg464x261",
+  "sha256": "8e77c346ef63ad7d67c1e114e6d233ca0557031923066e3c0caaab0467179135"
+ },
+ {
+  "group": "Вождение",
+  "id": 492460,
+  "title": "Красно-Синий лидер 2",
+  "cats": [
+   1,
+   8
+  ],
+  "studio": 157330,
+  "cover": "https://avatars.mds.yandex.net/get-games/18880415/2a0000019dfe7f887e546646d26cd2379661/pjpg464x261",
+  "sha256": "6fe59bbf7233b492f1c61df8216a7894d0a108bc526104fc547ba867f5bc7708"
+ },
+ {
+  "group": "Головоломки",
+  "id": 328023,
+  "title": "Маджонг Коннект",
+  "cats": [
+   12,
+   5
+  ],
+  "studio": 102,
+  "cover": "https://avatars.mds.yandex.net/get-games/6238841/2a0000018f7801688ee64999c8f768de4ceb/pjpg464x261",
+  "sha256": "c1c411faf06122c4f0fd87a43e24c5f09a79f19ae3ccdfd22c672501b3b8ccff"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 185485,
+  "title": "NardGammon Нарды",
+  "cats": [
+   19,
+   56
+  ],
+  "studio": 41565,
+  "cover": "https://avatars.mds.yandex.net/get-games/10152950/2a0000018d12a19648025108e0edef4b860f/pjpg464x261",
+  "sha256": "38d60192297f5152b8917d8cd91b630af2dab41d1f82bdf600c81e10bb8ca301"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 339584,
+  "title": "Авиаудар: стреляй из пулемета",
+  "cats": [
+   3,
+   1
+  ],
+  "studio": 71762,
+  "cover": "https://avatars.mds.yandex.net/get-games/1890793/2a000001902258c9f2b82b50ebda81bcec63/pjpg464x261",
+  "sha256": "ecf0923e25bc4bf4696c53652086d12d74ae8e3d063e2beceb6bac0f08f31a4e"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 428186,
+  "title": "Обби с Друзьями Онлайн",
+  "cats": [
+   3,
+   5
+  ],
+  "studio": 146187,
+  "cover": "https://avatars.mds.yandex.net/get-games/17999308/2a000001a1e66cf2a8c7417f86fcae3a7167/pjpg464x261",
+  "sha256": "f716d0b4d9b20be105e3c25ee73226c174b18cb51f5d79e0e1d6506d9d214dc7"
+ },
+ {
+  "group": "Головоломки",
+  "id": 434606,
+  "title": "Nuts Color Sort Puzzle",
+  "cats": [
+   9,
+   5
+  ],
+  "studio": 89618,
+  "cover": "https://avatars.mds.yandex.net/get-games/17696815/2a0000019b50cc370dcf0975b3292e16b8bc/pjpg464x261",
+  "sha256": "545a5673f6f68b5fbf960695829bdf737a706a5b9e3279989f98309b334ddcc1"
+ },
+ {
+  "group": "Спорт",
+  "id": 372815,
+  "title": "Dude Simulator: Winter",
+  "cats": [
+   1,
+   16
+  ],
+  "studio": 71314,
+  "cover": "https://avatars.mds.yandex.net/get-games/1892995/2a00000191effab1c24d149e126b80857bf7/pjpg464x261",
+  "sha256": "63a2f463b5f4f4dc01655ee9e8bbff95d2371e769ca4f409c690c7136959a5e4"
+ },
+ {
+  "group": "Вождение",
+  "id": 524035,
+  "title": "Автобусный Драйв",
+  "cats": [
+   12,
+   5
+  ],
+  "studio": 73833,
+  "cover": "https://avatars.mds.yandex.net/get-games/1890793/2a0000019fdb1ea69cd731782b3f335205f1/pjpg464x261",
+  "sha256": "f4fe2c1efb670ce714dae78c9acbabf81c0f2c4bc8814101a6c4b00a869c0988"
+ },
+ {
+  "group": "Головоломки",
+  "id": 395123,
+  "title": "Маджонг Матч",
+  "cats": [
+   12
+  ],
+  "studio": 84742,
+  "cover": "https://avatars.mds.yandex.net/get-games/13012056/2a000001a1cfa42adf259122ae5fed66c216/pjpg464x261",
+  "sha256": "4036efb1fcf6ec66829085ec720358a8bb35cd30bcc0a0c5031ab32b52cf50a0"
+ },
+ {
+  "group": "Головоломки",
+  "id": 306479,
+  "title": "Соедини Блоки Пазл",
+  "cats": [
+   12
+  ],
+  "studio": 99079,
+  "cover": "https://avatars.mds.yandex.net/get-games/13012056/2a00000191e14d12ea407e21c2b80bab942a/pjpg464x261",
+  "sha256": "6af851b8ebb1cc4a3d08ebb304e0aa898e39d508628a42dd8bf5e29f0e976aa7"
+ },
+ {
+  "group": "Головоломки",
+  "id": 546761,
+  "title": "Побег из тюрьмы с ложкой",
+  "cats": [
+   8,
+   2
+  ],
+  "studio": 48591,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881371/2a000001a1e9c21c52b8983392250bec3720/pjpg464x261",
+  "sha256": "342b0afb326991fc62a910a7dfe44c6de330d376fed9b494dc85ae0f0f223128"
+ },
+ {
+  "group": "Спорт",
+  "id": 522792,
+  "title": "Легенда Футбола",
+  "cats": [
+   16,
+   18,
+   6
+  ],
+  "studio": 127347,
+  "cover": "https://avatars.mds.yandex.net/get-games/17955142/2a0000019dbe8c49312bd19535e7341c5a66/pjpg464x261",
+  "sha256": "298756d81470c48328bf376e232cd092b9fbf927cdf34c4b83c51bfff5facd04"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 551119,
+  "title": "Рыбацкая Бухта",
+  "cats": [
+   8,
+   16
+  ],
+  "studio": 82082,
+  "cover": "https://avatars.mds.yandex.net/get-games/15351989/2a000001a068243186b1c373adf4c09437da/pjpg464x261",
+  "sha256": "c24f3aef2193f2b9f8b13177fa4bc99c4b5a3e9d3c546163ead7b405e31e1091"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 141729,
+  "title": "Тактика войны",
+  "cats": [
+   170,
+   18
+  ],
+  "studio": 85539,
+  "cover": "https://avatars.mds.yandex.net/get-games/16928287/2a000001a25585045704a49ce27a2bf73485/pjpg464x261",
+  "sha256": "a06fcd56e40f776c9bc4a7b46ecb4e3f5f547f9cde450344fc5dafb57f0c2302"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 307398,
+  "title": "Роботы и машины: битва трансформеров",
+  "cats": [
+   1,
+   8
+  ],
+  "studio": 47512,
+  "cover": "https://avatars.mds.yandex.net/get-games/2977039/2a0000018ebae933e31ce75191044308f24d/pjpg464x261",
+  "sha256": "a11b96ab7558846b04757090a56e7957f14ceb50b21acc15d72b1ef5f516893f"
+ },
+ {
+  "group": "Вождение",
+  "id": 560761,
+  "title": "Побег овец: Волк пришёл",
+  "cats": [
+   5,
+   12
+  ],
+  "studio": 124511,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881957/2a0000019fbd95ae534d09e3473403fc764f/pjpg464x261",
+  "sha256": "32423126c85d877d514892294cd39f35945d826f11920d39a17e18fd81bf57d9"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 136112,
+  "title": "Короткие Нарды Турнир",
+  "cats": [
+   19,
+   56
+  ],
+  "studio": 3212,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881371/2a00000180f1cff6ad4a2b3d357d0c8e76f3/pjpg464x261",
+  "sha256": "6e16c0d5207f487980b6351230eb7b71f9839cb4b0fd075197c3c5b5375ba575"
+ },
+ {
+  "group": "Вождение",
+  "id": 449299,
+  "title": "Рэгдолл Дроп",
+  "cats": [
+   3,
+   5
+  ],
+  "studio": 542,
+  "cover": "https://avatars.mds.yandex.net/get-games/1892995/2a00000197d0d2357d741f8b268da5f3f6e7/pjpg464x261",
+  "sha256": "3af36a205ba8010dddc5decc19c4be2ce3820989b5cd8e96acb30e8dbb9211f4"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 460920,
+  "title": "Расписной покер",
+  "cats": [
+   4
+  ],
+  "studio": 91344,
+  "cover": "https://avatars.mds.yandex.net/get-games/17782796/2a0000019abc527faa5b9dba7284b59cd3eb/pjpg464x261",
+  "sha256": "3c73e0abe29218245192cbe306adb35dec09c4f9b238cabd1297406e091e0ac6"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 250170,
+  "title": "Нарды XXL",
+  "cats": [
+   19
+  ],
+  "studio": 34626,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881957/2a0000018ab113df69fca1af62b67954ba82/pjpg464x261",
+  "sha256": "6bf72a8a3cd15f5b38686173048798c7753f6b401c378ee0439742464fb7623a"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 235811,
+  "title": "Кулинария шеф-повар",
+  "cats": [
+   5,
+   16
+  ],
+  "studio": 60139,
+  "cover": "https://avatars.mds.yandex.net/get-games/1890793/2a00000189b0326d422f3f1b988fce41b98d/pjpg464x261",
+  "sha256": "dfcb059eb21eff37d8af3c0c6b402a761b64eb273de4a0f583829d460104262b"
+ },
+ {
+  "group": "Вождение",
+  "id": 362771,
+  "title": "Симулятор дальнобоя",
+  "cats": [
+   16
+  ],
+  "studio": 78830,
+  "cover": "https://avatars.mds.yandex.net/get-games/10152950/2a0000019133bb30ee66fa5d6435a3503569/pjpg464x261",
+  "sha256": "a96967051a959f04a64799e437edfe59a2eaa606aca8bdd1f064dba57af68473"
+ },
+ {
+  "group": "Головоломки",
+  "id": 483614,
+  "title": "Помоги Стрелке Уйти",
+  "cats": [
+   5,
+   12
+  ],
+  "studio": 132905,
+  "cover": "https://avatars.mds.yandex.net/get-games/18762293/2a0000019b264de85b3af81214af6a635111/pjpg464x261",
+  "sha256": "07d3736267926e9824bf8ec7c9d034bf696d43566dcc4785df575236842f14d5"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 436859,
+  "title": "Рыбалка на поплавок: Мировые трофеи",
+  "cats": [
+   8,
+   5
+  ],
+  "studio": 100534,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881957/2a0000019dd8ec86e175b0b8ca77d900abd5/pjpg464x261",
+  "sha256": "380b666bc2bf1ea0337e938687b48ec4db546d8b4da721263e0da3839e02fac5"
+ },
+ {
+  "group": "Спорт",
+  "id": 441308,
+  "title": "Мир Баскетбола",
+  "cats": [
+   17,
+   16
+  ],
+  "studio": 119730,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881364/2a00000197bfb43392309aa33c09a5010664/pjpg464x261",
+  "sha256": "8d288d01371f197b2c45bed4778a8319bb25e763d700a940bc15b1e9e154b802"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 488818,
+  "title": "Нарды Длинные Онлайн",
+  "cats": [
+   12,
+   19
+  ],
+  "studio": 53776,
+  "cover": "https://avatars.mds.yandex.net/get-games/18762293/2a0000019bb38bccc0372c81d2cec8f96a54/pjpg464x261",
+  "sha256": "77432efc5acb1e31a3414448961555546146669b642931c395cc7c76301f49a9"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 199163,
+  "title": "Mini Farm",
+  "cats": [
+   5,
+   16
+  ],
+  "studio": 43430,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881371/2a00000183ffd6cc6b3795e5ec8c270cf576/pjpg464x261",
+  "sha256": "b062fd3db66aadf86d87848281cf8a2b7fb4d7fcaf7ab5bbdbf333e799a07460"
+ },
+ {
+  "group": "Вождение",
+  "id": 448040,
+  "title": "Безумный Спуск: Турбо Гонки",
+  "cats": [
+   3,
+   14
+  ],
+  "studio": 35257,
+  "cover": "https://avatars.mds.yandex.net/get-games/11374519/2a0000019f9e147f63e4c165936323bedd12/pjpg464x261",
+  "sha256": "6790fb18a7b43d4f380e6fce5778f15f2183a8606cf70afa37db5937eabf4e0d"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 484249,
+  "title": "Речная Рыбалка",
+  "cats": [
+   5,
+   16
+  ],
+  "studio": 135508,
+  "cover": "https://avatars.mds.yandex.net/get-games/18762293/2a0000019b3816c9d983241d2281e526f261/pjpg464x261",
+  "sha256": "c8fbc47e73e6181037e53d00ee9f6463d0a35a987a6e8b7e6575f8e5e0c6ed58"
+ },
+ {
+  "group": "Спорт",
+  "id": 448280,
+  "title": "В девятку!",
+  "cats": [
+   16
+  ],
+  "studio": 56784,
+  "cover": "https://avatars.mds.yandex.net/get-games/10152950/2a0000019ff5293b5b2804e6cacffb14e6fa/pjpg464x261",
+  "sha256": "ecd5ccd442559f3cc108a9ec0ed6ea6a9ffcd93b59bdd24f7c223e69ec6d4916"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 546328,
+  "title": "Сортировка деревянных бусин",
+  "cats": [
+   5,
+   12
+  ],
+  "studio": 132905,
+  "cover": "https://avatars.mds.yandex.net/get-games/17921938/2a0000019f1801ae4e74ea33ba46c02d7763/pjpg464x261",
+  "sha256": "ea0fbbb14f468636bcb66545586fb990f35b253e54c27e5a9fee9d9ce9639d51"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 492309,
+  "title": "Red Hunt Вторжение",
+  "cats": [
+   3,
+   1,
+   6
+  ],
+  "studio": 128985,
+  "cover": "https://avatars.mds.yandex.net/get-games/15351989/2a0000019d775c3ef717f71e65a56779ac75/pjpg464x261",
+  "sha256": "3cc61451db9b5d65725cf161f27329e30f0ce0a5068bd6aa742c9d73510e0d0d"
+ },
+ {
+  "group": "Вождение",
+  "id": 446644,
+  "title": "Безумная парковка!",
+  "cats": [
+   12,
+   5
+  ],
+  "studio": 108213,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881364/2a0000019d9122b86134c0627e8b6802734f/pjpg464x261",
+  "sha256": "93300355e5e28ca0643c48282bea48409e9c6acf4924fdac25f0b522c8bd82ce"
+ },
+ {
+  "group": "Спорт",
+  "id": 530813,
+  "title": "Dunk A Lot",
+  "cats": [
+   3
+  ],
+  "studio": 52017,
+  "cover": "https://avatars.mds.yandex.net/get-games/12797757/2a0000019f9d97bbfee478471186682993e6/pjpg464x261",
+  "sha256": "83e76ca62b9ae59dfe8e076e07f3f0b1db0af9c7965f9bc1f4a7f26a5640c66f"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 618741,
+  "title": "Рыбалка на Машины: Живая Механика",
+  "cats": [
+   5,
+   16
+  ],
+  "studio": 73675,
+  "cover": "https://avatars.mds.yandex.net/get-games/11385414/2a000001a22d8d168f455342d46596b8d521/pjpg464x261",
+  "sha256": "8665a77310fac0decc98aea9799a5aeaf3da92b1c65ce900963c58d1b93b08ee"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 425047,
+  "title": "Шашки онлайн с чатом",
+  "cats": [
+   56,
+   19
+  ],
+  "studio": 109878,
+  "cover": "https://avatars.mds.yandex.net/get-games/11385414/2a00000195f0f623630aff355bfdeab59c52/pjpg464x261",
+  "sha256": "6fe2a76e6cb6fa04edaf977ffb90ba443094886def0ddb4fa5c7bbcf1e2a37f7"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 98425,
+  "title": "Нарды Длинные и Короткие",
+  "cats": [
+   19
+  ],
+  "studio": 734,
+  "cover": "https://avatars.mds.yandex.net/get-games/3006389/2a0000017c2692c6b4e2efa46d951b32ab4e/pjpg464x261",
+  "sha256": "ea47bb87a7e064d30908dcffdd79df85a74b8284717271b4535652e0e42b7176"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 493800,
+  "title": "Кулинарный Город",
+  "cats": [
+   5,
+   16
+  ],
+  "studio": 175,
+  "cover": "https://avatars.mds.yandex.net/get-games/17696815/2a0000019cb84cf73c6628d081bc928262e2/pjpg464x261",
+  "sha256": "9f38d502cec8748a71e13730b9cac8a2e0ed8615d1982575ccdcdb12a1277cb6"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 557361,
+  "title": "Сбей БПЛА! Защити Город",
+  "cats": [
+   1,
+   8
+  ],
+  "studio": 66264,
+  "cover": "https://avatars.mds.yandex.net/get-games/10152950/2a0000019ffae7a2891dc17c33e2a16c1786/pjpg464x261",
+  "sha256": "6d700ad6c8c7275c9fbde79701958dfe29ee62dbf39177ebbf896fc8a4a191c0"
+ },
+ {
+  "group": "Вождение",
+  "id": 527243,
+  "title": "Mad Skills Motocross 2 Eat.Sleep.Repeat",
+  "cats": [
+   14,
+   8
+  ],
+  "studio": 144710,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881957/2a0000019e37ae41ff73e595f266a748319b/pjpg464x261",
+  "sha256": "c0bbf118afbfeaa98bafac907efbd0dcc24255af8f502bfee4779ba7254e5191"
+ },
+ {
+  "group": "Вождение",
+  "id": 380556,
+  "title": "Car Traffic Puzzle",
+  "cats": [
+   8
+  ],
+  "studio": 79653,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881364/2a000001a1029c6363977b401cd81ebea06d/pjpg464x261",
+  "sha256": "56e0a79507e712ff784fe9eed3e850545e153830f2a913d9a1e35a71d3293526"
+ },
+ {
+  "group": "Головоломки",
+  "id": 292095,
+  "title": "Слияние Десять",
+  "cats": [
+   12,
+   5
+  ],
+  "studio": 59163,
+  "cover": "https://avatars.mds.yandex.net/get-games/3006389/2a0000018eacc3e13d615d0b5ae7acb6d640/pjpg464x261",
+  "sha256": "121fd7ed6886afa9a69f05b10b698a69a6a33c7d20bc6a9e0d8933b104db7671"
+ },
+ {
+  "group": "Спорт",
+  "id": 603179,
+  "title": "Блокфутбол: Футбольный менеджер 3D",
+  "cats": [
+   16,
+   17
+  ],
+  "studio": 138159,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881371/2a000001a0a131541ae91452c9afca3d8670/pjpg464x261",
+  "sha256": "21ccdfd80d915cb382761750f2d6bf38c058b4991b8dfc3f4fde1447d8328a1f"
+ },
+ {
+  "group": "Спорт",
+  "id": 464930,
+  "title": "Fiva 26: Футбол Онлайн",
+  "cats": [
+   8,
+   17
+  ],
+  "studio": 54628,
+  "cover": "https://avatars.mds.yandex.net/get-games/6300668/2a0000019eacc49ff6f775984e9f6ec52d34/pjpg464x261",
+  "sha256": "b9414658bf39ca3118c504db96df3797714eb02b1a82a061193111ac833f4459"
+ },
+ {
+  "group": "Спорт",
+  "id": 223558,
+  "title": "Бравл Старс Мега Симулятор",
+  "cats": [
+   3,
+   16
+  ],
+  "studio": 53305,
+  "cover": "https://avatars.mds.yandex.net/get-games/3006389/2a000001873e227215cb74fc096b7adfa0b9/pjpg464x261",
+  "sha256": "8016735e3669ada72f54a106159ef39c6903fc9a67e74ad930fedf8758a2f407"
+ },
+ {
+  "group": "Спорт",
+  "id": 254814,
+  "title": "Русский бильярд",
+  "cats": [
+   56,
+   17
+  ],
+  "studio": 69385,
+  "cover": "https://avatars.mds.yandex.net/get-games/2977039/2a000001961a59337cebe539946d5f89b8e5/pjpg464x261",
+  "sha256": "662e52c077e7c3a96b9f6ff39404e438e5ab479c066facbc1ed52341721be932"
+ },
+ {
+  "group": "Вождение",
+  "id": 523933,
+  "title": "Паркинг Мастер: Сортировка Машин",
+  "cats": [
+   12,
+   5
+  ],
+  "studio": 74430,
+  "cover": "https://avatars.mds.yandex.net/get-games/3006389/2a0000019dd00887bbf4e6020a11941f5504/pjpg464x261",
+  "sha256": "172656598a5db3308f8e58b184652b7428da3eaa3513d448561bd68f911d07e7"
+ },
+ {
+  "group": "Вождение",
+  "id": 592453,
+  "title": "Exile Survival",
+  "cats": [
+   170,
+   134
+  ],
+  "studio": 68788,
+  "cover": "https://avatars.mds.yandex.net/get-games/14244614/2a000001a0e6ca8f73816ca9807188146693/pjpg464x261",
+  "sha256": "98099b74e46b019dce2863935bf743cb1dfa27e883c9076dc5322479bc3c67e5"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 343194,
+  "title": "Магнитная рыбалка",
+  "cats": [
+   8,
+   16
+  ],
+  "studio": 51773,
+  "cover": "https://avatars.mds.yandex.net/get-games/6300668/2a000001965779501ea048ca5d7207184680/pjpg464x261",
+  "sha256": "ab99f5d3090af8870f20b0cd69623c53cb2837110add161b134d41bf802df677"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 403630,
+  "title": "Рыбалка сетями",
+  "cats": [
+   8,
+   16
+  ],
+  "studio": 51773,
+  "cover": "https://avatars.mds.yandex.net/get-games/6238841/2a000001956a934d9ef166da279bde122974/pjpg464x261",
+  "sha256": "e84b03f1df5e97cb92b9982ca2b71e84d382beb87a16737440b9cdb52de109bf"
+ },
+ {
+  "group": "Головоломки",
+  "id": 206027,
+  "title": "Block Puzzle Game",
+  "cats": [
+   5,
+   12
+  ],
+  "studio": 51477,
+  "cover": "https://avatars.mds.yandex.net/get-games/17782796/2a0000019e5e67f296f996c592f0be12af5e/pjpg464x261",
+  "sha256": "bcda66f8fe7fde3942b96b653970e007bb3425dd37b69ae079e94a0c7edd6f22"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 603196,
+  "title": "Авиамагнат: Небесные маршруты",
+  "cats": [
+   3,
+   5
+  ],
+  "studio": 144955,
+  "cover": "https://avatars.mds.yandex.net/get-games/17955142/2a000001a0deb31fd805b058ac469cd1f50c/pjpg464x261",
+  "sha256": "b2ed7ff9117e9915f1fd3316ab5c8b418e9368685e09c2a1748aca8655c1a5e6"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 447467,
+  "title": "Poker Den",
+  "cats": [
+   4,
+   19
+  ],
+  "studio": 122833,
+  "cover": "https://avatars.mds.yandex.net/get-games/17921938/2a00000199ce98d29bf1d41478cdd3a61c7a/pjpg464x261",
+  "sha256": "31c833bf1a9c465f14a65cf0a1475a08dc17e324ece009dc8fc3be0f5b4cf078"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 231257,
+  "title": "Короткие нарды",
+  "cats": [
+   56,
+   19
+  ],
+  "studio": 54981,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881371/2a0000018838a9a4b656ba9ffacdee98ea5f/pjpg464x261",
+  "sha256": "27ba5a0495bf64e6a2d8fd547e3dc2196d5fe68178e0deb11fa391e916d347e0"
+ },
+ {
+  "group": "Головоломки",
+  "id": 188287,
+  "title": "Судоку",
+  "cats": [
+   12
+  ],
+  "studio": 42084,
+  "cover": "https://avatars.mds.yandex.net/get-games/1892995/2a000001921002122fee1b8db9cf0375ea7d/pjpg464x261",
+  "sha256": "8448196a469744648773ecf4f6ef06598ca655ecea246792a9065484dd5bd5fe"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 482485,
+  "title": "Царская Кухня",
+  "cats": [
+   5,
+   16,
+   6
+  ],
+  "studio": 132924,
+  "cover": "https://avatars.mds.yandex.net/get-games/11385414/2a000001a1ac63eb5d307be0f170578bc254/pjpg464x261",
+  "sha256": "6fe7535cd43cc31f5564f4e05d1fe191556b34d8303a2ed30ef56969e9760728"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 521283,
+  "title": "Нарды Онлайн 3D",
+  "cats": [
+   12,
+   19
+  ],
+  "studio": 119339,
+  "cover": "https://avatars.mds.yandex.net/get-games/18762293/2a000001a260d40e7dd77946bac381d3c52a/pjpg464x261",
+  "sha256": "7ea77a0775d21df60a2b721b0ad93b9eb6d1c73f5eabf7250e85948bc90ba2cd"
+ },
+ {
+  "group": "Вождение",
+  "id": 491261,
+  "title": "Sueta Online",
+  "cats": [
+   8,
+   16
+  ],
+  "studio": 133664,
+  "cover": "https://avatars.mds.yandex.net/get-games/10152950/2a000001a228c9ab4b79371f1626c4502a75/pjpg464x261",
+  "sha256": "3fc5d913a02df61daac04f01304e748c2f36e8ae6f9d59bac14bf64e80925f5a"
+ },
+ {
+  "group": "Головоломки",
+  "id": 533906,
+  "title": "Очистка плиток: Помоги королю",
+  "cats": [
+   5,
+   12
+  ],
+  "studio": 124511,
+  "cover": "https://avatars.mds.yandex.net/get-games/17999008/2a0000019e5e3a4c1381b0bd46c071297a74/pjpg464x261",
+  "sha256": "658740adb5232f2368c6806491604fb71bc0fccfbe2cd56337bcceb4c0accd10"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 422546,
+  "title": "Кухня шефа",
+  "cats": [
+   9
+  ],
+  "studio": 84742,
+  "cover": "https://avatars.mds.yandex.net/get-games/1890793/2a0000019694e983f13ae2e5007a96e4d366/pjpg464x261",
+  "sha256": "e2798daa060bf2940a07e2321a9e44faaa74b74eaa27541843f912a7b7fc0d48"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 612281,
+  "title": "Готовим блюда: Строим ресторан",
+  "cats": [
+   5
+  ],
+  "studio": 124511,
+  "cover": "https://avatars.mds.yandex.net/get-games/6238841/2a000001a0cc6c17a466cae23f19ba44a479/pjpg464x261",
+  "sha256": "83b75dd85a1af8689bc9d607252622b969496bac1d1837afb09c2f6f753ff579"
+ },
+ {
+  "group": "Спорт",
+  "id": 553112,
+  "title": "Футбольный симулятор прицеливания в 3D",
+  "cats": [
+   8,
+   17
+  ],
+  "studio": 157330,
+  "cover": "https://avatars.mds.yandex.net/get-games/15351989/2a0000019f6aef08756603aa571abf2cc3d8/pjpg464x261",
+  "sha256": "e6e8a4eb6306e9cd6c4ba5294e3893b6fd8801f8b31582717405547c432b2b6c"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 386237,
+  "title": "Гравити Песочница 3Д",
+  "cats": [
+   3,
+   16
+  ],
+  "studio": 53748,
+  "cover": "https://avatars.mds.yandex.net/get-games/16511813/2a000001a2508c6b9682a3a4378834ffb940/pjpg464x261",
+  "sha256": "8821116ce12d7a11525e42444d89d9295e557d3a7b5279143ab068116930f4b3"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 357997,
+  "title": "Шахматы Гамбит",
+  "cats": [
+   12,
+   19
+  ],
+  "studio": 71014,
+  "cover": "https://avatars.mds.yandex.net/get-games/1890793/2a00000191bb93929143aa91b6f0a9e02718/pjpg464x261",
+  "sha256": "9156e7a7ddd7124086047e8acb4f5b93034184d0cccd04f060680d88fe30bcf6"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 554481,
+  "title": "Запуск и апгрейд самолетов",
+  "cats": [
+   3,
+   8
+  ],
+  "studio": 157330,
+  "cover": "https://avatars.mds.yandex.net/get-games/10152950/2a0000019f80046284e24f9432199e5dc84c/pjpg464x261",
+  "sha256": "95589ce0bebe0caf1e2381784d2d6763cf8cba4d01d031c54d204c2e4dc50852"
+ },
+ {
+  "group": "Вождение",
+  "id": 539752,
+  "title": "ШАШКИ на Машинах Онлайн",
+  "cats": [
+   8,
+   16
+  ],
+  "studio": 107192,
+  "cover": "https://avatars.mds.yandex.net/get-games/17921938/2a0000019f9e981be2fda679ee6b6df4669b/pjpg464x261",
+  "sha256": "6315c36195b8c48f8db1012517dc2a9e77c355b07f2bdec3c95113cb01202ed1"
+ },
+ {
+  "group": "Спорт",
+  "id": 526832,
+  "title": "Лига бокса",
+  "cats": [
+   3,
+   17
+  ],
+  "studio": 135839,
+  "cover": "https://avatars.mds.yandex.net/get-games/13012056/2a000001a24edf86eda91ad10b0b4ca4d4ea/pjpg464x261",
+  "sha256": "8a4cbe0c070cb33bdf10827d6a976db65fb4eb277228527ce88aefc9324dfe9c"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 538751,
+  "title": "Барбекю: Удаление и выполнение заказов",
+  "cats": [
+   5,
+   12
+  ],
+  "studio": 132905,
+  "cover": "https://avatars.mds.yandex.net/get-games/10152950/2a0000019e9fd9268de4487f061e348c7a7c/pjpg464x261",
+  "sha256": "60e4d502549f48346a1109f8453bb58ae904aea84b2677c381dff269737e2266"
+ },
+ {
+  "group": "Спорт",
+  "id": 228819,
+  "title": "Идеальный Ланчбокс",
+  "cats": [
+   9,
+   10
+  ],
+  "studio": 58612,
+  "cover": "https://avatars.mds.yandex.net/get-games/14244614/2a0000019ebc108680fcba4f0717d8bca758/pjpg464x261",
+  "sha256": "5bd678b6e2a1df2c88c8d5325fdc9ceac82a52d64d682fd85a704e8a27f567ce"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 260286,
+  "title": "Нарды Мастер",
+  "cats": [
+   19,
+   56
+  ],
+  "studio": 69805,
+  "cover": "https://avatars.mds.yandex.net/get-games/1892995/2a000001925821811f8fdab0302b607e0b39/pjpg464x261",
+  "sha256": "d85b36dd598d72de667677de65fdce7b19c2cb90c15dfc96e1e5b90bfc9a4caf"
+ },
+ {
+  "group": "Головоломки",
+  "id": 548299,
+  "title": "Плитки 3 в ряд: Уютный сад",
+  "cats": [
+   12,
+   21
+  ],
+  "studio": 143600,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881371/2a0000019fdb81cc2b98b5496dc108d5a4f6/pjpg464x261",
+  "sha256": "69bf7f50d9d487025714bd4c7cc002be716f5b710e3e99b1bf3330ccff5d7fac"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 341134,
+  "title": "Сим Сити: строить город плюс острова",
+  "cats": [
+   16,
+   137
+  ],
+  "studio": 47512,
+  "cover": "https://avatars.mds.yandex.net/get-games/6238841/2a000001927d107596f6b95b282b14b5b85c/pjpg464x261",
+  "sha256": "33d33a320f5beee21e0d1eb0329f1a2987c87c84b30cade034d002d89f7ca007"
+ },
+ {
+  "group": "Спорт",
+  "id": 575727,
+  "title": "Зона бильярда",
+  "cats": [
+   56,
+   17
+  ],
+  "studio": 164173,
+  "cover": "https://avatars.mds.yandex.net/get-games/13012056/2a000001a22b7218b099c2f55b6f1530a4e1/pjpg464x261",
+  "sha256": "e1cdd05bc9c5faa90e7e367bc00bc5f6f6322393f08d6e3775de20ae124a329a"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 230596,
+  "title": "Вкус Мечты Кухня и Ресторан",
+  "cats": [
+   5
+  ],
+  "studio": 56306,
+  "cover": "https://avatars.mds.yandex.net/get-games/12797757/2a0000018dd6b7432f12d6d1ba67b17ffbce/pjpg464x261",
+  "sha256": "c3f501c4c94f3292b92b7cd2b04b2f0242bd0bc969573f43166e5fe8351f8958"
+ },
+ {
+  "group": "Головоломки",
+  "id": 622003,
+  "title": "The Ultimate Doom",
+  "cats": [
+   1,
+   239
+  ],
+  "studio": 94670,
+  "cover": "https://avatars.mds.yandex.net/get-games/14244614/2a000001a106b14175b86469c3a84597548b/pjpg464x261",
+  "sha256": "3c76ec4e68eadd52fdc4f1ef8720ed5f4fae43b66974a8119129a2beabd3d312"
+ },
+ {
+  "group": "Головоломки",
+  "id": 478932,
+  "title": "Головоломка Блок Бласт",
+  "cats": [
+   12
+  ],
+  "studio": 132087,
+  "cover": "https://avatars.mds.yandex.net/get-games/17696815/2a0000019ac53687e9220b681fc89aeaa08b/pjpg464x261",
+  "sha256": "52ac477d6af6b3f49b589196bc1a462762fb3f52ef8709ea946d990a69e82285"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 198745,
+  "title": "Flight Simulator",
+  "cats": [
+   16
+  ],
+  "studio": 59312,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881371/2a00000183daec2fe3288c19878bbc7edf16/pjpg464x261",
+  "sha256": "3d1344711cf0c243bd2be91596b9cc430026aa64eccc02932124a91f18b80717"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 220959,
+  "title": "Нарды: Classic",
+  "cats": [
+   12,
+   19
+  ],
+  "studio": 42081,
+  "cover": "https://avatars.mds.yandex.net/get-games/1892995/2a00000187434618969dc4e9ca6cbaa2f7c7/pjpg464x261",
+  "sha256": "1d676bcffe9235e2e2eef7a833b6e716959f0e2daf3cf2b90001bcea1b1afa94"
+ },
+ {
+  "group": "Вождение",
+  "id": 246961,
+  "title": "Симулятор Русского Гаишника 3D",
+  "cats": [
+   8,
+   16
+  ],
+  "studio": 45127,
+  "cover": "https://avatars.mds.yandex.net/get-games/12797757/2a0000018dcd214549835666cd2c435105a2/pjpg464x261",
+  "sha256": "8df143f473ad17939742f7e247b9291122bbcda66fb184254d45700bf41a0707"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 342279,
+  "title": "FPV Симулятор Военного Дрона",
+  "cats": [
+   16,
+   1
+  ],
+  "studio": 90400,
+  "cover": "https://avatars.mds.yandex.net/get-games/17999008/2a000001a130c425b13ed90b1c776cfb2c8d/pjpg464x261",
+  "sha256": "ac857700fce11007282c280293f5dddc89b11bbf4dc548e91c98e9c80c64b0c1"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 526455,
+  "title": "Обби Магнат: Яйца = Деньги!",
+  "cats": [
+   5,
+   16
+  ],
+  "studio": 133714,
+  "cover": "https://avatars.mds.yandex.net/get-games/17999008/2a000001a1aa4bc21d6cf1294d5652bf7f17/pjpg464x261",
+  "sha256": "f87e3ddddc59c96d47169597fff6b8323aa2cb4c32fa932895933ad9dacf8f98"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 545890,
+  "title": "Маленький Шеф: Весёлая Кухня",
+  "cats": [
+   10,
+   9
+  ],
+  "studio": 158223,
+  "cover": "https://avatars.mds.yandex.net/get-games/6300668/2a0000019f0f7317d1318c6ed7af39194c07/pjpg464x261",
+  "sha256": "9eabcea983283351b2146bd9c98ab70d8d2488c415d0b365709742cc7273a7a7"
+ },
+ {
+  "group": "Спорт",
+  "id": 528777,
+  "title": "Чемпионат мира: Футбол и Хоккей",
+  "cats": [
+   5,
+   17
+  ],
+  "studio": 145971,
+  "cover": "https://avatars.mds.yandex.net/get-games/6300668/2a000001a0ca0e2f5cd55beaf9094b56ba57/pjpg464x261",
+  "sha256": "da3625293cb76cd491cd3ee6091c0150fb58b45fd513f0007010e26986426351"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 433665,
+  "title": "Кулинарные Истории",
+  "cats": [
+   5,
+   16
+  ],
+  "studio": 118644,
+  "cover": "https://avatars.mds.yandex.net/get-games/11385414/2a0000019880dfff61f1d4e4c3482d9da076/pjpg464x261",
+  "sha256": "8dc54317fe40385761073502bdf87499aec01b133697bd6df88bc5ddf6fe29de"
+ },
+ {
+  "group": "Головоломки",
+  "id": 182665,
+  "title": "Wood Block Classic",
+  "cats": [
+   5,
+   12
+  ],
+  "studio": 39281,
+  "cover": "https://avatars.mds.yandex.net/get-games/2977039/2a0000018040c9af6f4b0a4c577bb7d9e595/pjpg464x261",
+  "sha256": "4402ba6e2cec5f9c72def368350345547412eac90530cff3218c6524274f9b74"
+ },
+ {
+  "group": "Спорт",
+  "id": 232549,
+  "title": "Ударный герой: Забег к главарю",
+  "cats": [
+   5,
+   8
+  ],
+  "studio": 56680,
+  "cover": "https://avatars.mds.yandex.net/get-games/3006389/2a0000019e06b5974ef28819c338a4dba029/pjpg464x261",
+  "sha256": "d504a36fb9095b76d347a955279477e940fa7996445b1a8452a81d23f713ecb4"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 205827,
+  "title": "Фазенда",
+  "cats": [
+   16,
+   137
+  ],
+  "studio": 49964,
+  "cover": "https://avatars.mds.yandex.net/get-games/17955142/2a000001a0cff56a2373c68f48d9a19d391f/pjpg464x261",
+  "sha256": "5ca300e0f561cf49f20589526453973bb9010d966e8a3319607f379aa1f4bdac"
+ },
+ {
+  "group": "Вождение",
+  "id": 513633,
+  "title": "DriveHub Online",
+  "cats": [
+   8,
+   16
+  ],
+  "studio": 133664,
+  "cover": "https://avatars.mds.yandex.net/get-games/11374519/2a0000019d502ec8ba20066eb3df6c60890c/pjpg464x261",
+  "sha256": "38190a97d6f2730b0eadbd0cd07bd2ccf156decdc3b3ff2f4371a538beae6513"
+ },
+ {
+  "group": "Спорт",
+  "id": 603469,
+  "title": "Настоящий Баскетбол",
+  "cats": [
+   5,
+   17
+  ],
+  "studio": 148484,
+  "cover": "https://avatars.mds.yandex.net/get-games/18107970/2a000001a099848c7d29b931aabc009db2d3/pjpg464x261",
+  "sha256": "c53262fe8d91ff2a9501d9fa1816ab35e014052c7e01709653003084d65a79d4"
+ },
+ {
+  "group": "Головоломки",
+  "id": 188285,
+  "title": "Merge Blocks",
+  "cats": [
+   5,
+   12
+  ],
+  "studio": 42914,
+  "cover": "https://avatars.mds.yandex.net/get-games/1890793/2a00000183dca18a5986bb3069aad6294429/pjpg464x261",
+  "sha256": "bd2700233d2b72a7dde8f1c3dc40d64d37f88e7229cec93b1cb7952feb5df651"
+ },
+ {
+  "group": "Спорт",
+  "id": 187766,
+  "title": "Tap Dunk: Баскетбол",
+  "cats": [
+   5,
+   17
+  ],
+  "studio": 39432,
+  "cover": "https://avatars.mds.yandex.net/get-games/1892995/2a000001804ae6a1932d0d57228df8b49819/pjpg464x261",
+  "sha256": "8dfddf9941a77c2e16e1f6e81399c7f9f750100dce16d44e703a68a567aae2ec"
+ },
+ {
+  "group": "Головоломки",
+  "id": 490198,
+  "title": "Сортируй Стрелки",
+  "cats": [
+   12,
+   5
+  ],
+  "studio": 64001,
+  "cover": "https://avatars.mds.yandex.net/get-games/14244614/2a0000019d54c4aefffe8e6a3dae712e94c2/pjpg464x261",
+  "sha256": "636d492d8ba777d4661e7e3ff4b0b1f7255240738f04378879bda974ab360f98"
+ },
+ {
+  "group": "Головоломки",
+  "id": 428805,
+  "title": "Соедини Чиселки: Найди десятки и пары",
+  "cats": [
+   5,
+   12
+  ],
+  "studio": 49797,
+  "cover": "https://avatars.mds.yandex.net/get-games/1892995/2a000001a183cfc04451b6c9812a56bd79b9/pjpg464x261",
+  "sha256": "dea5dc0a52626b42270c3c7773f8d1122215506c0b82ee0fecc2feedba20cfec"
+ },
+ {
+  "group": "Спорт",
+  "id": 577944,
+  "title": "Рокет сокер дерби",
+  "cats": [
+   3,
+   14
+  ],
+  "studio": 135839,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881364/2a000001a24edf0f5f29e01956bf33e04ef4/pjpg464x261",
+  "sha256": "20f223b65865fe18dbc072bc7d2083224cda40dfa2d9e154a2f231646870d808"
+ },
+ {
+  "group": "Спорт",
+  "id": 358687,
+  "title": "Basket Duel",
+  "cats": [
+   3,
+   17
+  ],
+  "studio": 50159,
+  "cover": "https://avatars.mds.yandex.net/get-games/2977039/2a00000190c9bfb3d5f2c902d571faeecc1a/pjpg464x261",
+  "sha256": "4bb63f77fa6462ec88700ccb0bd55b27b8058cfecf3c504d883cf24d8641d4a1"
+ },
+ {
+  "group": "Вождение",
+  "id": 596248,
+  "title": "Рэгдолл Плейграунд",
+  "cats": [
+   5,
+   16
+  ],
+  "studio": 57010,
+  "cover": "https://avatars.mds.yandex.net/get-games/17955142/2a000001a074751ab977cf75784fbee1cc1e/pjpg464x261",
+  "sha256": "4e95f1f264348e4f888324433225e8edafae7933cea6213294b6691ec661e80b"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 467040,
+  "title": "Атака с воздуха. Защити базу",
+  "cats": [
+   1,
+   16
+  ],
+  "studio": 121688,
+  "cover": "https://avatars.mds.yandex.net/get-games/13012056/2a0000019944c07878016950fa721ea8bbc1/pjpg464x261",
+  "sha256": "8fe4f2182bc9d606c29c6eba6c4722973182f797aebba7d4b1e85a260a10e3f2"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 566987,
+  "title": "Мастер Нард",
+  "cats": [
+   19,
+   12
+  ],
+  "studio": 40730,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881371/2a000001a01172032f9c44901b4e3e028627/pjpg464x261",
+  "sha256": "0578a337fca55d3af3e03f61bc0d714e30fccbb218fdc0f94d22e70906c23b05"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 196005,
+  "title": "Джет Покер Онлайн",
+  "cats": [
+   135
+  ],
+  "studio": 29962,
+  "cover": "https://avatars.mds.yandex.net/get-games/16511813/2a000001a130504019616a1d4106e629e471/pjpg464x261",
+  "sha256": "2048f8cc0f0e76518fa07087bbd7646b0b793a29e39e9e54688eb03cf6c8b8ab"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 505180,
+  "title": "Космический Прорыв",
+  "cats": [
+   3,
+   1
+  ],
+  "studio": 139161,
+  "cover": "https://avatars.mds.yandex.net/get-games/16511813/2a000001a25a250b336ce4503218b66caf78/pjpg464x261",
+  "sha256": "d3be63db78fcc593305284b1917b51d9d9671b5f757ea60fc57fe1ab63773a38"
+ },
+ {
+  "group": "Спорт",
+  "id": 532356,
+  "title": "Кубок Мира 2026",
+  "cats": [
+   5,
+   17
+  ],
+  "studio": 61305,
+  "cover": "https://avatars.mds.yandex.net/get-games/2977039/2a0000019e4a5d657620a46636e56d682ed1/pjpg464x261",
+  "sha256": "f923bc5f4affbe2459fc1622f7a78b4fbb7e618fbe5bb6570ab89b9956d4def2"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 384922,
+  "title": "Видео Покер",
+  "cats": [
+   135
+  ],
+  "studio": 99691,
+  "cover": "https://avatars.mds.yandex.net/get-games/1890793/2a0000019325d9c378353f53bd0efa3019e4/pjpg464x261",
+  "sha256": "856ceefd66d7790f4f0cec114e34131b20fd911538305970cfc3a56c60cd66e3"
+ },
+ {
+  "group": "Вождение",
+  "id": 444444,
+  "title": "ACR: Гонки и Дрифт в Городе на BMW",
+  "cats": [
+   8,
+   16
+  ],
+  "studio": 64971,
+  "cover": "https://avatars.mds.yandex.net/get-games/14244614/2a0000019e48e8261adef4603587dce0c7f6/pjpg464x261",
+  "sha256": "ccce6d942d0f147189256bb2869f73fa139b9078eecdb910754afac1435cde73"
+ },
+ {
+  "group": "Головоломки",
+  "id": 96665,
+  "title": "Роскошный Маджонг",
+  "cats": [
+   5,
+   12
+  ],
+  "studio": 13,
+  "cover": "https://avatars.mds.yandex.net/get-games/11385414/2a000001a22c9e4b3d706486d23689dba309/pjpg464x261",
+  "sha256": "eb9906b905f25a56191ce852d3f6e46cef23b342950398d7401ca665b4525b29"
+ },
+ {
+  "group": "Головоломки",
+  "id": 371951,
+  "title": "Кубомания: Блок Пазл",
+  "cats": [
+   12,
+   5
+  ],
+  "studio": 99712,
+  "cover": "https://avatars.mds.yandex.net/get-games/14244614/2a000001a11361b89b0e9676472f6647eebc/pjpg464x261",
+  "sha256": "4f31ef7248065192182001ffa5142449a2a97c2d216daca7e3dfda5a8df028a4"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 198058,
+  "title": "Шахматный Мастер",
+  "cats": [
+   18,
+   19
+  ],
+  "studio": 46345,
+  "cover": "https://avatars.mds.yandex.net/get-games/1890793/2a00000188c9d47117530e35ca93e77e14fb/pjpg464x261",
+  "sha256": "61a5bda67e1d9d53f2a84e48ad2cbb529dfccd902ded8f226577f7ff38a63e18"
+ },
+ {
+  "group": "Спорт",
+  "id": 352358,
+  "title": "Паркур Платформер - Паззл",
+  "cats": [
+   3,
+   8
+  ],
+  "studio": 53983,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881957/2a00000190547e4c3a13ea20c7d85ad755fd/pjpg464x261",
+  "sha256": "d07583c94ddff2ac3959bc263e814a13683d80ae6bc177bd9eaee94da222d0b5"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 568619,
+  "title": "Дизайн Кафе",
+  "cats": [
+   12,
+   5
+  ],
+  "studio": 63709,
+  "cover": "https://avatars.mds.yandex.net/get-games/12797757/2a000001a0a9866429822b130ef9e8cff9c4/pjpg464x261",
+  "sha256": "8307bbc5d875c150ae4f12860a593704e81beb538ce4b1e2fc5423cf6bf771e7"
+ },
+ {
+  "group": "Спорт",
+  "id": 551381,
+  "title": "Реальный Футбол",
+  "cats": [
+   8,
+   17
+  ],
+  "studio": 61305,
+  "cover": "https://avatars.mds.yandex.net/get-games/3006389/2a0000019f552fdfae14c9637d18f0215fd3/pjpg464x261",
+  "sha256": "e80521a87443d2ee5b061f612a1ff4bc4d651e2809db4dc597c150b53c8d39ae"
+ },
+ {
+  "group": "Вождение",
+  "id": 428213,
+  "title": "Турбо BMW M5 CS",
+  "cats": [
+   8,
+   16
+  ],
+  "studio": 50927,
+  "cover": "https://avatars.mds.yandex.net/get-games/10152950/2a00000196457a9f39ce2d17192f55e77e61/pjpg464x261",
+  "sha256": "6fda73e4d3ac26c397c7dffa942cbdff00490d71e4ec48819ff76f85a8fcd8f6"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 179757,
+  "title": "Соединяй и совмещай",
+  "cats": [
+   137
+  ],
+  "studio": 34850,
+  "cover": "https://avatars.mds.yandex.net/get-games/14244614/2a000001a1ef3611e731ff5150cca2d27f72/pjpg464x261",
+  "sha256": "c805d273bc0cc830941a19b9af27d7b93309867867f1a58b896fd5470c2ad693"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 101245,
+  "title": "Марсиане",
+  "cats": [
+   1,
+   58
+  ],
+  "studio": 57769,
+  "cover": "https://avatars.mds.yandex.net/get-games/1890793/2a00000189c0708f63cf60e31b70347853b8/pjpg464x261",
+  "sha256": "5234dffeec6dc54a59078715161dd64ce156a2f016c059ba17c2d8a83c30963b"
+ },
+ {
+  "group": "Головоломки",
+  "id": 550788,
+  "title": "Скандинавский Маджонг: Уютный Дом",
+  "cats": [
+   12,
+   19
+  ],
+  "studio": 158223,
+  "cover": "https://avatars.mds.yandex.net/get-games/17782796/2a0000019fe7b33e3d7f5a4125fc69bb3df3/pjpg464x261",
+  "sha256": "33d96e6edca44fd97e155226bacfdd935b250dcfee0f3b7200e5b40d201533dd"
+ },
+ {
+  "group": "Спорт",
+  "id": 457938,
+  "title": "Футбол 2026. Чемпионат мира",
+  "cats": [
+   8,
+   17
+  ],
+  "studio": 30129,
+  "cover": "https://avatars.mds.yandex.net/get-games/15351989/2a0000019d91a14123ac0353cd070d3e8a4f/pjpg464x261",
+  "sha256": "af51b0ccac1e9d29508826eb211748fefe5c3a0b3223851e220e1848b753b8ca"
+ },
+ {
+  "group": "Спорт",
+  "id": 285739,
+  "title": "Бильярд 3D: Русский бильярд",
+  "cats": [
+   16,
+   17
+  ],
+  "studio": 77876,
+  "cover": "https://avatars.mds.yandex.net/get-games/11385414/2a0000018ed2e679d0c1a6ea61d5c40e8426/pjpg464x261",
+  "sha256": "111a256dba12634d199df2083b724a992ee5732993ada80677a1e62b444bf673"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 506063,
+  "title": "Fish to Feed",
+  "cats": [
+   5,
+   16
+  ],
+  "studio": 70899,
+  "cover": "https://avatars.mds.yandex.net/get-games/11385414/2a0000019cdb3d69ad0ec06681968ee624e2/pjpg464x261",
+  "sha256": "a2f656fecd03ae53f75f1ebe6f0b9b7ac245937ddac02c895bfca261078bfc8f"
+ },
+ {
+  "group": "Спорт",
+  "id": 534232,
+  "title": "Спрунки: Мега Хаос",
+  "cats": [
+   10,
+   5
+  ],
+  "studio": 43603,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881371/2a0000019e648cac7411615f65dfde2073fb/pjpg464x261",
+  "sha256": "9575a20aea00338cd35c33f62e872ba229e598c867db532ef1139e3bcd5eda29"
+ },
+ {
+  "group": "Головоломки",
+  "id": 523476,
+  "title": "Лесной 3D маджонг",
+  "cats": [
+   12,
+   21
+  ],
+  "studio": 63350,
+  "cover": "https://avatars.mds.yandex.net/get-games/1892995/2a0000019dc9666a7996bbf89ec51ff3808e/pjpg464x261",
+  "sha256": "583763ce0a27c04f7ee2f28ff329d623856c06cb3e137253151c5151adc13a88"
+ },
+ {
+  "group": "Спорт",
+  "id": 449121,
+  "title": "Обби: Ragdoll Бокс",
+  "cats": [
+   5,
+   16
+  ],
+  "studio": 48591,
+  "cover": "https://avatars.mds.yandex.net/get-games/11385414/2a0000019d76f0e5dd9309e57d8e7c9b31a1/pjpg464x261",
+  "sha256": "e56305603146de942c81f9d6a8ffc3f285896d42b65095ac6ad44d393146d407"
+ },
+ {
+  "group": "Головоломки",
+  "id": 494112,
+  "title": "Японские Кроссворды - Нонограм",
+  "cats": [
+   19,
+   12
+  ],
+  "studio": 132087,
+  "cover": "https://avatars.mds.yandex.net/get-games/17955142/2a0000019c2e3bd49d536a5a68230051b1fe/pjpg464x261",
+  "sha256": "8525261a26d3e2a2f9434c890c3d69f7fd6011d9010ed261fe6f1fdb6bd4dff0"
+ },
+ {
+  "group": "Спорт",
+  "id": 414156,
+  "title": "Роблокс Комбат Файт Симулятор! Нарисуй Супер Удар!",
+  "cats": [
+   1,
+   8
+  ],
+  "studio": 131139,
+  "cover": "https://avatars.mds.yandex.net/get-games/1890793/2a000001958400f179c916666ee1fba6f72b/pjpg464x261",
+  "sha256": "96f0b55e5bbb699f3514a82ef44f6097886330fd1ff262ffdb70b5b649897582"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 502685,
+  "title": "Растение против Зомби ПвЗ: Батл гибрид мод.",
+  "cats": [
+   8,
+   5
+  ],
+  "studio": 130506,
+  "cover": "https://avatars.mds.yandex.net/get-games/17999308/2a000001a229cc3af344760cd9546da04013/pjpg464x261",
+  "sha256": "223cc8d62ebd9c060c06012ce984996c8d595c29646b1856cb106e9b07676e18"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 129971,
+  "title": "Уголки от IgraFan",
+  "cats": [
+   19
+  ],
+  "studio": 11539,
+  "cover": "https://avatars.mds.yandex.net/get-games/10152950/2a0000018cb55de5ba55b20a0426eba3825d/pjpg464x261",
+  "sha256": "d3f247f2ecebef8e854ab31f554865de3536c18fee4a388adf37a8aac8137603"
+ },
+ {
+  "group": "Головоломки",
+  "id": 404499,
+  "title": "Block Puzzle Строитель Блоков",
+  "cats": [
+   12,
+   5
+  ],
+  "studio": 104509,
+  "cover": "https://avatars.mds.yandex.net/get-games/6238841/2a0000019479a741df1b5d5a749387fb0ee3/pjpg464x261",
+  "sha256": "5eada64137d5e05684b53bde8889d5dd358add9ad261f2087e2a30b6d1da1319"
+ },
+ {
+  "group": "Вождение",
+  "id": 370402,
+  "title": "Grand of Russia",
+  "cats": [
+   134,
+   16
+  ],
+  "studio": 42704,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881371/2a0000019377ac86a7470a2860b3005ed59c/pjpg464x261",
+  "sha256": "c121c5cb3c2929d14da2ee93e21f0a6dd7bd83c92a28ebd2911ce4e4c694dd0b"
+ },
+ {
+  "group": "Спорт",
+  "id": 178812,
+  "title": "Бильярд Пул 8",
+  "cats": [
+   5,
+   17
+  ],
+  "studio": 734,
+  "cover": "https://avatars.mds.yandex.net/get-games/2977039/2a0000017cc744fdc1f2efa6a2aed33fb4d2/pjpg464x261",
+  "sha256": "48fe9b0315048fbe30f8bc07e900b9c6dfa1bb6c4c167ece5ca41471d16d9063"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 184980,
+  "title": "Шахматы онлайн",
+  "cats": [
+   19
+  ],
+  "studio": 129469,
+  "cover": "https://avatars.mds.yandex.net/get-games/3006389/2a0000017f409fea9417fe4675ce547a61cd/pjpg464x261",
+  "sha256": "88b88e86d35f77e10b07cc9d16fb3bd11b1e8db40472e663b9887b344ed0caee"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 192112,
+  "title": "Золотая Антилопа Слот",
+  "cats": [
+   135
+  ],
+  "studio": 19368,
+  "cover": "https://avatars.mds.yandex.net/get-games/17999308/2a000001a10077ce6bcf776d8af812faf6d1/pjpg464x261",
+  "sha256": "ff2200564bee992abe068a0746333611ca0d0e7db44c6134159314536e7354e8"
+ },
+ {
+  "group": "Вождение",
+  "id": 234483,
+  "title": "Мотогонщик: Дорожный Беспредел",
+  "cats": [
+   8,
+   16
+  ],
+  "studio": 48591,
+  "cover": "https://avatars.mds.yandex.net/get-games/6300668/2a00000196f2d20d8a87d81c8790dae9dcbb/pjpg464x261",
+  "sha256": "5736f3158b09a016db420b2335d76725e4e5b14f7e2ab2db39ecae59bcd02b44"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 503823,
+  "title": "Шахматы онлайн с компьютером",
+  "cats": [
+   56,
+   19
+  ],
+  "studio": 65793,
+  "cover": "https://avatars.mds.yandex.net/get-games/2977039/2a0000019caa59c73197e6b556a8514d5035/pjpg464x261",
+  "sha256": "f4b365665ab2d61eda04d06fd4c51e990e2f643ab3bc7dbb268e9d44a2d25441"
+ },
+ {
+  "group": "Вождение",
+  "id": 624276,
+  "title": "Мотоциклы Режимы",
+  "cats": [
+   3,
+   8
+  ],
+  "studio": 61730,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881371/2a000001a1113686dd412f177eebf55342ec/pjpg464x261",
+  "sha256": "0addbdb261e84b5c29761e3472e104615d17302deeb7a3ced586f8db8b5e4440"
+ },
+ {
+  "group": "Спорт",
+  "id": 447172,
+  "title": "Football 2D Чемпионат мира 2026",
+  "cats": [
+   17,
+   8
+  ],
+  "studio": 42583,
+  "cover": "https://avatars.mds.yandex.net/get-games/15351989/2a0000019db65f2725fb04fc854e98e63a9e/pjpg464x261",
+  "sha256": "50362d4b99427efd9ad65a72ac220e5d9848e2a63b303d05603e1a944f907c22"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 234500,
+  "title": "Техас Холдем Покер",
+  "cats": [
+   135
+  ],
+  "studio": 48591,
+  "cover": "https://avatars.mds.yandex.net/get-games/17999008/2a000001a0f09d3a265aac134688b2d4b270/pjpg464x261",
+  "sha256": "5605699bc4fcad2bcdb4c0d2c48519fa9acfde6af7cba5ceafb83839fca34710"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 179400,
+  "title": "Шахматы Премиум Онлайн",
+  "cats": [
+   12,
+   19
+  ],
+  "studio": 29962,
+  "cover": "https://avatars.mds.yandex.net/get-games/17696815/2a000001a26021c7974f8dc44112aeee9cc4/pjpg464x261",
+  "sha256": "9399ae4f274b7865623263501a624bb64cd45be0b308c9a5d87a45a30046a2f2"
+ },
+ {
+  "group": "Головоломки",
+  "id": 197588,
+  "title": "Король Маджонга",
+  "cats": [
+   5,
+   12
+  ],
+  "studio": 83215,
+  "cover": "https://avatars.mds.yandex.net/get-games/1890793/2a000001866966267b464febfab99ae16811/pjpg464x261",
+  "sha256": "a0894efb4a53e2681a4d37f02ba0c0947ab548d707c209138b5227cfd2087764"
+ },
+ {
+  "group": "Вождение",
+  "id": 532315,
+  "title": "Stunt Bike 2D Paper Race",
+  "cats": [
+   3,
+   5
+  ],
+  "studio": 49881,
+  "cover": "https://avatars.mds.yandex.net/get-games/17782796/2a0000019e49e189bda71dbf878fa2d763d9/pjpg464x261",
+  "sha256": "b54351ce4e60ce6167016df5cfbc21af73fb2c9cc3607ed34eb56d5787c9d4a2"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 483751,
+  "title": "Тихая Рыбалка Новая",
+  "cats": [
+   5,
+   16
+  ],
+  "studio": 74355,
+  "cover": "https://avatars.mds.yandex.net/get-games/11385414/2a000001a24bf3be1183d80a561b6ed347e5/pjpg464x261",
+  "sha256": "8c0a085ca58c8ffa6ca83bd7e11413064255ae99953fe693b66bcde7b81a7824"
+ },
+ {
+  "group": "Спорт",
+  "id": 470482,
+  "title": "School Of Basketball",
+  "cats": [
+   17,
+   5
+  ],
+  "studio": 73810,
+  "cover": "https://avatars.mds.yandex.net/get-games/14244614/2a000001999d07505b95b1057a5109db1515/pjpg464x261",
+  "sha256": "e9755c9d813f9cdc233d5109acef2292f1dcbe140f6f989a4c6d6d0adccf53ba"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 569058,
+  "title": "Арквел",
+  "cats": [
+   134,
+   21
+  ],
+  "studio": 69203,
+  "cover": "https://avatars.mds.yandex.net/get-games/1892995/2a000001a180f3430552adff95c843bbe9e4/pjpg464x261",
+  "sha256": "5040e222fe7e21e6fff30427f11e7dbdc419928f651719e343d41040f20cce79"
+ },
+ {
+  "group": "Вождение",
+  "id": 272081,
+  "title": "М5 Асфальт 8: Дикие шашки",
+  "cats": [
+   8,
+   14
+  ],
+  "studio": 64971,
+  "cover": "https://avatars.mds.yandex.net/get-games/3006389/2a00000193186819d891bc5900d6a74e6882/pjpg464x261",
+  "sha256": "6516c447c1b105df30cbd5e8c9956dcf0822a03d26825bcfe6290d3db4c9ef6c"
+ },
+ {
+  "group": "Вождение",
+  "id": 492548,
+  "title": "ДПС Симулятор",
+  "cats": [
+   8,
+   16
+  ],
+  "studio": 186020,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881364/2a0000019d0b6d26fce8433d2d7f4ff026f1/pjpg464x261",
+  "sha256": "53aaf5752b9853160885fd75905460d3e3ef12a7e1f1d04a3c71a283e19fe102"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 627108,
+  "title": "Король клёва",
+  "cats": [
+   5,
+   16
+  ],
+  "studio": 73476,
+  "cover": "https://avatars.mds.yandex.net/get-games/17999308/2a000001a1201aa99396ca3d682324d7c564/pjpg464x261",
+  "sha256": "4a8c95e1d8d61298fd4a39f45990efb2ab6a56683c94945955d52476a241193a"
+ },
+ {
+  "group": "Головоломки",
+  "id": 492055,
+  "title": "Три Плитки: Три в ряд",
+  "cats": [
+   12,
+   5
+  ],
+  "studio": 80531,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881957/2a0000019daa7f11c6f6d81cb8e70795151e/pjpg464x261",
+  "sha256": "9d9b1f6daa2065da759628984e553a2cc675579f8b8cd697b37c76c7f3dcd5f3"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 473495,
+  "title": "Нарды Мировая Лига",
+  "cats": [
+   12,
+   19
+  ],
+  "studio": 130571,
+  "cover": "https://avatars.mds.yandex.net/get-games/11385414/2a000001a1c53e170740e6139395913a0a00/pjpg464x261",
+  "sha256": "635452f27abfc68fd7e117023302a0ea1b74d9de8dfa8911354782ed7526f049"
+ },
+ {
+  "group": "Головоломки",
+  "id": 378729,
+  "title": "Собери три: Тайна леса",
+  "cats": [
+   21,
+   12
+  ],
+  "studio": 100990,
+  "cover": "https://avatars.mds.yandex.net/get-games/16511813/2a00000199ebb23236d5044bbca96ae86699/pjpg464x261",
+  "sha256": "cd4589cfbb0e9f778a270f3c3b723b17c52edde078db253c650dac5fa7afaf6b"
+ },
+ {
+  "group": "Головоломки",
+  "id": 566883,
+  "title": "Судоку сложное",
+  "cats": [
+   12
+  ],
+  "studio": 129113,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881371/2a000001a089ea4bb62df41f0bcd844b8737/pjpg464x261",
+  "sha256": "36a0dd6ef81e8d68df1d397a3aa887379bc5e626ee8a8ecadfee445737768f9a"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 523628,
+  "title": "Авиасеть - глобальная авиационная стратегия",
+  "cats": [
+   16,
+   18
+  ],
+  "studio": 173749,
+  "cover": "https://avatars.mds.yandex.net/get-games/18880415/2a0000019eefa0fb3aa827d5dc30dcbf1d3d/pjpg464x261",
+  "sha256": "85cdb91997482d88a18b7c8305bac7198323fca8217947627790e908e3460c4a"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 522918,
+  "title": "Рыбалка: Трофейный улов",
+  "cats": [
+   8,
+   16
+  ],
+  "studio": 99712,
+  "cover": "https://avatars.mds.yandex.net/get-games/11374519/2a0000019dd3d9a6a4a08ba41b2537726219/pjpg464x261",
+  "sha256": "7586b5785523f1c7445df3d9084274469b8b3c4d0fcfb219168598b52eb04212"
+ },
+ {
+  "group": "Спорт",
+  "id": 556102,
+  "title": "Футбольные Дуэли: Лига Чемпионов",
+  "cats": [
+   3,
+   17
+  ],
+  "studio": 99620,
+  "cover": "https://avatars.mds.yandex.net/get-games/1890793/2a0000019fd7a0711f4b8a675f2e15320f84/pjpg464x261",
+  "sha256": "4efbb156d92531158f5e30d0e61a95530a096d446c77b041af3362e3c1af531f"
+ },
+ {
+  "group": "Головоломки",
+  "id": 96671,
+  "title": "Ultimate Sudoku",
+  "cats": [
+   19,
+   12
+  ],
+  "studio": 13,
+  "cover": "https://avatars.mds.yandex.net/get-games/17999308/2a0000019e2bf3696799568a20ead84953da/pjpg464x261",
+  "sha256": "eed5a9bfe1c7fc86578c37209a65c3ea2e557cdb7b94c5cf5c27799271e8e0b1"
+ },
+ {
+  "group": "Головоломки",
+  "id": 179343,
+  "title": "Fireboy &amp; Watergirl Fairy Tales 6",
+  "cats": [
+   56,
+   12
+  ],
+  "studio": 57875,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881371/2a0000017cdc063c84c60dd3292eecccdd46/pjpg464x261",
+  "sha256": "81109c0db129cfa563b46e9c4ca22bd293c74ee2083329608cfb7f7e1f1cbbc2"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 228794,
+  "title": "Шахматы Ру",
+  "cats": [
+   56,
+   19
+  ],
+  "studio": 119339,
+  "cover": "https://avatars.mds.yandex.net/get-games/10152950/2a000001a06839ec55e2ff21dc7e883e0c4d/pjpg464x261",
+  "sha256": "0ac7a1aaa49d81ac1efc8918be52ea54ffe560e516ec215b652fab0e6374c5de"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 544507,
+  "title": "Покер на Костях",
+  "cats": [
+   135
+  ],
+  "studio": 129033,
+  "cover": "https://avatars.mds.yandex.net/get-games/17999008/2a0000019f6b3fbe0b6595b53ff6273df273/pjpg464x261",
+  "sha256": "bc2dfab6cc0b339b92a56942078f0eccf44bb1a7029e870cd33e70f13dce3377"
+ },
+ {
+  "group": "Вождение",
+  "id": 197110,
+  "title": "Soviet Car: Simulator",
+  "cats": [
+   14,
+   16
+  ],
+  "studio": 42704,
+  "cover": "https://avatars.mds.yandex.net/get-games/1892995/2a000001861e1088c616ea98544aa0f3d2fc/pjpg464x261",
+  "sha256": "6e521eb258469472573d84ddf388ba2f704678050e2d5bafcffb7b7b7a933bd3"
+ },
+ {
+  "group": "Спорт",
+  "id": 375644,
+  "title": "Рэгдолл Футбол На Двоих",
+  "cats": [
+   17,
+   56
+  ],
+  "studio": 71762,
+  "cover": "https://avatars.mds.yandex.net/get-games/17782796/2a0000019e0e6f7f0215e67f990b0c391996/pjpg464x261",
+  "sha256": "d766b6a49b4b1ffba18ea2ebc77fe5ff240bbba1b9478fd1a4f16f85b94ace45"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 98781,
+  "title": "Покер Texas Hold'em",
+  "cats": [
+   135
+  ],
+  "studio": 734,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881371/2a0000017c26a59dbe18abe9d11cda31542e/pjpg464x261",
+  "sha256": "8a707b2d6d81048d29f4314dc482d5cc3dbf9eeba58580f97028ba62d397efe5"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 446266,
+  "title": "Кулинарная Империя",
+  "cats": [
+   5,
+   16
+  ],
+  "studio": 175,
+  "cover": "https://avatars.mds.yandex.net/get-games/15351989/2a00000199bf80169a21b9767c6080992c53/pjpg464x261",
+  "sha256": "e95ab9d5d767c21551488bcf8b293ab211416268cc3b416a551a221ea0bd4f01"
+ },
+ {
+  "group": "Головоломки",
+  "id": 561724,
+  "title": "Тетрамино: классика",
+  "cats": [
+   12,
+   5
+  ],
+  "studio": 156943,
+  "cover": "https://avatars.mds.yandex.net/get-games/17999308/2a000001a11233ef35ff20c3d9d0ab237502/pjpg464x261",
+  "sha256": "35b5481058c166c76b0d21ed2aae5ed037ad1f8ec885e673c473f75921c7bad7"
+ },
+ {
+  "group": "Спорт",
+  "id": 524116,
+  "title": "Злые Парни против Пати Челиков",
+  "cats": [
+   3,
+   1
+  ],
+  "studio": 142638,
+  "cover": "https://avatars.mds.yandex.net/get-games/16928287/2a0000019dd2233ee97e2d4633ba36f3174d/pjpg464x261",
+  "sha256": "e29838703b0c6b07cfcddac1b983221cd8f09ba825152535eba07ec61b5453a1"
+ },
+ {
+  "group": "Головоломки",
+  "id": 435796,
+  "title": "Криптограмма: Шифр",
+  "cats": [
+   12
+  ],
+  "studio": 25713,
+  "cover": "https://avatars.mds.yandex.net/get-games/17999008/2a0000019a01a7df581188d2295c0e27fbf8/pjpg464x261",
+  "sha256": "ca92214459e69caf71ac6fe5efae0557b41cbc6014bdf0dfa2584d6a0b7bb789"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 256190,
+  "title": "Bomber XXL",
+  "cats": [
+   3,
+   1
+  ],
+  "studio": 68361,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881364/2a0000018cabddcadd7fe2ff6023376778c4/pjpg464x261",
+  "sha256": "d16da47726e245efa6cfb00c1e6702f1394deef3e6ea0758870ed2d16ea79a32"
+ },
+ {
+  "group": "Вождение",
+  "id": 449371,
+  "title": "NSR: Уличные гонки",
+  "cats": [
+   14,
+   16
+  ],
+  "studio": 123615,
+  "cover": "https://avatars.mds.yandex.net/get-games/11374519/2a000001a083f17d8c33c4fe994e8d667c93/pjpg464x261",
+  "sha256": "c45a2a31d839c1009be169cf1c5ead5db0779eaa37a252f33260daa372265e34"
+ },
+ {
+  "group": "Спорт",
+  "id": 103799,
+  "title": "Soccer Caps Game",
+  "cats": [
+   17,
+   56
+  ],
+  "studio": 533,
+  "cover": "https://avatars.mds.yandex.net/get-games/1890793/2a000001746408a8392089c2f6ff07d3f136/pjpg464x261",
+  "sha256": "2162396cc4bbcd396d40a0f649feb8bf4fbb8565c4a199ccefa1cd5a1bfdb690"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 403918,
+  "title": "Шахматы онлайн на двоих",
+  "cats": [
+   19,
+   56
+  ],
+  "studio": 109878,
+  "cover": "https://avatars.mds.yandex.net/get-games/1892995/2a0000019472cf40666dd44bf96a9277cf16/pjpg464x261",
+  "sha256": "ded2a0a8b10e7c39e461f0b5113ceb0a736839fdc1d47ba0dd96895768183f9e"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 219275,
+  "title": "Лас-Вегас Покер",
+  "cats": [
+   135
+  ],
+  "studio": 3,
+  "cover": "https://avatars.mds.yandex.net/get-games/1892995/2a000001889ab532fc7bca7937868f05ccf0/pjpg464x261",
+  "sha256": "bb3ac04b9f4b4edcccb86b86118ebe4d72a3bdcf05f671e75eba9795781560b7"
+ },
+ {
+  "group": "Спорт",
+  "id": 295395,
+  "title": "Бильярд на прохождение",
+  "cats": [
+   16,
+   17
+  ],
+  "studio": 84742,
+  "cover": "https://avatars.mds.yandex.net/get-games/18107970/2a000001a1f37900ae3edefc6c3030f70c97/pjpg464x261",
+  "sha256": "1bcdc19e3d0772aad80dcf41452ce864417b52c2e225c58c7ceb74f4323c6430"
+ },
+ {
+  "group": "Спорт",
+  "id": 348612,
+  "title": "Dude Simulator",
+  "cats": [
+   1,
+   16
+  ],
+  "studio": 71314,
+  "cover": "https://avatars.mds.yandex.net/get-games/12797757/2a0000019092438a7ae0f5b5e7cc30ba9c57/pjpg464x261",
+  "sha256": "c331dc161052fd59c1d8e432e85c664422de5c542fc7bc36632ab3a350144fdc"
+ },
+ {
+  "group": "Спорт",
+  "id": 526238,
+  "title": "ММА: Арена Боя",
+  "cats": [
+   16,
+   17
+  ],
+  "studio": 46345,
+  "cover": "https://avatars.mds.yandex.net/get-games/6300668/2a0000019e1cedb45f048a726e91bb4771ea/pjpg464x261",
+  "sha256": "c6c19d82ee2be93952711df0b24bd94083b21ceeef220b990c84d0056e7b991c"
+ },
+ {
+  "group": "Спорт",
+  "id": 98435,
+  "title": "3D Русский Бильярд",
+  "cats": [
+   19,
+   56
+  ],
+  "studio": 390,
+  "cover": "https://avatars.mds.yandex.net/get-games/11385414/2a000001954d176371a16f83c41c6ffb971c/pjpg464x261",
+  "sha256": "4d237d926e6e00d4f46cc5eedbcfc86e9c8562331d8d84a930ccc5abc1f00eed"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 102093,
+  "title": "Ферма Мечты",
+  "cats": [
+   5,
+   16
+  ],
+  "studio": 1225,
+  "cover": "https://avatars.mds.yandex.net/get-games/6238841/2a0000018c574a10739ce062730333592b2f/pjpg464x261",
+  "sha256": "9264a859935e25963d6ead0b6ed8a0179cc8c3064e4bf6d43da875a640bebdf6"
+ },
+ {
+  "group": "Спорт",
+  "id": 513885,
+  "title": "Открой Кейс: симулятор открытия кейсов",
+  "cats": [
+   5,
+   16
+  ],
+  "studio": 136369,
+  "cover": "https://avatars.mds.yandex.net/get-games/1890793/2a000001a0809865216dce2cc27d8471c502/pjpg464x261",
+  "sha256": "e6206975da9d8c0fea4ad1e81d399514688449c07ce5b99c52d7ed54048d2c0f"
+ },
+ {
+  "group": "Спорт",
+  "id": 285639,
+  "title": "DTA 6",
+  "cats": [
+   1
+  ],
+  "studio": 49352,
+  "cover": "https://avatars.mds.yandex.net/get-games/11374519/2a0000018d13ddc397b9ba927be4e3f33f4f/pjpg464x261",
+  "sha256": "cb44e9fa40fee6ea799cb20248dced5f0714456538abded17d98e49d36394f63"
+ },
+ {
+  "group": "Спорт",
+  "id": 462460,
+  "title": "Бойцовский клуб",
+  "cats": [
+   8,
+   5
+  ],
+  "studio": 77031,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881957/2a000001a052403c59449e5c27be445c2566/pjpg464x261",
+  "sha256": "95c6ee0da9eb960363f102194a9607b58c406ddd8c424ca7bf110e9a38f19916"
+ },
+ {
+  "group": "Спорт",
+  "id": 434642,
+  "title": "PROКарьера: Симулятор карьеры футболиста",
+  "cats": [
+   5,
+   16
+  ],
+  "studio": 75451,
+  "cover": "https://avatars.mds.yandex.net/get-games/6300668/2a0000019c65b54cd83578cfb95c305e482c/pjpg464x261",
+  "sha256": "e46d60acfbdefc1cadfff76336280af212b5a87d5527ce52b982f787cf69787b"
+ },
+ {
+  "group": "Вождение",
+  "id": 609237,
+  "title": "Truck Wars - Собери и Сражайся",
+  "cats": [
+   3,
+   5
+  ],
+  "studio": 146187,
+  "cover": "https://avatars.mds.yandex.net/get-games/16928287/2a000001a0f830a222ab23e3a9be2af38830/pjpg464x261",
+  "sha256": "9e1d2e0c033f794e342397de075f7b6c0af5b4d06f7c88c0000c0cf64f3a81ba"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 415999,
+  "title": "Пищевой Магнат",
+  "cats": [
+   137
+  ],
+  "studio": 58190,
+  "cover": "https://avatars.mds.yandex.net/get-games/6300668/2a00000197fd48c4ea23c8e73daa9c3a6275/pjpg464x261",
+  "sha256": "3757f50b17ceed518f75c15c64559270a88c306a06c9217c99769476f386b079"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 405669,
+  "title": "классический Блек Джек",
+  "cats": [
+   4
+  ],
+  "studio": 108569,
+  "cover": "https://avatars.mds.yandex.net/get-games/10152950/2a0000019e9c59560ca856de9f65034c1fdd/pjpg464x261",
+  "sha256": "c8871c0083f980cecf8dc82e6a78b63d2bf441a9c6fabc8da0c95ad143897141"
+ },
+ {
+  "group": "Спорт",
+  "id": 520274,
+  "title": "За Гаражами",
+  "cats": [
+   1,
+   16
+  ],
+  "studio": 77031,
+  "cover": "https://avatars.mds.yandex.net/get-games/11374519/2a000001a2505ad76cc86d4b410e253ab672/pjpg464x261",
+  "sha256": "7110765fdef1b3933f7bbd3cf9396406021b468b710a0d49803f560bc53d87a4"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 96506,
+  "title": "Мафия Покер",
+  "cats": [
+   135
+  ],
+  "studio": 3,
+  "cover": "https://avatars.mds.yandex.net/get-games/1890793/2a0000016990c5a276bb7ef60f3230b5374e/pjpg464x261",
+  "sha256": "288523836ab7eebfe6bc5763ee78944d14ae06115fd4c7cd750c46b73500f2a3"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 212904,
+  "title": "Шашки+",
+  "cats": [
+   12,
+   19
+  ],
+  "studio": 102,
+  "cover": "https://avatars.mds.yandex.net/get-games/10152950/2a0000018c5e880e20167f529caa2e30d754/pjpg464x261",
+  "sha256": "c21b67720c75ba857d04672c86c0e4104214d104585e327cb2ffbace3cad7713"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 602399,
+  "title": "Бревнолёт: Дед на взлёт",
+  "cats": [
+   3,
+   5
+  ],
+  "studio": 70858,
+  "cover": "https://avatars.mds.yandex.net/get-games/17955142/2a000001a0a04818ed0fea567847edebc878/pjpg464x261",
+  "sha256": "9f78175696c57f28ea89b09e3777c2a82a391a5601e0f639ba4c5aaf396e3a61"
+ },
+ {
+  "group": "Головоломки",
+  "id": 541169,
+  "title": "Tile Tales: Ремонт и дизайн",
+  "cats": [
+   12,
+   21
+  ],
+  "studio": 51837,
+  "cover": "https://avatars.mds.yandex.net/get-games/6238841/2a000001a233e373bff93d16a3627a189b2c/pjpg464x261",
+  "sha256": "db91d8bd85f4337d2f90954a120c929eaadcbc99f620ae405f464a44c94aab87"
+ },
+ {
+  "group": "Головоломки",
+  "id": 208493,
+  "title": "Пазл Блоки Сборник",
+  "cats": [
+   12,
+   5
+  ],
+  "studio": 49377,
+  "cover": "https://avatars.mds.yandex.net/get-games/17696815/2a000001a264089958eaad6aec3d787b6c2a/pjpg464x261",
+  "sha256": "ab5e823d348b460d8b767397367ead626227520ac7ad40819d123f429da9158a"
+ },
+ {
+  "group": "Головоломки",
+  "id": 589360,
+  "title": "Маджонг Дзен",
+  "cats": [
+   12,
+   5
+  ],
+  "studio": 59969,
+  "cover": "https://avatars.mds.yandex.net/get-games/11374519/2a000001a208a2847717a56d53f2c0bcdfea/pjpg464x261",
+  "sha256": "537280503501aaa055d57c251aa3df971876661d1daa158a83ba13475d96f911"
+ },
+ {
+  "group": "Головоломки",
+  "id": 605498,
+  "title": "Serious Sam: The First Encounter",
+  "cats": [
+   3,
+   1
+  ],
+  "studio": 117984,
+  "cover": "https://avatars.mds.yandex.net/get-games/11374519/2a000001a09fdfd8f6839e2cc510e17e283e/pjpg464x261",
+  "sha256": "d4d5f6c611d350a5d3fa1d912032feb5bb3e84a02c39adbdc86dbd720ad5e084"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 485384,
+  "title": "Рыбное место",
+  "cats": [
+   8,
+   16
+  ],
+  "studio": 133796,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881957/2a0000019df07335f6c64714c5a1564f45d9/pjpg464x261",
+  "sha256": "d96a0d62b7e2b076cfa7fa160dce162731e65213616cb2bc5bdf68fa832af201"
+ },
+ {
+  "group": "Спорт",
+  "id": 191108,
+  "title": "Звезда баскетбола",
+  "cats": [
+   5,
+   17
+  ],
+  "studio": 38959,
+  "cover": "https://avatars.mds.yandex.net/get-games/1890793/2a0000018171b18e3e96d33e75ef395573da/pjpg464x261",
+  "sha256": "18068d8bc8de81ba3785c9a77697755a645a85ffcce84dba992d9b203b00e9dc"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 174897,
+  "title": "Just Poker Online",
+  "cats": [
+   4,
+   19
+  ],
+  "studio": 36710,
+  "cover": "https://avatars.mds.yandex.net/get-games/17955142/2a0000019c05e91d7cdd6a4d7351fc6dc6e3/pjpg464x261",
+  "sha256": "38c56c02ad94882c3bc0c1caa3d6de4714e78aa84333bbab7cb5976a4c43c7c2"
+ },
+ {
+  "group": "Головоломки",
+  "id": 253526,
+  "title": "Судоку Гуру - классический судоку",
+  "cats": [
+   12,
+   5
+  ],
+  "studio": 67462,
+  "cover": "https://avatars.mds.yandex.net/get-games/17696815/2a0000019b362f75fca6bb527125d7f5cc53/pjpg464x261",
+  "sha256": "56ee4b0f7babe52e678700bf1999e55ca5f8c2d11a56962518d0ad15b98ddd6e"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 539801,
+  "title": "Гастро Таун",
+  "cats": [
+   12,
+   5
+  ],
+  "studio": 69411,
+  "cover": "https://avatars.mds.yandex.net/get-games/11385414/2a000001a1ee0346b5d4f3fa69f1eec333c1/pjpg464x261",
+  "sha256": "4a8d20cb82fe23bc32a4ad68e7dea16ad6415c133b1c13fb8cbbd8ef22e86a37"
+ },
+ {
+  "group": "Вождение",
+  "id": 541682,
+  "title": "Обби: Гонка на Машине по Клавиатуре",
+  "cats": [
+   14,
+   5
+  ],
+  "studio": 133714,
+  "cover": "https://avatars.mds.yandex.net/get-games/6238841/2a0000019fd21e12c99a7a01d6d12af3895f/pjpg464x261",
+  "sha256": "b975bf1031ab05f8bd774e09707656a3e7313a894776f7df7054630c3255b532"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 503730,
+  "title": "Волшебные шахматы",
+  "cats": [
+   56,
+   19
+  ],
+  "studio": 152049,
+  "cover": "https://avatars.mds.yandex.net/get-games/3006389/2a0000019f28f7f7841b4f59c119c4b75dd4/pjpg464x261",
+  "sha256": "96bf6ed1ff1358d55c80f73685e9f2f547920d0d77af7342fa73fa533972c128"
+ },
+ {
+  "group": "Вождение",
+  "id": 613958,
+  "title": "Симулятор Дровосека 3D",
+  "cats": [
+   170,
+   16
+  ],
+  "studio": 146187,
+  "cover": "https://avatars.mds.yandex.net/get-games/17999308/2a000001a252a2f86875af07ee0dfc5d6466/pjpg464x261",
+  "sha256": "04c46924152369da7cde8fb1896e5d99881696cab51e9913829fc88605fc5342"
+ },
+ {
+  "group": "Вождение",
+  "id": 489491,
+  "title": "Soda Sandbox",
+  "cats": [
+   3,
+   16
+  ],
+  "studio": 78063,
+  "cover": "https://avatars.mds.yandex.net/get-games/1890793/2a0000019dae8c2326d4e7be27d17b45355b/pjpg464x261",
+  "sha256": "796f91b4079f5250dce3e88db3ad4c8acb030d5e331f6abbe9896aaff2fc5d15"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 490746,
+  "title": "Супермаркет котят: Сопоставь и удали",
+  "cats": [
+   5,
+   12
+  ],
+  "studio": 124511,
+  "cover": "https://avatars.mds.yandex.net/get-games/17955142/2a0000019bdbaf5bb5811dfa99365ed15480/pjpg464x261",
+  "sha256": "4a9ea79e1f17e14e1fe417e6ef01f15d2b858632d0bd259add06efd3ffba7f23"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 467862,
+  "title": "Секретный Соус",
+  "cats": [
+   5,
+   12
+  ],
+  "studio": 96347,
+  "cover": "https://avatars.mds.yandex.net/get-games/17999008/2a0000019a3b10aaf8e0bcd213d0dd078813/pjpg464x261",
+  "sha256": "638c772189df8da84d27c6a92e892b457ad816f61d518d94fe3bbea7871fb8b1"
+ },
+ {
+  "group": "Вождение",
+  "id": 607174,
+  "title": "Груз и грязь",
+  "cats": [
+   16
+  ],
+  "studio": 89948,
+  "cover": "https://avatars.mds.yandex.net/get-games/16928287/2a000001a0af81cf5861822bf6adbcef5b0f/pjpg464x261",
+  "sha256": "91cefb345233bf791117a14e25714d619d67db4f2e8dd84ed9444b6bb09f292f"
+ },
+ {
+  "group": "Вождение",
+  "id": 553478,
+  "title": "Evo Drift Park",
+  "cats": [
+   14,
+   16
+  ],
+  "studio": 61831,
+  "cover": "https://avatars.mds.yandex.net/get-games/2977039/2a000001a015cc60475705ebc661f0d7a48a/pjpg464x261",
+  "sha256": "dbb0979320cadbc9f18a88180cc27dc849ddf8bfbf91a5459e3b26cabecfc8e0"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 562548,
+  "title": "Нарды мастеров",
+  "cats": [
+   19,
+   18
+  ],
+  "studio": 157293,
+  "cover": "https://avatars.mds.yandex.net/get-games/18107970/2a0000019fd1eda596393e06199db53fc7c7/pjpg464x261",
+  "sha256": "102bc25d3d9087d3f47859ed97cb2d1a03fb46a6ef05d8495f2c6894abf3a81d"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 133810,
+  "title": "Длинные Нарды Турнир",
+  "cats": [
+   56,
+   19
+  ],
+  "studio": 3212,
+  "cover": "https://avatars.mds.yandex.net/get-games/1890793/2a000001803d3f585ae53015d6e4b67f102b/pjpg464x261",
+  "sha256": "9d8d3fe2aee78eed1bf5ba8d2812718f53ce559f51a18678141e41336fca9a41"
+ },
+ {
+  "group": "Головоломки",
+  "id": 484187,
+  "title": "Три в ряд: Вокруг света",
+  "cats": [
+   12,
+   21
+  ],
+  "studio": 102427,
+  "cover": "https://avatars.mds.yandex.net/get-games/18762293/2a0000019d82583e2295c1f13f78520ab553/pjpg464x261",
+  "sha256": "39a0f19e9b0bf6e312e20aaa7639426fadfa8aff0020796b0aef150d250dc053"
+ },
+ {
+  "group": "Спорт",
+  "id": 456966,
+  "title": "Ударь злую училку: Рэгдолл-шоу",
+  "cats": [
+   3,
+   5
+  ],
+  "studio": 57010,
+  "cover": "https://avatars.mds.yandex.net/get-games/17955142/2a000001a03ba5a95c604f514f9cb4dbac90/pjpg464x261",
+  "sha256": "0addf755308f56fa8b44eecf007bfc27bad02407bdbac322278c4c603daffdad"
+ },
+ {
+  "group": "Спорт",
+  "id": 277316,
+  "title": "Pool (Американский бильярд)",
+  "cats": [
+   17,
+   56
+  ],
+  "studio": 57504,
+  "cover": "https://avatars.mds.yandex.net/get-games/10152950/2a0000018c447cb1fd1b12ee3ba72fbf6432/pjpg464x261",
+  "sha256": "167a1c60b708ff9c27a265ef68c596e1aaeddcf00551c4c482ac7c7347cdf6b1"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 490861,
+  "title": "Рыбалка без правил",
+  "cats": [
+   16,
+   17
+  ],
+  "studio": 46332,
+  "cover": "https://avatars.mds.yandex.net/get-games/2977039/2a000001a1b75eaa2907f14c7d59038ecd48/pjpg464x261",
+  "sha256": "d2a0def94e9639f84be31aa98e0a54d483b3fa31365a1fd45aae12290c404a34"
+ },
+ {
+  "group": "Спорт",
+  "id": 526785,
+  "title": "Баскетбольная лига",
+  "cats": [
+   3,
+   17
+  ],
+  "studio": 135839,
+  "cover": "https://avatars.mds.yandex.net/get-games/17782796/2a000001a250a0e362fe20c2b5bdde2e4481/pjpg464x261",
+  "sha256": "4d182f6d6950f8059039016e4b4f70a0e2b9a20db774fb04ae063791f2a305fe"
+ },
+ {
+  "group": "Головоломки",
+  "id": 524513,
+  "title": "Лапкино: Маджонг три в ряд",
+  "cats": [
+   12,
+   21
+  ],
+  "studio": 85867,
+  "cover": "https://avatars.mds.yandex.net/get-games/2977039/2a0000019fadb7d15161af9ec8fb4a254a0c/pjpg464x261",
+  "sha256": "b92b3fc72926c08f9fcabac3be2c35c1186248ac95d54e9c29f30f539ec685ce"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 494161,
+  "title": "Merge Cake",
+  "cats": [
+   12,
+   5
+  ],
+  "studio": 52017,
+  "cover": "https://avatars.mds.yandex.net/get-games/18762293/2a0000019c78a91f70ba6f8c88041ba77592/pjpg464x261",
+  "sha256": "e3165d54524438cf0e432a666dfadaf65e5d6b914779affb9525a0142611501c"
+ },
+ {
+  "group": "Спорт",
+  "id": 442745,
+  "title": "Веселый Рэгдолл Челлендж! Сборник Мини Игр!",
+  "cats": [
+   8,
+   1
+  ],
+  "studio": 131139,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881371/2a00000197b169056b8f228e40efd61e20c4/pjpg464x261",
+  "sha256": "5505ffac5613bef9bb9f7b10fe2a77790f7e6405ea61e467d0ad06b91a94bfd3"
+ },
+ {
+  "group": "Спорт",
+  "id": 378742,
+  "title": "Бильярд клуб: 8 шаров",
+  "cats": [
+   17
+  ],
+  "studio": 129469,
+  "cover": "https://avatars.mds.yandex.net/get-games/6238841/2a000001926b388badca4c65e8594bcb9f7f/pjpg464x261",
+  "sha256": "d2bd77669bcdeeef6a9df1d31b55df4100babaa21cd2ff9b512d6d85857eb1c9"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 563551,
+  "title": "Сад слияний",
+  "cats": [
+   5,
+   16,
+   57
+  ],
+  "studio": 157674,
+  "cover": "https://avatars.mds.yandex.net/get-games/10152950/2a000001a053274ba534a500e513283dca11/pjpg464x261",
+  "sha256": "0bbe9b7671353e3052c8a30db3fa33998e3afe0293be4954b06367ac3f4596a0"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 508477,
+  "title": "Рыбалка: Клёвое место",
+  "cats": [
+   5,
+   16
+  ],
+  "studio": 135508,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881364/2a0000019ffcc81ee7376254759f631a15a2/pjpg464x261",
+  "sha256": "ec82a82ca08c04657f35f1705a99fd30568e5456c36b65d0459608f9a7a9aa09"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 298214,
+  "title": "Трансформеры России",
+  "cats": [
+   8
+  ],
+  "studio": 78830,
+  "cover": "https://avatars.mds.yandex.net/get-games/11385414/2a0000018df0508659e762f578f88d0245e7/pjpg464x261",
+  "sha256": "43d895ea0a50972f6666e0194bec51f22db250af08e9e67b692d0fe765cc8b48"
+ },
+ {
+  "group": "Спорт",
+  "id": 282975,
+  "title": "Путь вратаря",
+  "cats": [
+   16,
+   17
+  ],
+  "studio": 76906,
+  "cover": "https://avatars.mds.yandex.net/get-games/13012056/2a0000019ebb3c0b3da1e424fd133abc9566/pjpg464x261",
+  "sha256": "881b912fb1b064d1db802e16eac9ee394eb6e0da632a0f3d8f8b346dc56c4e1f"
+ },
+ {
+  "group": "Головоломки",
+  "id": 389084,
+  "title": "Мир Спрунки Онлайн РП - Играй с Друзьями!",
+  "cats": [
+   3,
+   5
+  ],
+  "studio": 39950,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881957/2a000001a247ec0dea68a832cc0c52459fb3/pjpg464x261",
+  "sha256": "1683ed79d0d8111d08ae24db3ee1c9d20627b55565f7aa45833bc958b0732ca5"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 364458,
+  "title": "Шашки Ру",
+  "cats": [
+   56,
+   19
+  ],
+  "studio": 119339,
+  "cover": "https://avatars.mds.yandex.net/get-games/11385414/2a000001a0172ca13de142023f290428c345/pjpg464x261",
+  "sha256": "9695f7e662cbe3b1d9b96198eff842cb7b7cb828eb93ba9e1baad55c68b59d1b"
+ },
+ {
+  "group": "Спорт",
+  "id": 456549,
+  "title": "Крутой Обби : Сломай все стены",
+  "cats": [
+   5,
+   3
+  ],
+  "studio": 117740,
+  "cover": "https://avatars.mds.yandex.net/get-games/16511813/2a00000199f5334df6e8e48c2e2cbaa950d7/pjpg464x261",
+  "sha256": "e4d34d14f6ba4a0fddfb38005ac746495f7530882854945da38eb1baa9a7de45"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 609228,
+  "title": "Ферма Тайкун для Обби",
+  "cats": [
+   5,
+   16
+  ],
+  "studio": 146187,
+  "cover": "https://avatars.mds.yandex.net/get-games/14244614/2a000001a207ca20829a66a22303127df4b3/pjpg464x261",
+  "sha256": "02c45f333738f2a51432b28db241b6bbe6866a89a851d17681feba49ea76cb25"
+ },
+ {
+  "group": "Спорт",
+  "id": 543964,
+  "title": "Автохлам: накликай капитал",
+  "cats": [
+   5
+  ],
+  "studio": 128673,
+  "cover": "https://avatars.mds.yandex.net/get-games/10152950/2a0000019f15202bd45dc3325c17ef38ba8d/pjpg464x261",
+  "sha256": "3cb796ba964046c744a5195b822581c6868c18510efb4dc074f8e89d4c0be60c"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 239443,
+  "title": "Грибники и Кланы",
+  "cats": [
+   16,
+   137
+  ],
+  "studio": 62942,
+  "cover": "https://avatars.mds.yandex.net/get-games/2977039/2a000001891bcaaa434a1f788dda193cb104/pjpg464x261",
+  "sha256": "d6ae291c2f86aa089dd6a418b6618b751ae375a5ec4f9fa452a36eab757b0c70"
+ },
+ {
+  "group": "Головоломки",
+  "id": 553196,
+  "title": "Судоку: Ферма головоломок",
+  "cats": [
+   12,
+   5
+  ],
+  "studio": 57143,
+  "cover": "https://avatars.mds.yandex.net/get-games/10152950/2a0000019f6f7228c060bbf95a64004ad9f2/pjpg464x261",
+  "sha256": "938ca15144a576488e7b86096c7dffd7b2ad3b0bc40da9e17c142c3479513419"
+ },
+ {
+  "group": "Головоломки",
+  "id": 157249,
+  "title": "Супер Тетрис 2048",
+  "cats": [
+   5,
+   12
+  ],
+  "studio": 27357,
+  "cover": "https://avatars.mds.yandex.net/get-games/1890793/2a0000017b3a0c3d3e744cd308aaac31c9ef/pjpg464x261",
+  "sha256": "0c1d67a5c3055ec45c46ed5464b23eb38653dcaf3aa75ae493c4c55e83afb373"
+ },
+ {
+  "group": "Вождение",
+  "id": 422450,
+  "title": "Driver Online Cars",
+  "cats": [
+   8,
+   16
+  ],
+  "studio": 61467,
+  "cover": "https://avatars.mds.yandex.net/get-games/11374519/2a000001a1bb9ca87305f6c0f28c1ca7fda1/pjpg464x261",
+  "sha256": "fdeba6a09029c166b5a4bec841474e21a6dda4433708cde0cbe29927589a2852"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 303463,
+  "title": "Русские Шашки против компьютера",
+  "cats": [
+   19
+  ],
+  "studio": 67315,
+  "cover": "https://avatars.mds.yandex.net/get-games/2977039/2a0000018e237c782457a567088b6ea55a66/pjpg464x261",
+  "sha256": "d291ab23667db1225ccd5508587b49a0f84bc5e11ce7fc4a4302d1c24513cd0d"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 541849,
+  "title": "Полный зал",
+  "cats": [
+   16,
+   137
+  ],
+  "studio": 149834,
+  "cover": "https://avatars.mds.yandex.net/get-games/1890793/2a000001a07f6d052057972c8523d31c8e84/pjpg464x261",
+  "sha256": "a849071f79bbef947f9df192ef8748330e9d71e89538598514feea11cdac59be"
+ },
+ {
+  "group": "Спорт",
+  "id": 297307,
+  "title": "Нубик Файтинг: Драка с Про",
+  "cats": [
+   1,
+   3
+  ],
+  "studio": 81765,
+  "cover": "https://avatars.mds.yandex.net/get-games/1892995/2a0000018dfe96470485fddb466ee7e0fb69/pjpg464x261",
+  "sha256": "8eff5c54939234abd5e653c74cc489fce1b1ee325e3c280177ecf753d534ce45"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 237415,
+  "title": "ChessWood",
+  "cats": [
+   17
+  ],
+  "studio": 60657,
+  "cover": "https://avatars.mds.yandex.net/get-games/18762293/2a0000019ee141cbaa8ee631227a36141a17/pjpg464x261",
+  "sha256": "88e821d0e2497173e5c7fe2f250c512d32e880245e30afb4de333caaeaebbfa9"
+ },
+ {
+  "group": "Спорт",
+  "id": 583278,
+  "title": "Реактивная Лига",
+  "cats": [
+   58,
+   17
+  ],
+  "studio": 138829,
+  "cover": "https://avatars.mds.yandex.net/get-games/3006389/2a000001a03437c8dbe6a0a91272d46fa233/pjpg464x261",
+  "sha256": "fbd1d5d947226b0a877ece60ad4993d207f20a53c09da9af0a21219264decc7e"
+ },
+ {
+  "group": "Спорт",
+  "id": 420438,
+  "title": "Эко Бильярд Онлайн",
+  "cats": [
+   56,
+   17
+  ],
+  "studio": 29962,
+  "cover": "https://avatars.mds.yandex.net/get-games/2977039/2a00000196854dd7ae4b2c62a92656557081/pjpg464x261",
+  "sha256": "9e093956a3933db05c161a89a7a0602f283806caa5ac97d303823c9b21ab81e4"
+ },
+ {
+  "group": "Вождение",
+  "id": 381416,
+  "title": "Автобусная Лихорадка: Пробка на парковке",
+  "cats": [
+   12,
+   5
+  ],
+  "studio": 53305,
+  "cover": "https://avatars.mds.yandex.net/get-games/2977039/2a0000019772e308e942cdf641ff37a322ca/pjpg464x261",
+  "sha256": "d01e56ae3e044e8d20f76f5fc9ef3338d94fd41c175976b497bde56cb1f0a854"
+ },
+ {
+  "group": "Вождение",
+  "id": 440447,
+  "title": "Пёс Войны",
+  "cats": [
+   1,
+   18
+  ],
+  "studio": 47753,
+  "cover": "https://avatars.mds.yandex.net/get-games/16928287/2a000001a254929cd1820eed1139a5c3291f/pjpg464x261",
+  "sha256": "70b8dccc30ff69674c59cfb46d5eb19c5ad08168fd5ab370ac81150c97afbe5d"
+ },
+ {
+  "group": "Спорт",
+  "id": 483161,
+  "title": "Funny City: Gopniks",
+  "cats": [
+   1,
+   8
+  ],
+  "studio": 26370,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881371/2a000001a264d622b1b14abad6b2bb1ffae4/pjpg464x261",
+  "sha256": "29cf025d6d2118e257ce6f7c0371866f37e89d037a6eaad8036bd6a2fedcb1b1"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 551419,
+  "title": "Королевские нарды: Онлайн PvP",
+  "cats": [
+   19
+  ],
+  "studio": 152866,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881957/2a0000019f71400b489fd980b0cbbb987af3/pjpg464x261",
+  "sha256": "2e389b0174c9726fbf263f61ca16dc684e16126ecea1ea258488311bdeb13b08"
+ },
+ {
+  "group": "Головоломки",
+  "id": 438192,
+  "title": "МАДЖОНГ Дзен Онлайн",
+  "cats": [
+   5,
+   12
+  ],
+  "studio": 118026,
+  "cover": "https://avatars.mds.yandex.net/get-games/3006389/2a00000197f184beb23b60c6a9a53b6b70cb/pjpg464x261",
+  "sha256": "2373674af9f6c8a63ed26b8245154f3d8229006824738b87725752480499f5e1"
+ },
+ {
+  "group": "Вождение",
+  "id": 407601,
+  "title": "Restore Car 3D",
+  "cats": [
+   16,
+   8
+  ],
+  "studio": 61831,
+  "cover": "https://avatars.mds.yandex.net/get-games/10152950/2a000001985c7efef2379a402cbdaa835153/pjpg464x261",
+  "sha256": "0f06693a6a04a8ba2fdf58006a5a5100b09e59135960f7c67cd7b96722fd3bc0"
+ },
+ {
+  "group": "Головоломки",
+  "id": 255280,
+  "title": "Судоку бесплатно",
+  "cats": [
+   12,
+   5
+  ],
+  "studio": 99500,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881957/2a0000019df789e63f7fc1447b339aaef47a/pjpg464x261",
+  "sha256": "45a0eff0f062d81987d653ac00fc0f3639d822c941e9eea1446a6ef20fe63ebe"
+ },
+ {
+  "group": "Головоломки",
+  "id": 447964,
+  "title": "Маджонг Слайд",
+  "cats": [
+   12,
+   5
+  ],
+  "studio": 23414,
+  "cover": "https://avatars.mds.yandex.net/get-games/3006389/2a0000019d01e6b0dada01a399f8df7a6eff/pjpg464x261",
+  "sha256": "916d94af3043ba8c967d073bb27726f9150344cbf06ef0c7af9e177530c8ab80"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 285480,
+  "title": "Симулятор Русской рыбалки",
+  "cats": [
+   5,
+   16
+  ],
+  "studio": 77388,
+  "cover": "https://avatars.mds.yandex.net/get-games/11385414/2a0000018d0da8f94cd6a0de65ed5072f688/pjpg464x261",
+  "sha256": "92688535a0f1c7a0d6c7b4675bdbead346bf4eea577397a0919f4d78a0618766"
+ },
+ {
+  "group": "Вождение",
+  "id": 550318,
+  "title": "Экзамен ПДД 2026",
+  "cats": [
+   13,
+   7
+  ],
+  "studio": 144684,
+  "cover": "https://avatars.mds.yandex.net/get-games/14244614/2a0000019fa8f48be707bad3d39cc3f503f4/pjpg464x261",
+  "sha256": "c425271cdc7a8573d21eeff6633379e3d794ad4e27b449a7235bf2225d0ca9b9"
+ },
+ {
+  "group": "Головоломки",
+  "id": 204298,
+  "title": "Wood Block Puzzle Classic",
+  "cats": [
+   5,
+   12
+  ],
+  "studio": 37064,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881371/2a0000018505824820471e1e161453b7eb63/pjpg464x261",
+  "sha256": "ca723664f3d01636930c8ac6b3d2e611b85575bb012896421d17b33ffd6c37f2"
+ },
+ {
+  "group": "Вождение",
+  "id": 509756,
+  "title": "Симулятор заправки и автосервиса",
+  "cats": [
+   8,
+   5
+  ],
+  "studio": 157330,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881364/2a0000019e74c3a2e63da523063ad7488acf/pjpg464x261",
+  "sha256": "dfbdc06dd3969f9332f8374675e1b715e5e374985e8dfa0bf53ff934172ee4fe"
+ },
+ {
+  "group": "Спорт",
+  "id": 235614,
+  "title": "Бильярд с Компьютером",
+  "cats": [
+   17,
+   19
+  ],
+  "studio": 39522,
+  "cover": "https://avatars.mds.yandex.net/get-games/1890793/2a00000189204fb8a4008ac5c4333492e0b4/pjpg464x261",
+  "sha256": "c597f58561a35a75dd673db263485053d8d1b140d17def31c80c98041195efc4"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 435006,
+  "title": "Покер на кубиках со взрослыми девушками",
+  "cats": [
+   19
+  ],
+  "studio": 179147,
+  "cover": "https://avatars.mds.yandex.net/get-games/1892995/2a000001a1834047c2da60c8a9437f5e8ce8/pjpg464x261",
+  "sha256": "d2b12eddc83917c01f1816c0f4d2d09efb02d727b7cf3d30dc3f51e480174878"
+ },
+ {
+  "group": "Спорт",
+  "id": 554568,
+  "title": "Попробуй забить мяч в ворота",
+  "cats": [
+   8,
+   17
+  ],
+  "studio": 157330,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881364/2a0000019f806241473ef8400bc9ce794ad7/pjpg464x261",
+  "sha256": "81e5cfe30c4f170c2f9db819b91926d30a3151d2f119c9748491b437fc17a209"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 252745,
+  "title": "Шашки с ПК",
+  "cats": [
+   19,
+   56
+  ],
+  "studio": 69385,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881371/2a0000018a3aaa0287f8bc25d993e40ff994/pjpg464x261",
+  "sha256": "4c5672fde467b853dfaa4c608549606f9da26932cbe2956ae0ddae342a5bc3a7"
+ },
+ {
+  "group": "Спорт",
+  "id": 550693,
+  "title": "ФутДрафт",
+  "cats": [
+   5,
+   16
+  ],
+  "studio": 132548,
+  "cover": "https://avatars.mds.yandex.net/get-games/11374519/2a0000019f57f2342791f184137ea9622e6d/pjpg464x261",
+  "sha256": "9bab8aa0ce75647c339ed34d9b52eaf163fe54e3b08441a4bb311da1710edcbe"
+ },
+ {
+  "group": "Спорт",
+  "id": 383473,
+  "title": "Basket Cats",
+  "cats": [
+   5,
+   56
+  ],
+  "studio": 56015,
+  "cover": "https://avatars.mds.yandex.net/get-games/13012056/2a00000192d224eb8c4147a2bd6e98bc245b/pjpg464x261",
+  "sha256": "68ad286adc2608afb92e75e1eacd410531d2b28e0ba922b9269a978b76210698"
+ },
+ {
+  "group": "Головоломки",
+  "id": 524012,
+  "title": "Судоку: Вызов Разуму",
+  "cats": [
+   12
+  ],
+  "studio": 134743,
+  "cover": "https://avatars.mds.yandex.net/get-games/19298966/2a000001a19fb272173c2c31f32aede7e9c8/pjpg464x261",
+  "sha256": "a9cb4796bbad50743bc4a7d7b6e1b756e94f6644d4d8891824492bcc75eafbc8"
+ },
+ {
+  "group": "Головоломки",
+  "id": 482185,
+  "title": "Маджонг соединяй плитки",
+  "cats": [
+   12,
+   5
+  ],
+  "studio": 49377,
+  "cover": "https://avatars.mds.yandex.net/get-games/11385414/2a000001a264041c5c975c7295fc753300c7/pjpg464x261",
+  "sha256": "a668508fc54e2034c8099d7290c4cf9734a790ffd74deb8b7b7bd7720662e430"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 312078,
+  "title": "Кухонная лихорадка: кафе на колесах",
+  "cats": [
+   9,
+   5
+  ],
+  "studio": 47512,
+  "cover": "https://avatars.mds.yandex.net/get-games/18762293/2a0000019c210063cafb3f55071f891b188a/pjpg464x261",
+  "sha256": "f86b183df9c1b9c09260dc0bd2c6ae2ace46f1b355ff50b308ffe9b474e8c2f8"
+ },
+ {
+  "group": "Вождение",
+  "id": 514741,
+  "title": "CargoSim: Симулятор логистики",
+  "cats": [
+   16,
+   137
+  ],
+  "studio": 181036,
+  "cover": "https://avatars.mds.yandex.net/get-games/6238841/2a0000019e1686f4c7b50ceb0ff1c97accdf/pjpg464x261",
+  "sha256": "bc92a4932b2008e0735d46b44a6bd68d6f3c94b74b5497e2e48b0c498df918f4"
+ },
+ {
+  "group": "Спорт",
+  "id": 233709,
+  "title": "Классический Бильярд: 8",
+  "cats": [
+   17
+  ],
+  "studio": 25446,
+  "cover": "https://avatars.mds.yandex.net/get-games/1892995/2a000001887729690f165fb9ec8c3d6988bb/pjpg464x261",
+  "sha256": "86fe4572045d3b10511148f9568a747299c0ec38fc0e63f9a1a2a490e5d457f9"
+ },
+ {
+  "group": "Вождение",
+  "id": 551629,
+  "title": "Лесной Пожарный: Пекло",
+  "cats": [
+   5,
+   16
+  ],
+  "studio": 73675,
+  "cover": "https://avatars.mds.yandex.net/get-games/1890793/2a000001a09afbff43a5e111bfd64dd4af29/pjpg464x261",
+  "sha256": "e1587764ff36eaa3f4563b21e88fee2e0061aecac4266d9584df1403494ce6b7"
+ },
+ {
+  "group": "Головоломки",
+  "id": 230625,
+  "title": "Мастер Блокбастер",
+  "cats": [
+   12
+  ],
+  "studio": 34850,
+  "cover": "https://avatars.mds.yandex.net/get-games/11385414/2a00000190744f60fd9a1bbb853141cd0345/pjpg464x261",
+  "sha256": "d0801ed0c47dd659199e9c87d3c2be707165a04eb9e8608acd7fb42e925906a3"
+ },
+ {
+  "group": "Спорт",
+  "id": 175182,
+  "title": "Бильярдная мания",
+  "cats": [
+   16,
+   17
+  ],
+  "studio": 3,
+  "cover": "https://avatars.mds.yandex.net/get-games/1890793/2a0000017b9644a6a5fd507c66763f55c069/pjpg464x261",
+  "sha256": "fe9ac792c883f21c2cba89feaf7208f7b3040793102dd285c91d637d2264efc7"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 502403,
+  "title": "Большая Рыбалка",
+  "cats": [
+   5,
+   16
+  ],
+  "studio": 74355,
+  "cover": "https://avatars.mds.yandex.net/get-games/16511813/2a000001a1d914ee66b61a0be16d3e2756dc/pjpg464x261",
+  "sha256": "471d4b6b9832a5f71b852814981e16792582711eae9e97fa32ff9cca655f1b7e"
+ },
+ {
+  "group": "Головоломки",
+  "id": 235342,
+  "title": "Судоку для всех",
+  "cats": [
+   12,
+   19
+  ],
+  "studio": 423,
+  "cover": "https://avatars.mds.yandex.net/get-games/2977039/2a00000188a9cde09576a54a1b699e0a8ee5/pjpg464x261",
+  "sha256": "5235db63e1e5443c66c60e3edd6a8c656f5388737a932fa87953ef7dcd955f51"
+ },
+ {
+  "group": "Вождение",
+  "id": 570762,
+  "title": "Gravity Defied: Мото Гонки Скил Тест 2D",
+  "cats": [
+   3
+  ],
+  "studio": 157312,
+  "cover": "https://avatars.mds.yandex.net/get-games/13012056/2a000001a0b4da315758e2fda2fdf9194ce1/pjpg464x261",
+  "sha256": "7b1bda6c355b4f244d97efc81bdf50f86f8832f6e542ad385e50beac4d540ba7"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 569269,
+  "title": "Авиаменеджер",
+  "cats": [
+   16,
+   18
+  ],
+  "studio": 160077,
+  "cover": "https://avatars.mds.yandex.net/get-games/15351989/2a000001a0356159b62a421fb99763b4124f/pjpg464x261",
+  "sha256": "01c1c83a11220f3ab97ac3ad431e5838ff35e1ada76c20b95d0e89bd4889c0f0"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 443887,
+  "title": "Аномальная рыбалка",
+  "cats": [
+   16,
+   170
+  ],
+  "studio": 69203,
+  "cover": "https://avatars.mds.yandex.net/get-games/14244614/2a00000199713f4c637a858fed500aff4514/pjpg464x261",
+  "sha256": "b1b1ed07951f2a7443ba063e2dd07e2c4f1a472d0f140958be0ea1e16066d586"
+ },
+ {
+  "group": "Спорт",
+  "id": 199909,
+  "title": "Американка | Русский Бильярд",
+  "cats": [
+   16,
+   56
+  ],
+  "studio": 47387,
+  "cover": "https://avatars.mds.yandex.net/get-games/1892995/2a00000184822b28a8edaf0bfbf14a9609c6/pjpg464x261",
+  "sha256": "674468c6ffb1345bccf50cd1d3dab62120a65e2e4ca2f3132dda77cabf2d579a"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 193294,
+  "title": "Мои Шахматы",
+  "cats": [
+   12,
+   19
+  ],
+  "studio": 44831,
+  "cover": "https://avatars.mds.yandex.net/get-games/13012056/2a00000195e3c54179c9db8ea35558b8ea0a/pjpg464x261",
+  "sha256": "5866159d6b51c1ca5dd5ec343d28d9c07817aa6dc6251f0303cff1068d3d336c"
+ },
+ {
+  "group": "Головоломки",
+  "id": 358265,
+  "title": "Собери Чиселки - Игра в числа",
+  "cats": [
+   12
+  ],
+  "studio": 96462,
+  "cover": "https://avatars.mds.yandex.net/get-games/1892995/2a0000019663f4a1366d74253d5f9a213488/pjpg464x261",
+  "sha256": "515e2e9347ef837ff052fda740144962d128137fc1e1b71a1d1cc2e7d09e330f"
+ },
+ {
+  "group": "Вождение",
+  "id": 598881,
+  "title": "Парковочная пробка: Мировое Турне",
+  "cats": [
+   12,
+   5
+  ],
+  "studio": 70992,
+  "cover": "https://avatars.mds.yandex.net/get-games/17696815/2a000001a1b1af4867803445685cd0226b9a/pjpg464x261",
+  "sha256": "46a91f7523faf4d45bebe3a08721f78bd0b800c8f718d0b0301ab4895ef8fedb"
+ },
+ {
+  "group": "Спорт",
+  "id": 540084,
+  "title": "Обби: Паркур С Рэгдолл Физикой!",
+  "cats": [
+   3,
+   5
+  ],
+  "studio": 52689,
+  "cover": "https://avatars.mds.yandex.net/get-games/6238841/2a0000019f858aa9ab47eac729df2b0675ca/pjpg464x261",
+  "sha256": "f176b2c2aea44523f9f90c6ce0f7502e2a5ebcdb26ec7802418307e86513d5ec"
+ },
+ {
+  "group": "Вождение",
+  "id": 335325,
+  "title": "Мастер Парковки: Городские Испытания",
+  "cats": [
+   8,
+   16
+  ],
+  "studio": 38585,
+  "cover": "https://avatars.mds.yandex.net/get-games/1892995/2a00000193d13c764f91c1b856013b0e5a86/pjpg464x261",
+  "sha256": "536770429927d075e2d3422b77a6c3592b67123bb4b1c72c18a6f2370e60b8c1"
+ },
+ {
+  "group": "Спорт",
+  "id": 197304,
+  "title": "Basket Random",
+  "cats": [
+   17,
+   56
+  ],
+  "studio": 44382,
+  "cover": "https://avatars.mds.yandex.net/get-games/2977039/2a00000183cde209e17f1106bb6b912cf545/pjpg464x261",
+  "sha256": "1f8aaafb06d7684823a790d80a65192851e05fad194fed4f3939e3f69a48f698"
+ },
+ {
+  "group": "Вождение",
+  "id": 298275,
+  "title": "Дед с Калашом: Погоня на Буханке",
+  "cats": [
+   1,
+   8
+  ],
+  "studio": 82082,
+  "cover": "https://avatars.mds.yandex.net/get-games/14244614/2a0000019fc86657d37b2f90120fc06d6fbe/pjpg464x261",
+  "sha256": "012ed2b54cac2ba3118ef0f79715d63bf175e5b1ff6267f05895761e1cb9e35f"
+ },
+ {
+  "group": "Спорт",
+  "id": 586420,
+  "title": "Футболист: От первого контракта до легенды",
+  "cats": [
+   5,
+   17
+  ],
+  "studio": 99620,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881957/2a000001a06df4de94441af8ee64f29dc294/pjpg464x261",
+  "sha256": "c07ac67a4b68deb660e7c5f4872e96af8c3f7e1039cfec62f8a8f8a97f375c80"
+ },
+ {
+  "group": "Головоломки",
+  "id": 254839,
+  "title": "Маджонг Классика",
+  "cats": [
+   12,
+   5
+  ],
+  "studio": 76058,
+  "cover": "https://avatars.mds.yandex.net/get-games/17921938/2a0000019db5d38bbc61fe14cb4b2c522242/pjpg464x261",
+  "sha256": "79c58c6f810a2a7858ff08cf6c841c6797d6ca277fd6493d5fc468c3aff6f0c9"
+ },
+ {
+  "group": "Спорт",
+  "id": 179717,
+  "title": "Школа Баскетбола",
+  "cats": [
+   17
+  ],
+  "studio": 651,
+  "cover": "https://avatars.mds.yandex.net/get-games/1892995/2a0000017d0f719004fbd2f13178026fb9bd/pjpg464x261",
+  "sha256": "482261abbb8dfcab1b9faf8a576a64518a5c04369ef4af25854ffc577f69cd65"
+ },
+ {
+  "group": "Головоломки",
+  "id": 302213,
+  "title": "Собери кроссворд",
+  "cats": [
+   5,
+   12
+  ],
+  "studio": 82368,
+  "cover": "https://avatars.mds.yandex.net/get-games/1892995/2a0000018e0043d4b802a8ed50a5f593ae0f/pjpg464x261",
+  "sha256": "9e0768a8eab54cd533d6d6e8af1ecb8711ddaaef8bd1c6c33664bd4982169f69"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 275330,
+  "title": "Уголки - шашки",
+  "cats": [
+   19,
+   56
+  ],
+  "studio": 69385,
+  "cover": "https://avatars.mds.yandex.net/get-games/2977039/2a0000019010e19a4870ccf8d8bd2673e6ab/pjpg464x261",
+  "sha256": "08dda870b871885c0c9f3a886db1e20a0cc237acc9b73134225e5115f821c8d8"
+ },
+ {
+  "group": "Вождение",
+  "id": 434228,
+  "title": "Цветной Маршрут",
+  "cats": [
+   12,
+   5
+  ],
+  "studio": 118823,
+  "cover": "https://avatars.mds.yandex.net/get-games/17782796/2a0000019b6f6990562e7c2836145f30af3b/pjpg464x261",
+  "sha256": "08d128357724277847652fd26676e9cb35fc5c4c3dd261946f9bb8be55a60576"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 513474,
+  "title": "Шахматы Рояль",
+  "cats": [
+   12,
+   17
+  ],
+  "studio": 104469,
+  "cover": "https://avatars.mds.yandex.net/get-games/3006389/2a0000019d4f54e967ffae01728ce6201ea5/pjpg464x261",
+  "sha256": "b152371591b90f006c4ec68b1f0f0244698802c1db6947de0275a55982114709"
+ },
+ {
+  "group": "Спорт",
+  "id": 330277,
+  "title": "Real Pool 3D",
+  "cats": [
+   5,
+   17
+  ],
+  "studio": 71314,
+  "cover": "https://avatars.mds.yandex.net/get-games/2977039/2a0000018f0102b696d9192c44a275ea4bd2/pjpg464x261",
+  "sha256": "813a461f0a36b364079dd3473e64c7615796a7b95127c4bbcb1f3054c200d0af"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 219155,
+  "title": "Water World",
+  "cats": [
+   2,
+   3
+  ],
+  "studio": 45685,
+  "cover": "https://avatars.mds.yandex.net/get-games/1890793/2a00000186b72a3159df7cec9278b128b669/pjpg464x261",
+  "sha256": "fcaa838052a1868dd712982772de50632bb26d03c6fd616d38cf8c643d9abf45"
+ },
+ {
+  "group": "Спорт",
+  "id": 555484,
+  "title": "Сборная Веков: Футбольный Драфт",
+  "cats": [
+   4,
+   18
+  ],
+  "studio": 126988,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881957/2a000001a11657134b21604447ab1b050ded/pjpg464x261",
+  "sha256": "9aa03bbf20a5fdf4580d4da5f6a3da9f98596d789781ee74c7214a0459741641"
+ },
+ {
+  "group": "Вождение",
+  "id": 367192,
+  "title": "Безумная остановка!",
+  "cats": [
+   12,
+   5
+  ],
+  "studio": 1773,
+  "cover": "https://avatars.mds.yandex.net/get-games/12797757/2a0000019d0aefaf2a7710d691773d9dac63/pjpg464x261",
+  "sha256": "913121103443d3767fa8b6d41812902f37b81a72012e7c8a04c49a1b3a65eedc"
+ },
+ {
+  "group": "Вождение",
+  "id": 555408,
+  "title": "Автосимулятор вождения в городское суете",
+  "cats": [
+   8,
+   16
+  ],
+  "studio": 144710,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881371/2a0000019fa2b421c8142a545f22f8e116bb/pjpg464x261",
+  "sha256": "45afb5b1fa753cdb54fcbd8212760fcc61a54f5687f19d589fc1f912da52e28e"
+ },
+ {
+  "group": "Вождение",
+  "id": 544142,
+  "title": "Русский Водитель ЗИЛ 130",
+  "cats": [
+   16
+  ],
+  "studio": 145845,
+  "cover": "https://avatars.mds.yandex.net/get-games/10152950/2a0000019ef41bb3f6b8bc68541781a4a149/pjpg464x261",
+  "sha256": "b1040b8a1e436134a143453212d55b4330cdca2b593bb1ffde51f1446d3508e6"
+ },
+ {
+  "group": "Спорт",
+  "id": 621860,
+  "title": "Футбольный рывок Мировой Турнир",
+  "cats": [
+   16,
+   17
+  ],
+  "studio": 50522,
+  "cover": "https://avatars.mds.yandex.net/get-games/10152950/2a000001a102f463fe99c0688e216527e26e/pjpg464x261",
+  "sha256": "2262f451ee0394ba6f02222665498b2ea2424887f447ed2851411d434e8e772e"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 469050,
+  "title": "Бура / 31",
+  "cats": [
+   4,
+   19
+  ],
+  "studio": 62217,
+  "cover": "https://avatars.mds.yandex.net/get-games/14244614/2a000001997bc2b782e5294fa79b0f6f74af/pjpg464x261",
+  "sha256": "76eef75e30320ffc07548e1c0cd0607621173e6c4f8fa5c5c4a82b12ac68f6c0"
+ },
+ {
+  "group": "Спорт",
+  "id": 182180,
+  "title": "Ball Pool 8",
+  "cats": [
+   17
+  ],
+  "studio": 40143,
+  "cover": "https://avatars.mds.yandex.net/get-games/1890793/2a0000017e120b537c8a3892bd9753b2624b/pjpg464x261",
+  "sha256": "5ef8a8c2143df449e1383d86432c54bed0db695f0cf3b06dfcdceb3e11130ae6"
+ },
+ {
+  "group": "Вождение",
+  "id": 559345,
+  "title": "Небесные гонки: Трубы скорости",
+  "cats": [
+   8,
+   16
+  ],
+  "studio": 155986,
+  "cover": "https://avatars.mds.yandex.net/get-games/14244614/2a0000019faa16a5ed0802f75cccba75387f/pjpg464x261",
+  "sha256": "3971bfbfee5ed7ab65d4ac154288093b0414dadbc0600e64c1764cde0d7a5c41"
+ },
+ {
+  "group": "Головоломки",
+  "id": 361475,
+  "title": "Маджонг Онлайн",
+  "cats": [
+   19,
+   5
+  ],
+  "studio": 97445,
+  "cover": "https://avatars.mds.yandex.net/get-games/17999008/2a000001a0e75a4951411fffd5b0ea313821/pjpg464x261",
+  "sha256": "53631330e388c7392b8688fbf4f5860fb9ba82de651337e6bbba4cdf90127538"
+ },
+ {
+  "group": "Вождение",
+  "id": 448216,
+  "title": "Гонки: Онлайн!",
+  "cats": [
+   14,
+   56
+  ],
+  "studio": 121017,
+  "cover": "https://avatars.mds.yandex.net/get-games/13012056/2a0000019e657c240121285c872ab15d56ad/pjpg464x261",
+  "sha256": "195d19edd07d2b5de7bbc05570cb8ec7bb4854f5e065de43557f607dd43b1cad"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 442398,
+  "title": "Покер онлайн",
+  "cats": [
+   4
+  ],
+  "studio": 42217,
+  "cover": "https://avatars.mds.yandex.net/get-games/2977039/2a000001a1accd2937131860a78492ace422/pjpg464x261",
+  "sha256": "793db3d25a042729a523a913f969181b14957fcdf92784e32590ae8105c737ef"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 96967,
+  "title": "Ежики!",
+  "cats": [
+   137,
+   5
+  ],
+  "studio": 106,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881371/2a000001a1bf0de467911920043eb06c13e7/pjpg464x261",
+  "sha256": "0e22b6674452d11a4d29ac7f1305c14e776eaf0b9867e92aa31ddf944b54fabe"
+ },
+ {
+  "group": "Головоломки",
+  "id": 562240,
+  "title": "Стрелки: лабиринт",
+  "cats": [
+   12,
+   5
+  ],
+  "studio": 149388,
+  "cover": "https://avatars.mds.yandex.net/get-games/17999008/2a000001a047c076788376d221fed7edd61d/pjpg464x261",
+  "sha256": "20711d0f096ef08147af7de903017ebe27ea8b208708b2b9dde024c023d7779a"
+ },
+ {
+  "group": "Головоломки",
+  "id": 228476,
+  "title": "Релакс Блоки",
+  "cats": [
+   5,
+   12
+  ],
+  "studio": 56203,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881957/2a000001905a7e89f2617893ef590aec90f6/pjpg464x261",
+  "sha256": "be0308e5ecdcdb003079d7cb4fec652e9715653a7b21b3457259cc2c6a8a581c"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 231098,
+  "title": "Комбайн Собирай урожай",
+  "cats": [
+   16
+  ],
+  "studio": 46655,
+  "cover": "https://avatars.mds.yandex.net/get-games/17955142/2a0000019b669e487b996eb5f952c3140e66/pjpg464x261",
+  "sha256": "3bede31d33d6c282ff979b93f45ca3667d3087a3ee92f559ef31e61945e48d4b"
+ },
+ {
+  "group": "Спорт",
+  "id": 297111,
+  "title": "Русский бильярд. Клуб мастеров",
+  "cats": [
+   16,
+   17
+  ],
+  "studio": 56345,
+  "cover": "https://avatars.mds.yandex.net/get-games/18107970/2a000001a0c89e93b45813a23b9b219bd2ab/pjpg464x261",
+  "sha256": "a3353fe929b47bb69d80c2fad2e0f4a432c7a380b4bf628d93eecb071e67d73f"
+ },
+ {
+  "group": "Спорт",
+  "id": 533531,
+  "title": "Легенда Школы: Симулятор Школьника",
+  "cats": [
+   3,
+   16
+  ],
+  "studio": 57170,
+  "cover": "https://avatars.mds.yandex.net/get-games/2977039/2a000001a212c8d3109719dcf6a595fdf635/pjpg464x261",
+  "sha256": "dbf723a2deb39ef36cf99714acaab1e3099b40bea03c9371ac9b4cc973bfca9e"
+ },
+ {
+  "group": "Головоломки",
+  "id": 588098,
+  "title": "Слёзы подземелья: рогалик-шутер",
+  "cats": [
+   3,
+   134
+  ],
+  "studio": 136656,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881364/2a000001a04bf81883132ab3c25fa71b1ca9/pjpg464x261",
+  "sha256": "6ef479f1c392dcf31d3ce510bf04269ac9d0cc1f7d8021acd803e5aa1ffe9b39"
+ },
+ {
+  "group": "Вождение",
+  "id": 417604,
+  "title": "Бимка Режимы",
+  "cats": [
+   8,
+   14
+  ],
+  "studio": 61730,
+  "cover": "https://avatars.mds.yandex.net/get-games/18762293/2a0000019bc15e5303de05f133d8264e94bd/pjpg464x261",
+  "sha256": "96cef866c06a254e2ce676e625ff234c19c333f4b6c3e0d5d8f245eadf102950"
+ },
+ {
+  "group": "Спорт",
+  "id": 477636,
+  "title": "Рэгдолл Баскетбол На Двоих",
+  "cats": [
+   17,
+   56
+  ],
+  "studio": 71762,
+  "cover": "https://avatars.mds.yandex.net/get-games/17696815/2a0000019aa222e38ec5049b69e940af264a/pjpg464x261",
+  "sha256": "4d3920258cc8eca8215ee855fb0a38963cbb6267082a3b623a97474fb4b8fdc1"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 98784,
+  "title": "Шахматы",
+  "cats": [
+   5,
+   19
+  ],
+  "studio": 734,
+  "cover": "https://avatars.mds.yandex.net/get-games/1890793/2a0000017c26b54e8633f9c227218f87c81f/pjpg464x261",
+  "sha256": "4d28f3ccb95ee85f257e8600a8f4c832ef180cc8137f7c77d5d380d5af71fe47"
+ },
+ {
+  "group": "Спорт",
+  "id": 181165,
+  "title": "Бильярд на скорость",
+  "cats": [
+   16,
+   17
+  ],
+  "studio": 19734,
+  "cover": "https://avatars.mds.yandex.net/get-games/6238841/2a000001900bd622498ceb49b506fe3ede1d/pjpg464x261",
+  "sha256": "865f427c016a66a00dd48a90b6e5851456c9b611cd5b83840e224a0deb8d1e6c"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 589879,
+  "title": "Fly World",
+  "cats": [
+   16,
+   137
+  ],
+  "studio": 171072,
+  "cover": "https://avatars.mds.yandex.net/get-games/2977039/2a000001a04d5b6c0a3fce70824baefafad0/pjpg464x261",
+  "sha256": "011f2c227a581fc049719c641e433dea137d3519b9fcbc880f813819a0a71b2f"
+ },
+ {
+  "group": "Головоломки",
+  "id": 550944,
+  "title": "Маджонг: Соедини пары",
+  "cats": [
+   12,
+   19
+  ],
+  "studio": 59199,
+  "cover": "https://avatars.mds.yandex.net/get-games/17955142/2a000001a05480c3f154dd3db34b55a3ce0e/pjpg464x261",
+  "sha256": "ba787fbe78ab93124142ba11818d5254dfdbf55c2d802a3a8ca888d9e902e44b"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 494766,
+  "title": "Russian Farming Simulator",
+  "cats": [
+   8,
+   16
+  ],
+  "studio": 42704,
+  "cover": "https://avatars.mds.yandex.net/get-games/17955142/2a0000019c33fc776fcf7fd5455d8725bc1d/pjpg464x261",
+  "sha256": "a7a731fad0a02c0206f30af779351dfaf326a6416bfcdc6e64e89cf106f5b842"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 190625,
+  "title": "Рыбный дождь",
+  "cats": [
+   5,
+   16
+  ],
+  "studio": 186439,
+  "cover": "https://avatars.mds.yandex.net/get-games/3006389/2a00000189ea018b7c09692fcbb021466fff/pjpg464x261",
+  "sha256": "953eab021449cc073ce55a2b627d78dcba842ec7d052f337e5d1d2ae3762f98b"
+ },
+ {
+  "group": "Вождение",
+  "id": 215665,
+  "title": "Mini Trucker",
+  "cats": [
+   8,
+   16
+  ],
+  "studio": 54226,
+  "cover": "https://avatars.mds.yandex.net/get-games/2977039/2a00000187b24bb552dc4da53179583c2aec/pjpg464x261",
+  "sha256": "83b6b7e6779fc87279ca5352bbfa6f663eda820c6ffe16024ea7712eb6198d10"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 96501,
+  "title": "Нарды Мультиплеер",
+  "cats": [
+   56,
+   19
+  ],
+  "studio": 13,
+  "cover": "https://avatars.mds.yandex.net/get-games/2977039/2a000001a13b3cc672b778868ee7e3776db0/pjpg464x261",
+  "sha256": "7486650f92ceef4b025d42dd06eedf45d0784f3e011eb368a791c26d21acaf0d"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 259032,
+  "title": "Нарды длинные",
+  "cats": [
+   56,
+   19
+  ],
+  "studio": 69385,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881957/2a0000018af09eaf929f70e30237b8f8637f/pjpg464x261",
+  "sha256": "242a855b86fce45c547579205cb6fe81c963017257e8b3e71979e9664b6f5ed1"
+ },
+ {
+  "group": "Головоломки",
+  "id": 401329,
+  "title": "Блок Пазл: Линии из Блоков",
+  "cats": [
+   12,
+   5
+  ],
+  "studio": 104509,
+  "cover": "https://avatars.mds.yandex.net/get-games/11385414/2a000001943ae850a6adfe4d5f4f6d6b1fc3/pjpg464x261",
+  "sha256": "faf50cec9dc6a961a69799c57cc6d5fb5e19f02211a9d966edbc6ba75898b648"
+ },
+ {
+  "group": "Спорт",
+  "id": 241438,
+  "title": "Бильярд 3d",
+  "cats": [
+   16,
+   17
+  ],
+  "studio": 61090,
+  "cover": "https://avatars.mds.yandex.net/get-games/17999008/2a0000019a073f1da8c3423c5fd3d74695fd/pjpg464x261",
+  "sha256": "7ff2f123f4c6304e7faac6e224cfe4a66a99602a8eebab117ad6e08bda4d7bcc"
+ },
+ {
+  "group": "Вождение",
+  "id": 185757,
+  "title": "Ретро Гараж - Механик Авто",
+  "cats": [
+   14,
+   16
+  ],
+  "studio": 41710,
+  "cover": "https://avatars.mds.yandex.net/get-games/11385414/2a0000018de98ca34013384516b7d45b8046/pjpg464x261",
+  "sha256": "5371b60cc687233b636e5452b2242047c8c72d6b5032dec9207cde0421df0c41"
+ },
+ {
+  "group": "Спорт",
+  "id": 529458,
+  "title": "Футбол лига",
+  "cats": [
+   3,
+   17
+  ],
+  "studio": 135839,
+  "cover": "https://avatars.mds.yandex.net/get-games/18762293/2a000001a26526d3776130f72bfaf06cc4f6/pjpg464x261",
+  "sha256": "fcbb44ad5755e968d55194258b9f2282237b2c2cf2f6ae742a47ac55fd104259"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 353989,
+  "title": "Война Красно - Синих солдатов",
+  "cats": [
+   1,
+   8
+  ],
+  "studio": 78830,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881957/2a0000019838b00c9082e76c877bf98e649a/pjpg464x261",
+  "sha256": "b9284628ce21e24d540d81e368d94587b0149b2bf270d4171ed493a587b71930"
+ },
+ {
+  "group": "Спорт",
+  "id": 374236,
+  "title": "Бокс Плейграунд: Бей кулаком!",
+  "cats": [
+   5,
+   1
+  ],
+  "studio": 131139,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881957/2a00000195049f75adce21defbba0c6a44df/pjpg464x261",
+  "sha256": "67a9d84e5e50573d39cdb9e2650ef41ec83792377669a62d6c990c343a7278e0"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 533673,
+  "title": "Крутой Дурак",
+  "cats": [
+   4
+  ],
+  "studio": 79285,
+  "cover": "https://avatars.mds.yandex.net/get-games/17782796/2a0000019e7c89a3ec9c59ea215fa1dfb177/pjpg464x261",
+  "sha256": "381700c6c82679d6e497f4b75fbf325d8beeb96383d48ca499aec33f6c4d7256"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 542323,
+  "title": "Черемша-Качок",
+  "cats": [
+   5
+  ],
+  "studio": 147156,
+  "cover": "https://avatars.mds.yandex.net/get-games/11385414/2a0000019fe65452711a65df4038fd6045e9/pjpg464x261",
+  "sha256": "25337973ba14f801213578e2e7dbeab5fe3f0418258db95b18d1e681355f7ea9"
+ },
+ {
+  "group": "Головоломки",
+  "id": 183816,
+  "title": "Mah Jong Connect",
+  "cats": [
+   5,
+   12
+  ],
+  "studio": 135641,
+  "cover": "https://avatars.mds.yandex.net/get-games/11385414/2a0000018d9cbe57a7914cfa29a490ea2e81/pjpg464x261",
+  "sha256": "5185c57861438ebeb0cd08f78d6971d15ae73330606836f2172d27c29f9ef072"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 594807,
+  "title": "Шахматы 2D: Игра с друзьями",
+  "cats": [
+   12,
+   19
+  ],
+  "studio": 133518,
+  "cover": "https://avatars.mds.yandex.net/get-games/17921938/2a000001a0d2d112e330813334e1c94381c5/pjpg464x261",
+  "sha256": "f59ec80a94e903e7ece201b655bb1ab2c1a5fb4b770d9c72ee673de277e20056"
+ },
+ {
+  "group": "Головоломки",
+  "id": 185113,
+  "title": "Судоку Mix",
+  "cats": [
+   5,
+   12
+  ],
+  "studio": 39663,
+  "cover": "https://avatars.mds.yandex.net/get-games/12797757/2a00000195e6fa82db83961f0d688852fcde/pjpg464x261",
+  "sha256": "84900b6b5d3f8c7d32b0bc770c18b70d4cb68ef02b5824756f31cb4244a331c1"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 381038,
+  "title": "Дурак Карты",
+  "cats": [
+   4,
+   19
+  ],
+  "studio": 71014,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881364/2a000001948d73d944ea5a1f72d8514cf53a/pjpg464x261",
+  "sha256": "9d0561d99641185f221fe217d79012515293dd435aa4a0c05978df0e2685cc8a"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 394851,
+  "title": "Рыбный дождь 2",
+  "cats": [
+   5,
+   16
+  ],
+  "studio": 186439,
+  "cover": "https://avatars.mds.yandex.net/get-games/6238841/2a0000019e2fb7b71aceca0fcf1d29d4009e/pjpg464x261",
+  "sha256": "026e0efbb9b505a4d086de70759482245f3ddad067496adf230b880155d1408d"
+ },
+ {
+  "group": "Вождение",
+  "id": 581089,
+  "title": "Построй завод: Сборка машин",
+  "cats": [
+   8,
+   16
+  ],
+  "studio": 68212,
+  "cover": "https://avatars.mds.yandex.net/get-games/14244614/2a000001a02f95f4709feddb8034be7685aa/pjpg464x261",
+  "sha256": "0885b5fb62e41fbc000df6c8f2e19749367154dc9711cc2139ec6e347723a2a5"
+ },
+ {
+  "group": "Спорт",
+  "id": 362389,
+  "title": "Баскетбол на Батуте 3D",
+  "cats": [
+   3,
+   8
+  ],
+  "studio": 78289,
+  "cover": "https://avatars.mds.yandex.net/get-games/3006389/2a00000197c6ddeba0e694425e65f051eb6c/pjpg464x261",
+  "sha256": "74fa65706df1bbe0d061033977c9646590e4eceaa1aad09ab006c25a25476227"
+ },
+ {
+  "group": "Спорт",
+  "id": 550242,
+  "title": "Футбольный Драфт: Собери Состав",
+  "cats": [
+   5
+  ],
+  "studio": 99620,
+  "cover": "https://avatars.mds.yandex.net/get-games/11385414/2a0000019f4b66db616aa1ddd57afa3af062/pjpg464x261",
+  "sha256": "4de214b40884c27519a85ae8bd735777006f8924645da2985642cc4b5dc1afaf"
+ },
+ {
+  "group": "Вождение",
+  "id": 437620,
+  "title": "Русский Водитель Онлайн Бездорожье",
+  "cats": [
+   8,
+   14
+  ],
+  "studio": 56961,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881957/2a000001a0a15048d68ae97b5f2a83bc07b3/pjpg464x261",
+  "sha256": "d55fa0750c903709a37f79ff9018c11f62c8ee629bff6699a14d7c31d1953d60"
+ },
+ {
+  "group": "Головоломки",
+  "id": 389821,
+  "title": "Heroes Assemble",
+  "cats": [
+   134,
+   170
+  ],
+  "studio": 105948,
+  "cover": "https://avatars.mds.yandex.net/get-games/13012056/2a000001956a374e950264c045be936023fb/pjpg464x261",
+  "sha256": "4c8f671727c5429d70beda251290bea8825be8d111f223143393f831bb8f5ef2"
+ },
+ {
+  "group": "Головоломки",
+  "id": 505540,
+  "title": "Соединяй Планеты! Отдых и Медитация",
+  "cats": [
+   5,
+   8
+  ],
+  "studio": 130249,
+  "cover": "https://avatars.mds.yandex.net/get-games/14244614/2a0000019d9c708b703f35b016a475765d9e/pjpg464x261",
+  "sha256": "a1beb892165276c5de391d96147b101d5cdbb9dc556ea126e248c948c7c24248"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 603932,
+  "title": "КЕЙС СИМУЛЯТОР ОНЛАЙН | КС и Раст",
+  "cats": [
+   16
+  ],
+  "studio": 71742,
+  "cover": "https://avatars.mds.yandex.net/get-games/17999308/2a000001a0a07ca8fbb879c49897d50c456b/pjpg464x261",
+  "sha256": "236ba14b30af8c2d3cc74a65126a5c46cb9792bff9660519eef8fcd1bab1a74f"
+ },
+ {
+  "group": "Спорт",
+  "id": 472595,
+  "title": "Drunken Fighters",
+  "cats": [
+   56,
+   1
+  ],
+  "studio": 123187,
+  "cover": "https://avatars.mds.yandex.net/get-games/17782796/2a0000019a76f8131320075e8eab31a19e5f/pjpg464x261",
+  "sha256": "7e9b407c5b73bd7b03ca25cd7488e6153606e826511ed25b9f23729f715e3f3a"
+ },
+ {
+  "group": "Головоломки",
+  "id": 191018,
+  "title": "Слова и Маджонг",
+  "cats": [
+   5,
+   12
+  ],
+  "studio": 44006,
+  "cover": "https://avatars.mds.yandex.net/get-games/1892995/2a000001816d50e12ba91204ef0d45010fc1/pjpg464x261",
+  "sha256": "aee6f58ca806433c0b15955fea76b0215560378192663e4f12320d3a6f0cfe51"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 228590,
+  "title": "Шахматы Против Компьютера",
+  "cats": [
+   12,
+   19
+  ],
+  "studio": 48031,
+  "cover": "https://avatars.mds.yandex.net/get-games/2977039/2a00000187e40bee6a8541961303d95e7499/pjpg464x261",
+  "sha256": "eef5c7b07b8e0fff85545d1488f13c82c2ce41f22c415ea69694874798639740"
+ },
+ {
+  "group": "Вождение",
+  "id": 495644,
+  "title": "Мото Трафик Рейсинг 3D",
+  "cats": [
+   8,
+   16
+  ],
+  "studio": 66709,
+  "cover": "https://avatars.mds.yandex.net/get-games/11374519/2a000001a0afe94d706effe7605716907109/pjpg464x261",
+  "sha256": "7069a7d7aaf1abb701a646b5c55e7f2cb29145912e6279e99cd49f03b3d02ded"
+ },
+ {
+  "group": "Настольные игры",
+  "id": 295970,
+  "title": "Классические Шахматы: Лес",
+  "cats": [
+   56,
+   19
+  ],
+  "studio": 49356,
+  "cover": "https://avatars.mds.yandex.net/get-games/16928287/2a000001a22d45e51ab383cee14023f1fc38/pjpg464x261",
+  "sha256": "124d73f55e8c490d533b30a2b89226f0624a7496538504fe3782f529c34b0747"
+ },
+ {
+  "group": "Спорт",
+  "id": 419335,
+  "title": "Майнкрафт Комбат! Нарисуй Супер Удар Нубика!",
+  "cats": [
+   1,
+   8
+  ],
+  "studio": 131139,
+  "cover": "https://avatars.mds.yandex.net/get-games/12797757/2a00000195b8493b15995fd32f1455b7717d/pjpg464x261",
+  "sha256": "72aee01096a310d2d69e1e486c0160bb4441287731fda1a5615e566ec84d0b03"
+ },
+ {
+  "group": "Вождение",
+  "id": 382803,
+  "title": "Пробка и Парковка",
+  "cats": [
+   12
+  ],
+  "studio": 25446,
+  "cover": "https://avatars.mds.yandex.net/get-games/2977039/2a00000192c42f629362e464ae212bbdff0d/pjpg464x261",
+  "sha256": "3e2ca6f9988d0325d69c66ddb418afbc820ab3448938a4c609a9cb8d2d878c50"
+ },
+ {
+  "group": "Головоломки",
+  "id": 146156,
+  "title": "Судоку Мастер",
+  "cats": [
+   12,
+   5
+  ],
+  "studio": 46563,
+  "cover": "https://avatars.mds.yandex.net/get-games/13012056/2a00000196eca09cdf80965f7b439f18573b/pjpg464x261",
+  "sha256": "9ea7ba236ef912d8430cbb7451cde458af3c410512922871c48c61ad52f3b76b"
+ },
+ {
+  "group": "Вождение",
+  "id": 534228,
+  "title": "Asphalt Car Online",
+  "cats": [
+   8,
+   16
+  ],
+  "studio": 133664,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881371/2a0000019e5c46dce5c56b6482e60d3e978d/pjpg464x261",
+  "sha256": "5b2aba5e2f344bfc57ec6d20db46ffbc3282e5c73c3f4ecd78cad2bbf3b7738a"
+ },
+ {
+  "group": "Головоломки",
+  "id": 386418,
+  "title": "Судоку Плюс",
+  "cats": [
+   12,
+   5
+  ],
+  "studio": 102427,
+  "cover": "https://avatars.mds.yandex.net/get-games/1892995/2a00000193f6b2abac65cf7977d9bc9b0104/pjpg464x261",
+  "sha256": "6d2e051b88a85281f2fc92919bde71ea43be527e769baec522a8859bfa1303fa"
+ },
+ {
+  "group": "Симуляторы",
+  "id": 458132,
+  "title": "Рыбалка по-русски",
+  "cats": [
+   16,
+   5
+  ],
+  "studio": 135508,
+  "cover": "https://avatars.mds.yandex.net/get-games/1881364/2a0000019ffd052a20bfdd6a32e59d5ab4a0/pjpg464x261",
+  "sha256": "530735febd77fb52bc689bfef33aecd058b92afc9f3f1cd575b9f7ff79c7fba9"
+ },
+ {
+  "group": "Головоломки",
+  "id": 485296,
+  "title": "Соедините фрукты: Физическое удаление",
+  "cats": [
+   5,
+   12
+  ],
+  "studio": 132905,
+  "cover": "https://avatars.mds.yandex.net/get-games/17955142/2a0000019ba670c429b83977e0755ff55c9b/pjpg464x261",
+  "sha256": "f37871ae4cb5d72dc1c2d2b15f38c7212fecff1e99b1c8c0b3d9b063e9ac2a8d"
+ }
+]

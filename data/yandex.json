@@ -1,0 +1,202 @@
+[
+  {
+    "id": "yandex-182594",
+    "store": "yandex",
+    "external_id": "182594",
+    "title": "Time Shooter 2",
+    "genre": "Экшен",
+    "tags": [
+      "Замедление времени"
+    ],
+    "studio": "GoGoMan",
+    "description": "Время движется вместе с тобой. Остановись, оцени расположение противников и выбери следующий шаг.",
+    "url": "https://yandex.ru/games/app/182594?lang=ru",
+    "art": "/assets/yandex-182594.jpg",
+    "order": 24,
+    "genres": [
+      "Экшен",
+      "Шутер"
+    ],
+    "launch_url": "https://yandex.ru/games/app/182594?lang=ru"
+  },
+  {
+    "id": "yandex-263344",
+    "store": "yandex",
+    "external_id": "263344",
+    "title": "Red Ball 4",
+    "genre": "Платформеры",
+    "tags": [
+      "Аркада"
+    ],
+    "studio": "Yohoho Games",
+    "description": "Перекатывайся через препятствия и используй физику уровня, чтобы провести красный шар к финишу.",
+    "url": "https://yandex.ru/games/app/263344?lang=ru",
+    "art": "/assets/yandex-263344.jpg",
+    "order": 25,
+    "genres": [
+      "Платформеры",
+      "Аркада"
+    ],
+    "launch_url": "https://yandex.ru/games/app/263344?lang=ru"
+  },
+  {
+    "id": "yandex-457466",
+    "store": "yandex",
+    "external_id": "457466",
+    "title": "Симулятор Фермера",
+    "genre": "Симуляторы",
+    "tags": [
+      "Ферма"
+    ],
+    "studio": "UnderConstructionGames",
+    "description": "Собирай пшеницу, продавай урожай и улучшай инструменты. Новые участки открываются по мере развития фермы.",
+    "url": "https://yandex.ru/games/app/457466?lang=ru",
+    "art": "/assets/yandex-457466.jpg",
+    "order": 26,
+    "genres": [
+      "Симуляторы",
+      "Аркада"
+    ],
+    "launch_url": "https://yandex.ru/games/app/457466?lang=ru"
+  },
+  {
+    "id": "yandex-235128",
+    "store": "yandex",
+    "external_id": "235128",
+    "title": "Побег из жуткого дома: Квест",
+    "genre": "Приключения",
+    "tags": [
+      "Квест"
+    ],
+    "studio": "hyphae",
+    "description": "Осмотри комнаты старого дома. Собирай предметы и разгадывай загадки, чтобы открыть очередную дверь.",
+    "url": "https://yandex.ru/games/app/235128?lang=ru",
+    "art": "/assets/yandex-235128.jpg",
+    "order": 27,
+    "genres": [
+      "Приключения",
+      "Головоломки"
+    ],
+    "launch_url": "https://yandex.ru/games/app/235128?lang=ru"
+  },
+  {
+    "id": "yandex-523385",
+    "store": "yandex",
+    "external_id": "523385",
+    "title": "Защитник Королевства",
+    "genre": "Стратегии",
+    "tags": [
+      "Защита башнями"
+    ],
+    "studio": "MooegGames",
+    "description": "Расставляй лучников, магов и пушки вдоль пути. Подбирай сочетания башен под следующую волну.",
+    "url": "https://yandex.ru/games/app/523385?lang=ru",
+    "art": "/assets/yandex-523385.jpg",
+    "order": 28,
+    "genres": [
+      "Стратегии",
+      "Защита башнями"
+    ],
+    "launch_url": "https://yandex.ru/games/app/523385?lang=ru"
+  },
+  {
+    "id": "yandex-284341",
+    "store": "yandex",
+    "external_id": "284341",
+    "title": "Шарики Lines 98",
+    "genre": "Головоломки",
+    "tags": [
+      "Линии"
+    ],
+    "studio": "RAVLab",
+    "description": "Передвигай цветные шары по свободным клеткам и собирай линии одного цвета, пока на поле остаётся место.",
+    "url": "https://yandex.ru/games/app/284341?lang=ru",
+    "art": "/assets/yandex-284341.jpg",
+    "order": 29,
+    "genres": [
+      "Головоломки",
+      "Логика"
+    ],
+    "launch_url": "https://yandex.ru/games/app/284341?lang=ru"
+  },
+  {
+    "id": "yandex-194610",
+    "store": "yandex",
+    "external_id": "194610",
+    "title": "Rally Race — Ралли Гонки",
+    "genre": "Гонки",
+    "tags": [
+      "Ралли"
+    ],
+    "studio": "MezzleN Dev",
+    "description": "Переключайся между свободной ездой и гонками с соперниками. За призовые места можно открыть новые машины.",
+    "url": "https://yandex.ru/games/app/194610?lang=ru",
+    "art": "/assets/yandex-194610.jpg",
+    "order": 30,
+    "genres": [
+      "Гонки",
+      "Симуляторы"
+    ],
+    "launch_url": "https://yandex.ru/games/app/194610?lang=ru"
+  },
+  {
+    "id": "yandex-441069",
+    "store": "yandex",
+    "external_id": "441069",
+    "title": "Гонки на время: TRD",
+    "genre": "Гонки",
+    "tags": [
+      "На время"
+    ],
+    "studio": "MobGames3Drus",
+    "description": "Найди быструю траекторию и побей своё время. В карьерных заездах тебя ждут медали, а собственную трассу можно собрать из модулей.",
+    "url": "https://yandex.ru/games/app/441069?lang=ru",
+    "art": "/assets/yandex-441069.jpg",
+    "order": 31,
+    "genres": [
+      "Гонки",
+      "Вождение"
+    ],
+    "launch_url": "https://yandex.ru/games/app/441069?lang=ru"
+  },
+  {
+    "id": "yandex-96291",
+    "store": "yandex",
+    "external_id": "96291",
+    "title": "Дрифт гонки",
+    "genre": "Гонки",
+    "tags": [
+      "Дрифт"
+    ],
+    "studio": "Hezzl",
+    "description": "Направляй машинку в занос, собирай монеты и бонусы. Поворот можно задать стрелками или жестом.",
+    "url": "https://yandex.ru/games/app/96291?lang=ru",
+    "art": "/assets/yandex-96291.jpg",
+    "order": 32,
+    "genres": [
+      "Гонки",
+      "Аркада"
+    ],
+    "launch_url": "https://yandex.ru/games/app/96291?lang=ru"
+  },
+  {
+    "id": "yandex-193807",
+    "store": "yandex",
+    "external_id": "193807",
+    "title": "Чемпион по ралли",
+    "genre": "Гонки",
+    "tags": [
+      "Ралли"
+    ],
+    "studio": "MarketJS",
+    "description": "Обгоняй соперников на лесных трассах. Смещайся влево и вправо, чтобы удержать скорость на пути к финишу.",
+    "url": "https://yandex.ru/games/app/193807?lang=ru",
+    "art": "/assets/yandex-193807.jpg",
+    "order": 33,
+    "genres": [
+      "Гонки",
+      "Аркада"
+    ],
+    "launch_url": "https://yandex.ru/games/app/193807?lang=ru"
+  }
+]

@@ -1,0 +1,85 @@
+{
+  "synthetic": true,
+  "support": [
+    "yandex-383850",
+    "yandex-104362",
+    "yandex-580426",
+    "yandex-208816",
+    "yandex-507569"
+  ],
+  "profiles": [
+    {
+      "id": "strategy",
+      "name": "Без жанров",
+      "genres": [],
+      "feedback": [
+        [
+          "yandex-104362",
+          "like"
+        ],
+        [
+          "yandex-383850",
+          "skip"
+        ],
+        [
+          "yandex-208816",
+          "skip"
+        ],
+        [
+          "yandex-507569",
+          "skip"
+        ]
+      ]
+    },
+    {
+      "id": "puzzle",
+      "name": "Головоломки",
+      "genres": [
+        "Головоломки"
+      ],
+      "feedback": [
+        [
+          "yandex-383850",
+          "like"
+        ],
+        [
+          "yandex-104362",
+          "skip"
+        ],
+        [
+          "yandex-208816",
+          "skip"
+        ],
+        [
+          "yandex-580426",
+          "skip"
+        ]
+      ]
+    },
+    {
+      "id": "racing",
+      "name": "Гонки",
+      "genres": [
+        "Гонки"
+      ],
+      "feedback": [
+        [
+          "yandex-208816",
+          "like"
+        ],
+        [
+          "yandex-383850",
+          "skip"
+        ],
+        [
+          "yandex-104362",
+          "skip"
+        ],
+        [
+          "yandex-580426",
+          "skip"
+        ]
+      ]
+    }
+  ]
+}

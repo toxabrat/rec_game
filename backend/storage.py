@@ -1,0 +1,212 @@
+import hashlib
+import json
+import os
+import secrets
+import sqlite3
+from pathlib import Path
+
+from .catalog import BY_ID, GAMES, GENRES, ENGINE, rank_feed, trends
+
+DEFAULT_DB = Path(__file__).resolve().parents[1] / "var" / "duo.sqlite3"
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS profiles (
+    id INTEGER PRIMARY KEY, name TEXT UNIQUE COLLATE NOCASE,
+    salt BLOB, password_hash BLOB, genres TEXT NOT NULL DEFAULT '[]',
+    configured INTEGER NOT NULL DEFAULT 0, prompt_seen INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS sessions (
+    token TEXT PRIMARY KEY, profile INTEGER NOT NULL REFERENCES profiles(id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS reactions (
+    profile INTEGER NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
+    game TEXT NOT NULL, kind TEXT NOT NULL, PRIMARY KEY (profile,game)
+);
+CREATE TABLE IF NOT EXISTS saved (
+    profile INTEGER NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
+    game TEXT NOT NULL, PRIMARY KEY (profile,game)
+);
+CREATE TABLE IF NOT EXISTS owned (
+    profile INTEGER NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
+    game TEXT NOT NULL, PRIMARY KEY (profile,game)
+);
+CREATE TABLE IF NOT EXISTS events (
+    id INTEGER PRIMARY KEY, profile INTEGER NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
+    kind TEXT NOT NULL, game TEXT, detail TEXT,
+    at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+);
+CREATE INDEX IF NOT EXISTS events_profile ON events(profile,id);
+CREATE TABLE IF NOT EXISTS seen (
+    profile INTEGER NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
+    game TEXT NOT NULL, PRIMARY KEY (profile,game)
+);
+"""
+
+
+def connect():
+    db = sqlite3.connect(os.environ.get("PLAYDECK_DB", DEFAULT_DB), timeout=12)
+    db.row_factory = sqlite3.Row
+    db.execute("PRAGMA foreign_keys=ON")
+    return db
+
+
+def initialize():
+    Path(os.environ.get("PLAYDECK_DB", DEFAULT_DB)).parent.mkdir(parents=True, exist_ok=True)
+    db = connect()
+    try:
+        db.execute("PRAGMA journal_mode=WAL")
+        db.executescript(SCHEMA)
+        db.execute("BEGIN IMMEDIATE")
+        if db.execute("PRAGMA user_version").fetchone()[0] < 1:
+            db.execute("ALTER TABLE profiles ADD COLUMN current_game TEXT")
+            db.execute("ALTER TABLE profiles ADD COLUMN browser_only INTEGER NOT NULL DEFAULT 0")
+            db.execute("""INSERT OR IGNORE INTO seen SELECT profile,game FROM events
+                          WHERE kind='impression' AND game IS NOT NULL""")
+            db.execute("""UPDATE profiles SET current_game=(SELECT game FROM events
+                          WHERE profile=profiles.id AND kind='impression' ORDER BY id DESC LIMIT 1)
+                          WHERE configured=1""")
+            db.execute("PRAGMA user_version=1")
+        if db.execute("PRAGMA user_version").fetchone()[0] < 2:
+            db.execute("ALTER TABLE profiles ADD COLUMN trend_game TEXT")
+            db.execute("ALTER TABLE profiles ADD COLUMN trend_period TEXT NOT NULL DEFAULT 'week'")
+            db.execute("ALTER TABLE reactions ADD COLUMN lane TEXT NOT NULL DEFAULT 'feed'")
+            db.execute("PRAGMA user_version=2")
+        db.commit()
+    finally:
+        db.close()
+
+
+def event(db, profile, kind, game=None, detail=None):
+    db.execute("INSERT INTO events(profile,kind,game,detail) VALUES(?,?,?,?)", (profile, kind, game, detail))
+
+
+def session(db, profile):
+    token = secrets.token_urlsafe(32)
+    db.execute("INSERT INTO sessions VALUES(?,?)", (token, profile))
+    return token
+
+
+def guest(db):
+    profile = db.execute("INSERT INTO profiles DEFAULT VALUES").lastrowid
+    event(db, profile, "guest_created")
+    return profile, session(db, profile)
+
+
+def digest(password, salt):
+    return hashlib.pbkdf2_hmac("sha256", password.encode(), salt, 310000)
+
+
+def migrate_guest(db, guest_id, account):
+    for table in ("reactions", "saved", "owned", "seen"):
+        cols = "game,kind,lane" if table == "reactions" else "game"
+        db.execute(f"INSERT OR IGNORE INTO {table}(profile,{cols}) SELECT ?,{cols} FROM {table} WHERE profile=?",
+                   (account, guest_id))
+    db.execute("""UPDATE profiles SET (genres,browser_only,configured) =
+                  (SELECT genres,browser_only,1 FROM profiles WHERE id=?)
+                  WHERE id=? AND configured=0 AND (SELECT configured FROM profiles WHERE id=?)=1""",
+               (guest_id, account, guest_id))
+    db.execute("UPDATE events SET profile=? WHERE profile=?", (account, guest_id))
+    db.execute("DELETE FROM profiles WHERE id=?", (guest_id,))
+
+
+def state(db, profile):
+    user = db.execute("SELECT * FROM profiles WHERE id=?", (profile,)).fetchone()
+    genres = [g for g in json.loads(user["genres"]) if g in GENRES]
+    reactions, recent = {}, {}
+    for game, kind, lane in db.execute("SELECT game,kind,lane FROM reactions WHERE profile=? ORDER BY rowid DESC", (profile,)):
+        if game not in BY_ID:
+            continue
+        reactions[game] = kind
+        recent.setdefault(lane, game)
+    saved = [r[0] for r in db.execute("SELECT game FROM saved WHERE profile=? ORDER BY rowid DESC", (profile,)) if r[0] in BY_ID]
+    owned = [r[0] for r in db.execute("SELECT game FROM owned WHERE profile=? ORDER BY rowid DESC", (profile,)) if r[0] in BY_ID]
+    seen = {r[0] for r in db.execute("SELECT game FROM seen WHERE profile=?", (profile,))}
+    current = user["current_game"]
+    pool = [g["id"] for g in GAMES]
+    eligible = set(pool).difference(owned)
+    if current not in eligible:
+        current = None
+    pinned = user["trend_game"]
+    if pinned not in eligible or pinned == current:
+        pinned = None
+
+    # Preview the next pass without changing progress. The other lane may
+    # keep its active card for several passes through the filtered catalog.
+    remaining = eligible.difference((current, pinned))
+    allowed = remaining - seen
+    next_round = bool(remaining and not allowed and (not current or not pinned))
+    if next_round and not current:
+        allowed = remaining
+    if current:
+        allowed.add(current)
+    feed = rank_feed(genres, reactions, owned, allowed, include_reviewed=True)
+    # Keep the existing ranking inside each group. Don't immediately deal
+    # the last answered card again, even if every game has been saved.
+    last = None
+    if next_round:
+        answer = db.execute("""SELECT game FROM events WHERE profile=?
+                              AND kind IN ('like','skip','pass') ORDER BY id DESC LIMIT 1""",
+                            (profile,)).fetchone()
+        last = answer[0] if answer else None
+
+    def priority(game):
+        return game == last, reactions.get(game) == "like"
+
+    feed.sort(key=priority)
+    if current:
+        feed.remove(current)
+        feed.insert(0, current)
+    period = user["trend_period"]
+    # A pending draw in Trends must not expose next-round games behind
+    # the last unreviewed card in the personal feed.
+    candidates = remaining if next_round and current else set(feed[1:])
+    chart = (m["id"] for m in trends(period) if m["id"] in candidates)
+    trend = pinned or min(chart, key=priority, default=None)
+    fixed = [g for g in pool if g in allowed]
+    total = len(eligible)
+    return {"catalog": GAMES, "genres": GENRES, "preferences": genres, "configured": bool(user["configured"]),
+            "user": user["name"], "feed": feed, "reactions": reactions, "current": current,
+            "browserOnly": False, "deckSize": total,
+            "trendGame": trend, "trendShown": bool(pinned), "trendPeriod": period, "lastByLane": recent,
+            "nextRound": next_round,
+            "recommendation": {**ENGINE.info(), "reason": ENGINE.reason(feed[0] if feed else None, genres, reactions),
+                               "personalTop": feed[:5], "fixedTop": fixed[:5]},
+            "baselinePosition": fixed.index(feed[0])+1 if feed else None,
+            "saved": saved, "owned": owned, "lastReaction": next(iter(reactions), None),
+            "prompt": not user["name"] and not user["prompt_seen"] and len(reactions) >= 3}
+
+
+def start_round(db, profile, snapshot):
+    """Advance only on an actual draw. Keep the profile and both active faces."""
+    if not snapshot["nextRound"]:
+        return
+    keep = {snapshot["current"]}
+    if snapshot["trendShown"]:
+        keep.add(snapshot["trendGame"])
+    scope = [(profile, g["id"]) for g in GAMES
+             if g["id"] not in keep]
+    db.executemany("DELETE FROM seen WHERE profile=? AND game=?", scope)
+    event(db, profile, "revisit")
+
+
+def draw_card(db, profile):
+    snapshot = state(db, profile)
+    if snapshot["configured"] and not snapshot["current"] and snapshot["feed"]:
+        game = snapshot["feed"][0]
+        start_round(db, profile, snapshot)
+        db.execute("UPDATE profiles SET current_game=? WHERE id=?", (game, profile))
+        db.execute("INSERT OR IGNORE INTO seen VALUES(?,?)", (profile, game))
+        event(db, profile, "impression", game)
+        return {**state(db, profile), "roundStarted": snapshot["nextRound"]}
+    return snapshot
+
+
+def show_trend(db, profile, game):
+    row = state(db, profile)
+    if not row["configured"] or not game or row["trendGame"] != game:
+        return False
+    if not row["trendShown"]:
+        start_round(db, profile, row)
+        db.execute("UPDATE profiles SET trend_game=? WHERE id=?", (game, profile))
+        db.execute("INSERT OR IGNORE INTO seen VALUES(?,?)", (profile, game))
+        event(db, profile, "impression", game, "trend")
+    return True
