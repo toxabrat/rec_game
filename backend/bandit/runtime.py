@@ -3,7 +3,7 @@ import numpy as np
 
 from ..games import GAMES, SOURCES
 from . import game_bandit
-from .inputs import CACHE, REVISION, fingerprint, model_games
+from .inputs import CACHE, REVISION, STEAM, fingerprint, model_games
 
 BETA = 0.0
 PARAMETERS = dict(tau=0.1, gamma=0.4, beta=BETA, reg=0.1)
@@ -32,7 +32,8 @@ class GameBandit:
 
     def info(self):
         return {"method": "game_bandit", "encoder": game_bandit.MODEL, "revision": REVISION,
-                "kernel": "linear", "games": len(self.ids), **PARAMETERS}
+                "kernel": "linear", "games": len(self.ids), **PARAMETERS,
+                **({"catalog": "steam", "language": "english"} if STEAM else {})}
 
     def profile(self, genres, reactions):
         # Same prior and constructor as game_bandit.main. Nothing mutable is shared between users.

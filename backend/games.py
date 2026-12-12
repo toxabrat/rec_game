@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from .bandit.inputs import model_games
+from .bandit.inputs import STEAM, model_games
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 LABELS = json.loads((DATA / "genres.json").read_text("utf-8"))
@@ -25,11 +25,20 @@ def card(source, order):
             "art": f"/assets/{key}.jpg"}
 
 
-GAMES = [card(g, n) for n, g in enumerate(model_games())]
+if STEAM:
+    from .steam import PICKS, card as steam_card
+    GENRES = list(PICKS)
+    PRIMARY_GENRES = GENRES[:7]
+    LABELS = {label.lower(): label for label in GENRES}
+    SOURCES = {label: label.lower() for label in GENRES}
+    EXTRA_TAGS = {label: label for label in GENRES}
+    GAMES = [steam_card(g, n) for n, g in enumerate(model_games())]
+else:
+    GAMES = [card(g, n) for n, g in enumerate(model_games())]
 BY_ID = {g["id"]: g for g in GAMES}
 if len(BY_ID) != len(GAMES):
-    raise ValueError("Duplicate game id in backend/bandit/games.json")
+    raise ValueError("Duplicate game id in catalog")
 
 # Synthetic counts for the demo lane, indexed by source ID and unrelated to rankings.
-FIXTURE = {g["id"]: {"week": [100, 103 + (g["source_id"]*17) % 46],
+FIXTURE = {} if STEAM else {g["id"]: {"week": [100, 103 + (g["source_id"]*17) % 46],
                      "day": [40, 41 + (g["source_id"]*7) % 17]} for g in GAMES}

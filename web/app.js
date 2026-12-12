@@ -1,4 +1,4 @@
-import {titleScreen,genreScreen,genreLibrary,refreshHand,dealGenres,collectGenres,revealGame} from './deck.js';
+import {steamCovers,titleScreen,genreScreen,genreLibrary,refreshHand,dealGenres,collectGenres,revealGame} from './deck.js';
 import {icon} from './icons.js';
 import {posterFor} from './posters.js';
 const $ = selector => document.querySelector(selector);
@@ -89,10 +89,11 @@ async function finishChoice() {
   }
 }
 function genreLine(g) {
-  return `<span class="game-genres">${g.genres.map(label=>`<span>${esc(label)}</span>`).join('')}</span>`;
+  const labels=g.store==='steam'?[...new Set([g.genre,...g.store_genres])].slice(0,3):g.genres;
+  return `<span class="game-genres">${labels.map(label=>`<span>${esc(label)}</span>`).join('')}</span>`;
 }
 function launch(g) {
-  return `<a class="play-link" href="/play/${g.id}" target="_blank" rel="noopener noreferrer">${icon('play',16)}Играть в браузере</a>`;
+  return `<a class="play-link" href="/play/${g.id}" target="_blank" rel="noopener noreferrer">${g.store==='steam'?icon('steam',19)+'Открыть в Steam':icon('play',16)+'Играть в браузере'}</a>`;
 }
 function avatar(name) {
   if(!name) return `<span class="avatar">${icon('user',19)}</span>`;
@@ -185,11 +186,11 @@ function hero(lane) {
       <div class="hero-art" data-swipe="${id}">
         <img class="hero-image" src="${g.art}" alt="" draggable="false" fetchpriority="${lane==='feed'?'high':'auto'}">
         <div class="hero-copy">
-          ${metric?`<span class="growth">${icon('trend',17)}${metric.growth>0?'+':''}${metric.growth}% сохранений</span>`:''}
+          ${metric?`<span class="growth">${icon('trend',17)}${metric.reviews?metric.reviews.toLocaleString('ru-RU')+' отзывов':(metric.growth>0?'+':'')+metric.growth+'% сохранений'}</span>`:''}
           ${genreLine(g)}
           ${collected?`<span class="in-collection">${icon('check',15)}В коллекции</span>`:''}
           <h2 class="hero-title ${size}"><button data-act="details" data-game="${id}">${esc(g.title)}</button></h2>
-          <p>${esc(copy)}</p>
+          <p${g.store==='steam'?' lang="en"':''}>${esc(copy)}</p>
           <div class="hero-links">${launch(g)}<button class="hero-detail" data-act="details" data-game="${id}">Подробнее ${icon('chevron',16)}</button></div>
         </div>
         ${baseline?'':`<span class="signal" aria-hidden="true">${icon('heart',34)}${icon('close',38)}</span>`}
@@ -218,6 +219,43 @@ function browse(step){
     {transform:'translateX(0) scale(1)',opacity:1}
   ],{duration:245,easing:'cubic-bezier(.15,.78,.28,1)'});
 }
+function profileMode() {
+  const {mode,groups}=state.recommendation;
+  if(mode==='genres') return state.preferences.length?'По жанрам':'Стартовая колода';
+  if(mode==='centroid') return 'Один центр';
+  return (mode==='multi_turns'?'Чередование':'Multi-Max')+' · '+groups.length+' центра';
+}
+function rankingControl(){
+  if(state.recommendation.method==='bandit_plus') return '<span class="demo-info">Game Bandit+ · Steam</span>';
+  if(state.recommendation.method!=='adaptive') return state.recommendation.catalog==='steam'?
+    '<span class="demo-info">Game Bandit · Steam</span>':'';
+  return `<button class="ranking-mode" data-act="ranking-info" aria-haspopup="dialog">
+    ${icon('layers',16)}${profileMode()}${icon('info',15)}</button>`;
+}
+function rankingInfo(){
+  const {mode,groups,multiAt,likes:count}=state.recommendation;
+  const messages={
+    genres:state.preferences.length?'Сначала показываем игры выбранных жанров. Первый лайк поможет подобрать похожие игры.':'Начинаем с порядка каталога. С первым лайком подбор начнёт учитывать сходство игр.',
+    centroid:count<multiAt?
+      'Сравниваем игры со всеми твоими лайками вместе. После четырёх лайков сможем разделить разные интересы.':
+      'Понравившиеся игры пока похожи друг на друга. Когда появится другой интерес, выделим его отдельно.',
+    multi_max:'Группируем похожие лайки. Для каждой игры берём её лучшее совпадение с одной из групп.',
+    multi_turns:'Каждую третью карточку отдаём интересу, который реже встречался в последних показах. Учитываем, какие игры ещё остались в колоде.'
+  };
+  const collections=groups.map(ids=>{
+    const titles=ids.map(id=>games[id].title);
+    const genres=[...new Set(ids.map(id=>games[id].genre))];
+    return `<div class="interest-row">
+      <img alt="" src="${games[ids[0]].art}">
+      <div><h3>${groups.length===1?'Понравившиеся игры':esc(genres.join(' · '))} <small>${ids.length}</small></h3>
+      <p>${esc(titles.join(' · '))}</p></div></div>`;
+  }).join('');
+  showDialog(`<div class="modal-pad ranking-detail">${modalHeader(profileMode())}
+    <p class="modal-copy">${messages[mode]}</p>
+    ${collections}
+    <div class="mode-note">Учитываем жанры, теги и описания. Пропуски снижают оценку похожих игр.</div></div>`);
+  dialog.scrollTop=0;
+}
 function feedPage(){
   const baseline=`<section class="lane" id="baseline" data-lane="baseline" aria-label="Без рекомендаций">
       <header class="lane-head"><h2>Без рекомендаций<span>.</span></h2>
@@ -235,11 +273,13 @@ function feedPage(){
   const periods=`<div class="segmented" role="group" aria-label="Период трендов">${[['day','За сутки'],['week','За неделю']].map(([key,title])=>`<button data-act="period" data-value="${key}" aria-pressed="${state.trendPeriod===key}">${title}</button>`).join('')}</div>`;
   return `<div class="single-feed">
     <section class="lane" data-lane="feed" aria-label="Для тебя">
-      <header class="lane-head"><h1>Для тебя<span>.</span></h1>${controls}</header>
+      <header class="lane-head"><h1>Для тебя<span>.</span></h1>${rankingControl()}${controls}</header>
       ${hero('feed')}
     </section>
     <section class="lane" data-lane="trend" aria-label="Тренды">
-      <header class="lane-head"><h2>Тренды<span>.</span></h2><span class="demo-info">Рост сохранений · Демоданные</span>${periods}</header>
+      ${week.demo===false?
+        '<header class="lane-head"><h2>Популярные<span>.</span></h2><span class="demo-info">По числу отзывов в Steam</span></header>':
+        `<header class="lane-head"><h2>Тренды<span>.</span></h2><span class="demo-info">Рост сохранений · Демоданные</span>${periods}</header>`}
       ${hero('trend')}
     </section>
     ${baseline}
@@ -300,7 +340,8 @@ function render() {
   const entry=page==='start' || page==='genres';
   document.body.dataset.page=page;
   $('.topbar').hidden=entry && !(page==='genres' && state.accounts.length>1);
-  document.title=pages[page]+' · Playdeck Duo';
+  document.title=pages[page]+' · Playdeck Duo'+(state.recommendation.catalog==='steam'?
+    ` · ${{adaptive:'Multi',bandit_plus:'Bandit+',game_bandit:'Bandit'}[state.recommendation.method]} · Steam`:'');
   if(!$('.topbar').hidden) nav();
   switch(page){
     case 'start': main.innerHTML=titleScreen(state); break;
@@ -332,15 +373,15 @@ function details(id, track=true, baseline=false) {
       ${closeButton()}
     </div>
     <div class="detail-body">
-      <div class="byline">${esc(g.platform)}</div>
+      <div class="byline">${esc(g.platform)}${steam?' · '+esc(g.developers.join(', '))+' · '+g.year:''}</div>
       <h2 id="modal-title">${esc(g.title)}</h2>
-      <p>${esc(g.description)}</p>
+      <p${steam?' lang="en"':''}>${esc(g.description)}</p>
+      ${steam?`<p class="steam-summary">${esc(g.store_genres.join(' · '))}</p>
+        <p class="steam-summary">${g.positive}% положительных из ${g.review_count.toLocaleString('ru-RU')} отзывов в Steam</p>`:''}
 
-      <div class="game-tags">${[...new Set([...g.genres,...g.tags])].map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+      <div class="game-tags">${(steam?g.tags.slice(0,10):[...new Set([...g.genres,...g.tags])]).map(t=>`<span>${esc(t)}</span>`).join('')}</div>
       <div class="detail-actions">${launch(g)} ${!baseline && state.reactions[id]==='like'?`<button class="save-game" data-act="remove-like" data-game="${id}">Убрать из коллекции</button>`:''}
-        ${steam?`<a class="store-link" href="${esc(g.url)}" data-out="${g.id}" target="_blank" rel="noopener noreferrer">Магазин ${icon('external',15)}</a>`:''}
       </div>
-      ${steam?'<p class="steam-help">Для запуска нужны Steam и игра в библиотеке.</p>':''}
       ${related.length?`<div class="related"><h3>Похожие игры</h3><div class="similar-games">${related.map(({g:item})=>`<button data-act="similar" data-game="${item.id}"><img src="${item.art}" alt=""><span>${esc(item.title)}</span></button>`).join('')}</div></div>`:''}
     </div>
   </article>`);
@@ -510,6 +551,7 @@ async function act(button) {
     case 'similar': detailTrail.push(activeDetail);details(id);break;
     case 'previous-detail': if(detailTrail.length) details(detailTrail.pop());break;
     case 'edit-genres': editGenres();break;
+    case 'ranking-info': rankingInfo();break;
     case 'apply-library':
       await change('preferences',{genres:[...draft]});
       dismiss();
@@ -671,6 +713,10 @@ async function init() {
   try {
     const [data,w,d]=await Promise.all([request('state'),request('trends?period=week'),request('trends?period=day')]);
     accept(data); week=w; day=d; draft=new Set(state.preferences);
+    if(data.catalog[0]?.store==='steam') {
+      steamCovers();
+      document.body.classList.add('steam-catalog');
+    }
     if(!state.configured && location.hash==='#feed') accept(await request('preferences',{genres:[]}));
     record('visit');await present();
     if(location.hash==='#baseline') scrollToLane();

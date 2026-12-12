@@ -132,7 +132,7 @@ def migrate_guest(db, guest_id, account):
     db.execute("DELETE FROM profiles WHERE id=?", (guest_id,))
 
 
-def state(db, profile):
+def state(db, profile, adaptive=None):
     user = db.execute("SELECT * FROM profiles WHERE id=?", (profile,)).fetchone()
     genres = [g for g in json.loads(user["genres"]) if g in GENRES]
     reactions, recent = {}, {}
@@ -162,7 +162,6 @@ def state(db, profile):
         allowed = remaining
     if current:
         allowed.add(current)
-    feed = rank_feed(genres, reactions, owned, allowed, include_reviewed=True)
     # Keep the existing ranking inside each group. Don't immediately deal
     # the last answered card again, even if every game has been saved.
     last = None
@@ -175,10 +174,22 @@ def state(db, profile):
     def priority(game):
         return game == last, reactions.get(game) == "like"
 
-    feed.sort(key=priority)
-    if current:
-        feed.remove(current)
-        feed.insert(0, current)
+    if adaptive is None:
+        feed = rank_feed(genres, reactions, owned, allowed, include_reviewed=True)
+        feed.sort(key=priority)
+        if current:
+            feed.remove(current)
+            feed.insert(0, current)
+        model = {**ENGINE.info(), "reason": ENGINE.reason(feed[0] if feed else None, genres, reactions)}
+    else:
+        # Count actual answers in the personal feed. Reloads and browsing the
+        # baseline must never advance the turn or reserve another card.
+        previous = db.execute("""SELECT game, COUNT(*) OVER () AS answered FROM events
+                                 WHERE profile=? AND detail='feed' AND kind IN ('like','skip','pass')
+                                 ORDER BY id DESC LIMIT 2""", (profile,)).fetchall()
+        feed, model = adaptive.rank(genres, reactions, allowed, current=current, priority=priority,
+                                    recent=[r["game"] for r in previous],
+                                    answered=previous[0]["answered"] if previous else 0)
     period = user["trend_period"]
     # A pending draw in Trends must not expose next-round games behind
     # the last unreviewed card in the personal feed.
@@ -192,8 +203,7 @@ def state(db, profile):
             "browserOnly": False, "deckSize": total,
             "trendGame": trend, "trendShown": bool(pinned), "trendPeriod": period, "lastByLane": recent,
             "nextRound": next_round,
-            "recommendation": {**ENGINE.info(), "reason": ENGINE.reason(feed[0] if feed else None, genres, reactions),
-                               "personalTop": feed[:5], "fixedTop": fixed[:5]},
+            "recommendation": {**model, "personalTop": feed[:5], "fixedTop": fixed[:5]},
             "baselinePosition": fixed.index(feed[0])+1 if feed else None,
             "saved": saved, "owned": owned, "lastReaction": next(iter(reactions), None),
             "prompt": not user["name"] and not user["prompt_seen"] and len(reactions) >= 3}
@@ -212,20 +222,20 @@ def start_round(db, profile, snapshot):
     event(db, profile, "revisit")
 
 
-def draw_card(db, profile):
-    snapshot = state(db, profile)
+def draw_card(db, profile, adaptive=None):
+    snapshot = state(db, profile, adaptive)
     if snapshot["configured"] and not snapshot["current"] and snapshot["feed"]:
         game = snapshot["feed"][0]
         start_round(db, profile, snapshot)
         db.execute("UPDATE profiles SET current_game=? WHERE id=?", (game, profile))
         db.execute("INSERT OR IGNORE INTO seen VALUES(?,?)", (profile, game))
         event(db, profile, "impression", game)
-        return {**state(db, profile), "roundStarted": snapshot["nextRound"]}
+        return {**state(db, profile, adaptive), "roundStarted": snapshot["nextRound"]}
     return snapshot
 
 
-def show_trend(db, profile, game):
-    row = state(db, profile)
+def show_trend(db, profile, game, adaptive=None):
+    row = state(db, profile, adaptive)
     if not row["configured"] or not game or row["trendGame"] != game:
         return False
     if not row["trendShown"]:

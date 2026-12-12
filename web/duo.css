@@ -290,3 +290,43 @@ body[data-page=feed] main {padding-bottom:0}
   .topbar:has(.quick-user) .brand {display:none}
   .topbar:has(.quick-user) {grid-template-columns:1fr auto}
 }
+
+/* Adaptive preview only */
+.ranking-mode {
+  display:inline-flex;align-items:center;gap:7px;min-height:36px;margin-top:5px;
+  padding:0 2px;color:#c1c1c7;font-size:13px;font-weight:540;letter-spacing:-.02em
+}
+.ranking-mode svg:first-child {color:var(--sun)}
+.ranking-mode:hover {color:var(--paper)}
+.ranking-detail .interest-row {
+  display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:start;
+  padding:15px 0;border-top:1px solid #ffffff14
+}
+.interest-row img {width:56px;height:53px;object-fit:cover;border-radius:11px}
+.interest-row h3 {font-size:16px;letter-spacing:-.025em;font-weight:655}
+.interest-row small {margin-left:3px;color:var(--sun)}
+.interest-row p,.mode-note {font-size:13px;line-height:1.55;color:#b9b9be;overflow-wrap:anywhere}
+.interest-row p {margin-top:4px}
+.mode-note {padding-top:15px;border-top:1px solid #ffffff14}
+@media (max-width:970px) {
+  .lane-head:has(.ranking-mode) {flex-wrap:wrap;row-gap:0}
+  .ranking-mode {order:3;flex-basis:100%;margin-top:0;font-size:12px;min-height:32px;padding:0}
+}
+
+/* Steam descriptions stay intact in the detail view. */
+.steam-catalog .hero-copy p[lang="en"] {
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;
+}
+.steam-catalog .detail-body .steam-summary {margin-top:12px;color:#c7c7cc;font-size:14px}
+.steam-catalog .steam-summary + .steam-summary {margin-top:3px}
+.steam-catalog .game-detail .byline {line-height:1.45}
+.steam-catalog .picker:has(.more-deck:not([data-extra="0"])) .arcade {background:var(--sun)}
+.steam-catalog .library-grid {--rows:2}
+@media(min-width:980px) {
+  .steam-catalog .library-grid {--ratio:.83}
+  .steam-catalog .library-grid .genre-card {max-height:calc((92svh - 248px) / 2)}
+}
+@media(max-width:450px) {
+  .steam-catalog .hero-links {gap:14px}
+  .steam-catalog .hero-links .play-link {padding:0 13px;gap:7px}
+}

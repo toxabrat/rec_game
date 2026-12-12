@@ -22,7 +22,12 @@ if __name__ == "__main__" and sys.prefix == sys.base_prefix:
     if local_python.is_file() and Path(sys.executable) != local_python:
         os.execv(str(local_python), [str(local_python), *sys.argv])
 
+# The catalog and its feature cache are loaded once, at import time.
+if __name__ == "__main__" and "--steam" in sys.argv[1:]:
+    os.environ["PLAYDECK_CATALOG"] = "steam"
+
 from backend import storage
+from backend.bandit.inputs import STEAM
 from backend.bandit.runtime import BETA
 from backend.catalog import BY_ID, ENGINE, GENRES, trends
 
@@ -53,6 +58,9 @@ def credentials(body):
 
 class Handler(BaseHTTPRequestHandler):
     server_version = "Playdeck/1"
+    adaptive = None
+    cookie_name = SESSION_COOKIE
+
     def send_data(self, status, body, mime, token=None):
         self.send_response(status)
         self.send_header("Content-Type", mime)
@@ -61,7 +69,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "no-referrer")
         if token:
-            self.send_header("Set-Cookie", f"{SESSION_COOKIE}={token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=15552000")
+            self.send_header("Set-Cookie", f"{self.cookie_name}={token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=15552000")
         self.end_headers()
         self.wfile.write(body)
 
@@ -71,12 +79,12 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = urlsplit(self.path)
         if path.path == "/api/model":
-            return self.json(ENGINE.info())
+            return self.json((self.adaptive or ENGINE).info())
         if path.path == "/api/trends":
             period = parse_qs(path.query).get("period", ["week"])[0]
             if period not in ("day", "week"):
                 return self.json({"error": "Неизвестный период."}, 400)
-            return self.json({"period": period, "demo": True, "items": trends(period)})
+            return self.json({"period": period, "demo": not STEAM, "items": trends(period)})
         if path.path in ("/api/state", "/api/history"):
             return self.api(path.path[5:], {})
         if path.path.startswith("/play/"):
@@ -114,7 +122,7 @@ class Handler(BaseHTTPRequestHandler):
                 db.execute("BEGIN IMMEDIATE")
                 cookies = SimpleCookie()
                 cookies.load(self.headers.get("Cookie", ""))
-                cookie = cookies.get(SESSION_COOKIE)
+                cookie = cookies.get(self.cookie_name)
                 token = cookie.value if cookie else ""
                 row = db.execute("""SELECT s.profile,p.name FROM sessions s JOIN profiles p ON p.id=s.profile
                                    WHERE s.token=?""", (token,)).fetchone()
@@ -133,14 +141,14 @@ class Handler(BaseHTTPRequestHandler):
                     profile, fresh = self.auth(db, route, profile, token, body, row["name"])
                 elif route == "launch":
                     game = BY_ID[game_id(body)]
-                    if game["store"] == "steam" or self.command != "GET":
-                        raise ApiError("Для этой игры нужен клиент Steam.")
+                    if self.command != "GET":
+                        raise ApiError("Открой ссылку на игру.", 405)
                     destination = game["launch_url"]
-                    storage.event(db, profile, "launch_click", game["id"])
+                    storage.event(db, profile, "store_open" if game["store"] == "steam" else "launch_click", game["id"])
                 elif route not in ("state", "card", "history"):
                     result = self.mutate(db, route, profile, body)
                 if route == "card":
-                    data = storage.draw_card(db, profile)
+                    data = storage.draw_card(db, profile, self.adaptive)
                 elif route == "history":
                     rows = db.execute("""SELECT kind,game,at FROM events WHERE profile=?
                                          ORDER BY id DESC LIMIT 100""", (profile,))
@@ -148,7 +156,7 @@ class Handler(BaseHTTPRequestHandler):
                 elif route in ("event", "prompt", "launch"):
                     data = {"ok": True}
                 else:
-                    data = storage.state(db, profile)
+                    data = storage.state(db, profile, self.adaptive)
                 if "user" in data:
                     data["accounts"] = ([data["user"]] if data["user"] else []) + [
                         account["name"] for account in storage.other_accounts(db, fresh or token)]
@@ -222,7 +230,7 @@ class Handler(BaseHTTPRequestHandler):
                        (json.dumps(genres),browser,profile))
             storage.event(db, profile, "preferences", detail=json.dumps(genres, ensure_ascii=False))
         elif route == "trend-shown":
-            storage.show_trend(db, profile, game_id(body))
+            storage.show_trend(db, profile, game_id(body), self.adaptive)
         elif route == "period":
             period = body.get("period")
             if period not in ("day","week"):
@@ -236,9 +244,9 @@ class Handler(BaseHTTPRequestHandler):
                 raise ApiError("Неизвестная реакция.")
             prior = db.execute("SELECT kind FROM reactions WHERE profile=? AND game=?", (profile,game)).fetchone()
             if lane == "trend":
-                valid = storage.show_trend(db, profile, game)
+                valid = storage.show_trend(db, profile, game, self.adaptive)
             else:
-                valid = storage.state(db, profile)["current"] == game
+                valid = storage.state(db, profile, self.adaptive)["current"] == game
             if not valid:
                 if prior and prior[0] == kind:
                     return {}
@@ -266,7 +274,7 @@ class Handler(BaseHTTPRequestHandler):
             if db.execute("DELETE FROM reactions WHERE profile=? AND game=? AND kind='like'",(profile,game)).rowcount:
                 storage.event(db,profile,"remove-like",game)
         elif route == "revisit":
-            snapshot = storage.state(db,profile)
+            snapshot = storage.state(db, profile, self.adaptive)
             if not snapshot["nextRound"]:
                 raise ApiError("В колоде ещё есть новые игры.", 409)
             storage.start_round(db,profile,snapshot)
@@ -305,11 +313,35 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     parser = argparse.ArgumentParser(description="Playdeck")
-    parser.add_argument("--port", type=int, default=8766)
+    parser.add_argument("--port", type=int, default=None)
+    parser.add_argument("--steam", action="store_true", help="200 Steam games in English")
+    parser.add_argument("--ranker", choices=("game_bandit", "adaptive", "bandit_plus"), default="game_bandit")
     parser.add_argument("--beta", type=float, default=BETA, choices=[BETA],
                         help="Playdeck Duo uses game_bandit with exploration disabled")
     parser.add_argument("--open", action="store_true", help="Open the app in the default browser")
     args = parser.parse_args()
+    preview = args.ranker == "adaptive"
+    plus = args.ranker == "bandit_plus"
+    if plus and not STEAM:
+        parser.error("bandit_plus requires --steam")
+    if args.port is None:
+        if STEAM:
+            args.port = {"game_bandit": 8769, "adaptive": 8770, "bandit_plus": 8771}[args.ranker]
+        else:
+            args.port = 8768 if preview else 8766
+    if preview:
+        from backend.adaptive import AdaptiveRanker
+        Handler.adaptive = AdaptiveRanker()
+        Handler.cookie_name = os.environ.get("PLAYDECK_COOKIE", "pd_duo_adaptive")
+        if not STEAM:
+            os.environ.setdefault("PLAYDECK_DB", str(storage.DEFAULT_DB.with_name("adaptive.sqlite3")))
+    if plus:
+        from backend.bandit.plus import BanditPlus
+        Handler.adaptive = BanditPlus(ENGINE)
+    if STEAM:
+        instance = {"game_bandit": "steam", "adaptive": "steam_adaptive", "bandit_plus": "steam_plus"}[args.ranker]
+        Handler.cookie_name = os.environ.get("PLAYDECK_COOKIE", f"pd_duo_{instance}")
+        os.environ.setdefault("PLAYDECK_DB", str(storage.DEFAULT_DB.with_name(f"{instance}.sqlite3")))
     storage.initialize()
     try:
         server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
@@ -318,7 +350,10 @@ def main():
             raise
         server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     url = f"http://127.0.0.1:{server.server_port}"
-    print(f"game_bandit · {ENGINE.info()['encoder']} · beta={args.beta}")
+    if preview:
+        print(f"adaptive · {Handler.adaptive.encoder} · centroid / multi-max / multi-turns")
+    else:
+        print(f"{args.ranker} · {ENGINE.info()['encoder']} · beta={args.beta}")
     print(f"Playdeck открыт на {url}\nДля остановки нажми Ctrl+C.", flush=True)
     if args.open:
         threading.Timer(.3, webbrowser.open, args=(url,)).start()

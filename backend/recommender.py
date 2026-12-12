@@ -71,14 +71,14 @@ def direction(kernel, examples):
 
 
 class CatalogIndex:
-    def __init__(self, games, extra_tags):
+    def __init__(self, games, extra_tags, *, text=None):
         self.games = {g["id"]:g for g in sorted(games,key=lambda g:g["order"])}
         self.primary = {i:g["genre"] for i,g in self.games.items()}
         self.facets = {i:set(g.get("genres", [])) | set(g.get("tags", [])) | {g["genre"]}
                        for i,g in self.games.items()}
         self.matches = {i:{self.primary[i]} | {name for name,tag in extra_tags.items() if tag in tags}
                         for i,tags in self.facets.items()}
-        self.text = gram(tfidf(games))
+        self.text = gram(tfidf(games)) if text is None else text
         self.metadata = gram({i:unit(dict.fromkeys(sorted(tags),1.0)) for i,tags in self.facets.items()})
         self.kernel = self.mix(self.text)
 

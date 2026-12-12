@@ -1,0 +1,191 @@
+{
+  "synthetic": true,
+  "support": [
+    "yandex-383850",
+    "yandex-400255",
+    "yandex-104362",
+    "yandex-171361",
+    "yandex-580426",
+    "yandex-564419",
+    "yandex-208816",
+    "yandex-347608",
+    "yandex-96447",
+    "yandex-222590",
+    "yandex-507569",
+    "yandex-372848",
+    "yandex-586420",
+    "yandex-197304"
+  ],
+  "profiles": [
+    {
+      "id": "calm",
+      "name": "Спокойная логика",
+      "genres": [],
+      "feedback": [
+        [
+          "yandex-383850",
+          "like"
+        ],
+        [
+          "yandex-96447",
+          "like"
+        ],
+        [
+          "yandex-222590",
+          "skip"
+        ],
+        [
+          "yandex-347608",
+          "skip"
+        ]
+      ]
+    },
+    {
+      "id": "leader",
+      "name": "Управление и команды",
+      "genres": [
+        "Стратегии",
+        "Спорт"
+      ],
+      "feedback": [
+        [
+          "yandex-171361",
+          "like"
+        ],
+        [
+          "yandex-586420",
+          "like"
+        ],
+        [
+          "yandex-580426",
+          "skip"
+        ],
+        [
+          "yandex-96447",
+          "skip"
+        ]
+      ]
+    },
+    {
+      "id": "obstacles",
+      "name": "Трассы и препятствия",
+      "genres": [
+        "Гонки"
+      ],
+      "feedback": [
+        [
+          "yandex-208816",
+          "like"
+        ],
+        [
+          "yandex-564419",
+          "like"
+        ],
+        [
+          "yandex-347608",
+          "skip"
+        ],
+        [
+          "yandex-104362",
+          "skip"
+        ]
+      ]
+    },
+    {
+      "id": "recognition",
+      "name": "Эрудиция и поиск",
+      "genres": [
+        "Викторины"
+      ],
+      "feedback": [
+        [
+          "yandex-372848",
+          "like"
+        ],
+        [
+          "yandex-400255",
+          "like"
+        ],
+        [
+          "yandex-104362",
+          "skip"
+        ],
+        [
+          "yandex-222590",
+          "skip"
+        ]
+      ]
+    },
+    {
+      "id": "battle",
+      "name": "Сражения",
+      "genres": [],
+      "feedback": [
+        [
+          "yandex-104362",
+          "like"
+        ],
+        [
+          "yandex-347608",
+          "like"
+        ],
+        [
+          "yandex-171361",
+          "skip"
+        ],
+        [
+          "yandex-96447",
+          "skip"
+        ]
+      ]
+    },
+    {
+      "id": "ball",
+      "name": "Игры с мячом",
+      "genres": [],
+      "feedback": [
+        [
+          "yandex-197304",
+          "like"
+        ],
+        [
+          "yandex-586420",
+          "like"
+        ],
+        [
+          "yandex-580426",
+          "skip"
+        ],
+        [
+          "yandex-104362",
+          "skip"
+        ]
+      ]
+    },
+    {
+      "id": "table",
+      "name": "Партия за столом",
+      "genres": [
+        "Карточные"
+      ],
+      "feedback": [
+        [
+          "yandex-96447",
+          "like"
+        ],
+        [
+          "yandex-222590",
+          "like"
+        ],
+        [
+          "yandex-104362",
+          "skip"
+        ],
+        [
+          "yandex-208816",
+          "skip"
+        ]
+      ]
+    }
+  ]
+}
