@@ -1,102 +1,137 @@
-"""Profile the actual Steam Bandit+ rank() on CPU. No requests or disk IO in timers."""
+"""CPU-only timing of the default ranker. Run python -m experiments.bench_limits."""
 import argparse
-import copy
+from copy import copy
 import json
 import math
 import os
+from pathlib import Path
 import platform
 import random
-from pathlib import Path
 from statistics import median
+import subprocess
+import sys
 from time import perf_counter_ns
 from unittest.mock import patch
 
 import numpy as np
 
-os.environ["PLAYDECK_CATALOG"] = "steam"
-from backend.bandit import game_bandit, plus
-from backend.catalog import ENGINE, GAMES
-
 ROOT = Path(__file__).resolve().parents[1]
 SEED = 7331
+WARMUP = 3
+LIMIT = 200
 
 
 def performance_snapshot(n):
+    from backend.bandit import fusion, plus
+    from backend.catalog import ENGINE, GAMES
     if n == len(GAMES):
-        return ENGINE, plus.BanditPlus(ENGINE)
-    # Performance fixture only. Distinct slots repeat the real feature vectors.
-    # No requests, profiles, model weights or catalog files are overwritten.
-    engine = copy.copy(ENGINE)
+        return ENGINE, fusion.production_model(ENGINE)
+    # Replicate only cached features and identity metadata. This fixture has no
+    # relevance labels and is used exclusively for timing and memory accounting.
+    engine = copy(ENGINE)
     slots = np.arange(n) % len(GAMES)
     engine.ids = ENGINE.ids + [f"fixture-{i}" for i in range(len(GAMES), n)]
-    engine.index = {key:i for i,key in enumerate(engine.ids)}
+    engine.index = {key: i for i, key in enumerate(engine.ids)}
+    engine.titles = {k: GAMES[j]["title"] for k, j in zip(engine.ids, slots)}
     engine.primary = [ENGINE.primary[i] for i in slots]
     engine.X, engine.G = ENGINE.X[slots], ENGINE.G[slots]
     ix = np.ix_(slots, slots)
     engine.S, engine.K = ENGINE.S[ix], ENGINE.K[ix]
-    games = [dict(GAMES[j], id=engine.ids[i]) for i,j in enumerate(slots)]
-    with patch.object(plus, "GAMES", games):
-        model = plus.BanditPlus(engine)
+    games = [dict(GAMES[j], id=key) for key, j in zip(engine.ids, slots)]
+    text, visual, _ = fusion.features()
+    features = (text[slots], visual[slots], n)
+    with patch.object(plus, "GAMES", games), patch.object(fusion, "features", return_value=features):
+        model = fusion.production_model(engine)
     return engine, model
 
 
-def rank(model, genres, history, pool):
-    return model.rank(genres, history, pool, answered=len(history), recent=list(history)[:2])[0]
-
-
 def evaluate(engine, model, count, repeats):
+    from backend.bandit import game_bandit, game_bandit_late_fusion as lf
+    from backend.games import GENRES
     names = list(engine.ids)
     random.Random(SEED).shuffle(names)
-    history = {g: "like" if i%3 == 0 else "skip" for i,g in enumerate(names[:count])}
-    pool = set(engine.ids)-history.keys()
+    sequence = [(g, "like" if i%3 == 0 else "skip") for i, g in enumerate(names[:count])]
+    history = dict(reversed(sequence))
+    pool = set(engine.ids) - history.keys()
     times, solves = [], []
-    original = game_bandit.uncertainty
 
-    def timed(*args):
-        t = perf_counter_ns()
-        value = original(*args)
-        solves.append((perf_counter_ns()-t)/1e6)
-        return value
+    def rank():
+        return model.rank([GENRES[0]], history, pool, answered=count, recent=list(history)[:2])[0]
 
-    for _ in range(3):
-        rank(model, ["Adventure"], history, pool)
-    with patch.object(game_bandit, "uncertainty", timed):
-        for _ in range(repeats):
-            start = perf_counter_ns()
-            order = rank(model, ["Adventure"], history, pool)
-            times.append((perf_counter_ns()-start)/1e6)
-            assert len(order) == len(pool) and set(order) == pool
-    return dict(history=count, median_ms=round(median(times), 2),
-                p95_ms=round(sorted(times)[math.ceil(.95*repeats)-1], 2),
-                uncertainty_ms=round(median(solves), 2) if solves else 0,
-                rank_ms=[round(v, 3) for v in times])
+    for _ in range(WARMUP):
+        expected = rank()
+    assert len(expected) == len(pool) and set(expected) == pool
+    for _ in range(repeats):
+        start = perf_counter_ns()
+        order = rank()
+        times.append((perf_counter_ns()-start)/1e6)
+        assert order == expected
+
+    # Instrument separately to avoid inflating the wall time numbers above.
+    def wrapped(fn):
+        def timed(*args, **kwargs):
+            t = perf_counter_ns()
+            value = fn(*args, **kwargs)
+            solves.append((perf_counter_ns()-t)/1e6)
+            return value
+        return timed
+
+    totals = []
+    with patch.object(game_bandit, "uncertainty", wrapped(game_bandit.uncertainty)), \
+         patch.object(lf, "uncertainty", wrapped(lf.uncertainty)):
+        for _ in range(7):
+            solves.clear()
+            assert rank() == expected
+            totals.append(sum(solves))
+    return dict(history=count, repeats=repeats, p50_ms=round(median(times), 3),
+                p95_ms=round(sorted(times)[math.ceil(.95*repeats)-1], 3),
+                uncertainty_ms=round(median(totals), 3), calls=len(solves),
+                rank_ms=[round(v, 4) for v in times])
 
 
-def measure(size, repeats):
+def measure(size):
+    from backend.catalog import GAMES
     engine, model = performance_snapshot(size)
     arrays = [engine.K, engine.S, model.sim, model.tags]
-    result = dict(size=size, synthetic_catalog=size>200,
+    for m in model.fusion.modalities:
+        arrays.extend([m.S, m.K])
+    assert all(x.shape == (size, size) for x in arrays)
+    result = dict(size=size, synthetic_catalog=size>len(GAMES), matrices=len(arrays),
                   matrices_MB=sum(x.nbytes for x in arrays)/1e6, points=[])
-    for count in (6, 50, 150, 300, 500, 750, 1000, 1500, 2000, 3000):
+    for count in (6, 20, 35, 50, 150, 300, 500, 750, 1000, 1500, 2000, 3000):
         if count >= size:
             break
-        row = evaluate(engine, model, count, repeats)
+        row = evaluate(engine, model, count, 101 if size <= 200 else 40)
         result["points"].append(row)
-        print(size, count, "p50", row["median_ms"], "p95", row["p95_ms"],
-              "uncertainty p50", row["uncertainty_ms"], flush=True)
-        if row["p95_ms"] >= 200:
+        print(size, count, "p50", row["p50_ms"], "p95", row["p95_ms"],
+              "uncertainty p50", row["uncertainty_ms"], file=sys.stderr, flush=True)
+        if row["p95_ms"] >= LIMIT:
             break
     return result
 
 
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, default=ROOT/"reports/measurements/limits.json")
+    parser.add_argument("--worker", choices=["yandex", "steam"])
     args = parser.parse_args()
+    if args.worker:
+        os.environ["PLAYDECK_CATALOG"] = args.worker
+        from backend.catalog import ENGINE
+        from backend.bandit.fusion import production_model
+        print(args.worker, file=sys.stderr)
+        rows = [measure(n) for n in sorted({len(ENGINE.ids), 200, 1000, 3000, 5000})]
+        print(json.dumps(dict(config=production_model(ENGINE).info(), measurements=rows)))
+        return
     report = dict(platform=platform.platform(), python=platform.python_version(),
-                  numpy=np.__version__, ranker="bandit_plus", beta=0, seed=SEED,
-                  warmup=3, repeats=40, stopping_p95_ms=200, measurements=[])
-    for size in (200, 1000, 3000, 5000):
-        report["measurements"].append(measure(size, report["repeats"]))
+                  numpy=np.__version__, seed=SEED, warmup=WARMUP, stopping_p95_ms=LIMIT)
+    for catalog in ("yandex", "steam"):
+        out = subprocess.check_output([sys.executable, "-B", "-m", "experiments.bench_limits",
+                                       "--worker", catalog], cwd=ROOT, env={**os.environ, "OPENBLAS_NUM_THREADS": "1"})
+        report[catalog] = json.loads(out)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=2)+"\n")
+
+
+if __name__ == "__main__":
+    main()
