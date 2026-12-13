@@ -231,7 +231,7 @@ body[data-page=genres]:has(.topbar:not([hidden])) .picker {padding-top:88px}
 /* Read-only catalog. Its position and arrows are independent of reactions. */
 body[data-page=feed] main {padding-bottom:0}
 #baseline {
-  display:flex;flex-direction:column;justify-content:center;min-height:100svh;
+  display:flex;flex-direction:column;justify-content:center;min-height:calc(100svh - var(--bar));
   margin-top:0;padding:clamp(35px,5svh,60px) 0;
 }
 .catalog-only #baseline {min-height:calc(100svh - var(--bar) - 25px)}

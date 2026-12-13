@@ -4,6 +4,12 @@ import {posterFor} from './posters.js';
 import {loadScreenshots, mountGallery, galleryKeys} from './gallery.js';
 const $ = selector => document.querySelector(selector);
 const main = $('#main'), dialog = $('#dialog'), modal = $('#modal-content');
+const topbar = $('.topbar');
+function updateTopbar() {
+  topbar.classList.toggle('scrolled', window.scrollY > 0);
+}
+window.addEventListener('scroll', updateTopbar, {passive:true});
+updateTopbar();
 
 const pages={start:'Во что сыграть дальше?',genres:'Выбор жанров',feed:'Подбор',collection:'Коллекция'};
 const collectionTabs = {liked:'Интересные'};
@@ -309,7 +315,7 @@ function watchTrend(){
         accept(data);render();
       }
     }).catch(formError);
-  },{threshold:.4});
+  },{threshold:.4,rootMargin:`-${topbar.offsetHeight}px 0px 0px`});
   observer.observe(el);
 }
 function tile(id) {
@@ -358,9 +364,9 @@ function render() {
   const page=currentPage();
   const entry=page==='start' || page==='genres';
   document.body.dataset.page=page;
-  $('.topbar').hidden=entry && !(page==='genres' && state.accounts.length>1);
+  topbar.hidden=entry && !(page==='genres' && state.accounts.length>1);
   document.title=pages[page]+' · Playdeck Duo';
-  if(!$('.topbar').hidden) nav();
+  if(!topbar.hidden) nav();
   switch(page){
     case 'start': main.innerHTML=titleScreen(state); break;
     case 'genres':
@@ -699,7 +705,8 @@ document.addEventListener('keydown',event=>{
   }
   if(!state || dialog.open || currentPage()!=='feed' || event.repeat || event.metaKey || event.ctrlKey || event.altKey || /INPUT|TEXTAREA|SELECT/.test(event.target.tagName)) return;
   if(['ArrowLeft','ArrowRight'].includes(event.key)) {
-    const visible=el=>{const r=el.getBoundingClientRect();return Math.max(0,Math.min(innerHeight,r.bottom)-Math.max(0,r.top));};
+    const barBottom=topbar.getBoundingClientRect().bottom;
+    const visible=el=>{const r=el.getBoundingClientRect();return Math.max(0,Math.min(innerHeight,r.bottom)-Math.max(barBottom,r.top));};
     const focused=event.target.closest('.lane')?.querySelector('[data-swipe]');
     const art=focused && visible(focused)>focused.clientHeight*.5?focused:
       [...main.querySelectorAll('[data-swipe]')].sort((a,b)=>visible(b)-visible(a))[0];
