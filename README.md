@@ -10,7 +10,7 @@
 docker compose up --build -d
 ```
 
-[Открыть Playdeck](http://127.0.0.1:8080/) · [Grafana](http://127.0.0.1:9071/d/playdeck/playdeck?kiosk)
+[Открыть Яндекс Игры в Docker](http://127.0.0.1:8080/#start) · [Grafana](http://127.0.0.1:9071/d/playdeck/playdeck?kiosk)
 
 ## Запуск без Docker
 
@@ -22,10 +22,14 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-| Каталог | Запуск |
-|---|---|
-| Яндекс Игры · 42 игры | `python server.py --open` |
-| Steam · 200 игр | `python server.py --steam --metrics --open` |
+Выбери каталог и запусти команду. Для обоих каталогов сразу используй два терминала.
+
+| Каталог | Команда | Открыть после запуска |
+|---|---|---|
+| Яндекс Игры · 42 игры | `python server.py --port 8774 --open` | [Яндекс Игры](http://127.0.0.1:8774/#start) |
+| Steam · 200 игр | `python server.py --steam --metrics --open` | [Steam](http://127.0.0.1:8771/#start) |
+
+Без `--port` Яндекс Игры открываются на [порту 8766](http://127.0.0.1:8766/#start).
 
 ## Метрики рекомендаций
 
