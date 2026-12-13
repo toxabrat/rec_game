@@ -43,8 +43,8 @@ CREATE TABLE IF NOT EXISTS events (
     at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
 );
 CREATE INDEX IF NOT EXISTS events_at ON events(at);
-CREATE INDEX IF NOT EXISTS events_transitions ON events(profile,game,detail)
-    WHERE kind IN ('store_open','launch_click');
+CREATE INDEX IF NOT EXISTS events_outbound ON events(profile,game,at,detail)
+    WHERE kind IN ('store_open','community_open','launch_click');
 CREATE INDEX IF NOT EXISTS events_profile ON events(profile,id);
 CREATE TABLE IF NOT EXISTS seen (
     profile INTEGER NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,

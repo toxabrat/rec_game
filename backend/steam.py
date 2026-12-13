@@ -1,12 +1,22 @@
 """Steam storefront snapshot. All text supplied to either ranker is English."""
 from pathlib import Path
 import json
+import os
 import re
 
 SNAPSHOT = Path(__file__).resolve().parents[1] / "data" / "steam200.json"
 # Steam's publisher genres are coarse. Surface a few exact community tags too.
 PICKS = ("RPG", "Racing", "Shooter", "Adventure", "Strategy", "Puzzle", "Survival",
          "Platformer", "Simulation", "Roguelike", "Action", "Horror", "Fighting", "Open World")
+
+
+# A store error can have HTTP status 200. Keep availability separate from ML inputs.
+def community_apps(region):
+    snapshot = json.loads(SNAPSHOT.with_name("steam-availability-ru.json").read_text("utf-8"))
+    return frozenset(snapshot["store_unavailable"]) if region.upper() == snapshot["region"] else frozenset()
+
+
+COMMUNITY_APPS = community_apps(os.environ.get("PLAYDECK_STEAM_REGION", "RU"))
 
 
 def games():
@@ -46,6 +56,8 @@ def games():
 def card(source, order):
     appid = source["id"]
     url = source["source_url"]
+    community = appid in COMMUNITY_APPS
+    launch_url = f"https://steamcommunity.com/app/{appid}" if community else url
     return {"id": f"steam-{appid}", "source_id": appid, "order": order,
             "title": source["title"], "description": source["description"],
             "genre": source["genres"][0], "genres": source["genres"],
@@ -53,4 +65,5 @@ def card(source, order):
             "developers": source["developers"], "year": source["year"],
             "review_count": source["review_count"], "positive": source["positive"],
             "store": "steam", "platform": "Steam", "external_id": str(appid),
-            "url": url, "launch_url": url, "art": f"/assets/steam200/{appid}.jpg"}
+            "url": url, "launch_url": launch_url, "steam_community": community,
+            "art": f"/assets/steam200/{appid}.jpg"}

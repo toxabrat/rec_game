@@ -304,6 +304,9 @@ body[data-page=feed] main {padding-bottom:0}
 .steam-catalog .steam-summary + .steam-summary {margin-top:3px}
 .steam-catalog .game-detail .byline {line-height:1.45}
 .steam-catalog .picker:has(.more-deck:not([data-extra="0"])) .arcade {background:var(--sun)}
+.game-detail .detail-body .steam-notice {margin:0 0 16px;font-size:13px;color:#b9b9bd;line-height:1.55}
+.steam-notice a {display:inline-flex;align-items:center;gap:3px;color:var(--paper);font-weight:550;white-space:nowrap}
+.steam-notice a:hover {text-decoration:underline}
 .steam-catalog .library-grid {--rows:2}
 @media(min-width:980px) {
   .steam-catalog .library-grid {--ratio:.83}

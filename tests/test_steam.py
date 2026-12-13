@@ -16,15 +16,19 @@ class SteamTests(unittest.TestCase):
 
 if __name__ == "__main__":
     os.environ["PLAYDECK_CATALOG"] = "steam"
+    os.environ["PLAYDECK_STEAM_REGION"] = "RU"
     root = Path(__file__).resolve().parents[1]
     sys.path.insert(0, str(root))
     from backend.adaptive import AdaptiveRanker
     from backend.bandit.plus import BanditPlus
     from backend.catalog import BY_ID, GAMES, GENRES, ENGINE, trends
     from backend.bandit.inputs import model_games
-    from backend.steam import PICKS
+    from backend.steam import PICKS, community_apps
 
     assert len(BY_ID) == len(GAMES) == 200
+    fallback = community_apps("ru")
+    assert fallback and fallback < {g["source_id"] for g in GAMES}
+    assert not community_apps("global")
     assert len(set(g["description"] for g in GAMES)) == 200
     assert len(set(g["title"] for g in GAMES)) == 200
     for card, source in zip(GAMES, model_games()):
@@ -125,3 +129,32 @@ if __name__ == "__main__":
         assert all(g["likes"]==0 for g in client.get("/api/trends").json["items"])
         assert client.post("/api/import", json=payload).json["imported"] == 0
         assert "test-key" not in json.dumps(result)
+
+        # Exercise public redirects without contacting Steam or creating sessions.
+        anonymous = Client(Application(BanditPlus(ENGINE)))
+        for game in GAMES:
+            appid = game["source_id"]
+            store = f"https://store.steampowered.com/app/{appid}/?l=english"
+            target = f"https://steamcommunity.com/app/{appid}" if appid in fallback else store
+            path = "/play/" + game["id"]
+            assert game["url"] == store and game["launch_url"] == target
+            link = anonymous.get(path)
+            assert link.status_code == 302 and link.location == target
+            assert not link.headers.get("Set-Cookie")
+            assert anonymous.get(path + "?dest=store").location == store
+        assert anonymous.get("/play/steam-0").status_code == 404
+        assert anonymous.get("/play/steam-620?dest=https://example.com").location == BY_ID["steam-620"]["url"]
+
+        # Opening the hub and store in quick succession yields one signal.
+        from contextlib import closing
+        from backend.clicks import profile_weights
+        route = "/play/steam-1091500?from=collection"
+        assert client.head(route).status_code == 302
+        assert client.get(route).location == "https://steamcommunity.com/app/1091500"
+        assert client.get(route + "&dest=store").location == BY_ID["steam-1091500"]["url"]
+        rows = client.get("/api/history").json["events"]
+        visits = [(r["kind"], r["detail"]) for r in rows if r["game"] == "steam-1091500"]
+        assert visits == [("store_open", "collection"), ("community_open", "collection")]
+        with closing(storage.connect()) as db:
+            profile = db.execute("SELECT id FROM profiles WHERE name='tester'").fetchone()[0]
+            assert profile_weights(db, profile) == {"steam-1091500": .08}

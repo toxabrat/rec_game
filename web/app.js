@@ -103,7 +103,8 @@ function genreLine(g,lane) {
   return `<span class="game-genres">${labels.map(label=>`<span>${esc(label)}</span>`).join('')}</span>`;
 }
 function launch(g,source) {
-  return `<a class="play-link" href="/play/${g.id}?from=${source}" target="_blank" rel="noopener noreferrer">${g.store==='steam'?icon('steam',19)+'Открыть в Steam':icon('play',16)+'Играть в браузере'}</a>`;
+  const title=g.steam_community?'Сообщество Steam':'Открыть в Steam';
+  return `<a class="play-link" href="/play/${g.id}?from=${source}" target="_blank" rel="noopener noreferrer">${g.store==='steam'?icon('steam',19)+title:icon('play',16)+'Играть в браузере'}</a>`;
 }
 function avatar(name) {
   if(!name) return `<span class="avatar">${icon('user',19)}</span>`;
@@ -394,6 +395,8 @@ function details(id, source) {
         <p class="steam-summary">${g.positive}% положительных из ${g.review_count.toLocaleString('ru-RU')} отзывов в Steam</p>`:''}
 
       <div class="game-tags">${(steam?g.tags.slice(0,10):[...new Set([...g.genres,...g.tags])]).map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+      ${g.steam_community?`<p class="steam-notice">В магазине Steam для России игра может быть недоступна.
+        <a href="/play/${id}?from=${source}&amp;dest=store" target="_blank" rel="noopener noreferrer">Открыть магазин ${icon('external',14)}</a></p>`:''}
       <div class="detail-actions">${launch(g,source)} ${!baseline && state.reactions[id]==='like'?`<button class="save-game" data-act="remove-like" data-game="${id}">Убрать из коллекции</button>`:''}
       </div>
     </div>

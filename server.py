@@ -151,8 +151,8 @@ class Application:
                     return self.json({"period": period, "demo": not STEAM, "items": trends(period, db)})
             if path in ("/api/state", "/api/history"):
                 return self.api(req, path[5:], {})
-            if path.startswith("/play/") and req.method == "GET":
-                return self.api(req, "launch", {"game": path[6:]})
+            if path.startswith("/play/"):
+                return self.launch(req, BY_ID[game_id({"game": path[6:]})])
             if path.startswith("/api/"):
                 raise ApiError("Маршрут не найден.", 404)
             file = (WEB / (path.lstrip("/") or "index.html")).resolve()
@@ -188,6 +188,30 @@ class Application:
         with self.writer, db:
             db.execute("BEGIN IMMEDIATE")
             yield
+
+    def launch(self, req, game):
+        # The request can select the store, never supply a destination URL.
+        force_store = game["store"] == "steam" and req.args.get("dest") == "store"
+        url = game["url"] if force_store else game["launch_url"]
+        response = Response(status=302, headers={"Location": url})
+        token = req.cookies.get(self.cookie_name)
+        if req.method == "HEAD" or not token:
+            return response
+        source = req.args.get("from", "feed")
+        if source not in ("feed", "collection", "trend", "baseline"):
+            source = "other"
+        kind = "launch_click"
+        if game["store"] == "steam":
+            kind = "community_open" if game["steam_community"] and not force_store else "store_open"
+        # Copied links and stale sessions can still open public catalog pages.
+        try:
+            with closing(storage.connect()) as db, self.write_transaction(db):
+                row = self.session_row(db, token, {})
+                if row:
+                    storage.event(db, row["profile"], kind, game["id"], source)
+        except sqlite3.Error:
+            logging.exception("Could not record outbound transition")
+        return response
 
     def api(self, req, route, body):
         token = req.cookies.get(self.cookie_name, "")
@@ -225,16 +249,6 @@ class Application:
                     raise ApiError("Сессия истекла. Обнови страницу.", 401)
                 if route in ("register", "login", "switch", "logout", "reset"):
                     profile, fresh = self.auth(db, route, profile, token, body, row["name"])
-                elif route == "launch":
-                    if req.method != "GET":
-                        raise ApiError("Открой ссылку на игру.", 405)
-                    game = BY_ID[game_id(body)]
-                    source = req.args.get("from", "feed")
-                    if source not in ("feed", "collection", "trend", "baseline"):
-                        source = "other"
-                    storage.event(db, profile, "store_open" if game["store"] == "steam" else "launch_click",
-                                  game["id"], source)
-                    return Response(status=302, headers={"Location": game["launch_url"]})
                 elif route == "history":
                     rows = db.execute("""SELECT kind,game,detail,at FROM events WHERE profile=?
                                          ORDER BY id DESC LIMIT 100""", (profile,))

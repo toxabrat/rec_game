@@ -28,7 +28,7 @@ def visit_gaps(rows):
 def profile_weights(db, profile):
     # The event log is the only source of truth, including after merge or reset.
     rows = db.execute("""SELECT game, at FROM events
-                         WHERE profile=? AND kind IN ('store_open','launch_click')
+                         WHERE profile=? AND kind IN ('store_open','community_open','launch_click')
                          AND detail IN ('feed','collection','trend')
                          ORDER BY game, at""", (profile,))
     visits = ((game, datetime.fromisoformat(at.rstrip('Z'))) for game, at in rows)
