@@ -30,7 +30,7 @@ if __name__ == "__main__":
     from backend.bandit import game_bandit_late_fusion as lf
     from backend.bandit.fusion import BLEND, SHARE, FusionDeck, Weights, STEAM
     from backend.catalog import ENGINE
-    from experiments.compare_inputs import evaluation
+    from experiments.cases import evaluation
 
     for bad in ((0,0,0), (-1,1,1), (float("nan"),1,1), (0,float("inf"),1)):
         try:

@@ -13,7 +13,7 @@ import sys
 import tempfile
 from time import perf_counter
 
-from .compare_inputs import development, evaluation
+from .cases import development, evaluation
 
 # Each tuple gives the fraction of image features in the new model and
 # the contribution of the new ranked list to reciprocal rank fusion.
@@ -65,7 +65,7 @@ def selection(dev):
 def discovery(model):
     # Same 110 ordered pairs as the previous Steam simulation. Show just
     # one unseen game, then reveal a synthetic answer for that game only.
-    from .bandit_plus import holdout
+    from .cases import holdout
     _, groups = holdout()
     found, twice, likes = 0, 0, []
     for a,b in permutations(groups, 2):

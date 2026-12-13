@@ -76,7 +76,7 @@ class RecommenderTest(unittest.TestCase):
         broken["profiles"][0]["feedback"][0][0] = test["candidates"][0]
         with self.assertRaises(AssertionError):
             validate(broken,test)
-        methods = algorithms({})
+        methods = algorithms()
         for p in inputs["profiles"]:
             self.assertTrue(set(p["genres"])<=set(GENRES))
             args = p["genres"],dict(p["feedback"]),pool

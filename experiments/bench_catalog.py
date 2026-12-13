@@ -24,7 +24,7 @@ def scores(order, labels):
 
 
 def steam_cases():
-    from .bandit_plus import dev_set, holdout
+    from .cases import dev_set, holdout
     allowed, groups = holdout()
     judged = {g for _,_,_,targets in groups for g in targets}
     support = {g for _,_,seeds,_ in groups for g in seeds}

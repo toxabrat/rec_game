@@ -13,7 +13,7 @@ import sys
 
 from backend.clicks import DAY, GRACE, click_weight, visit_gaps
 from .bench_catalog import ROOT, scores, steam_cases, yandex_cases
-from .compare_inputs import development
+from .cases import development
 from .jury import rank
 
 # The same timing schedules are used for both informative and misleading clicks.

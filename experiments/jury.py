@@ -27,7 +27,7 @@ def inputs(steam, index):
     assert len(pool) == len(test["candidates"]) >= 5 and not support & pool
     assert pool | support <= set(index)
     if steam:
-        from .bandit_plus import holdout
+        from .cases import holdout
         assert pool == holdout()[0]
     assert len(source["profiles"]) == 3
     for p in source["profiles"]:

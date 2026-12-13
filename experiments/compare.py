@@ -7,9 +7,8 @@ import statistics
 import time
 from pathlib import Path
 
-from backend.catalog import BY_ID, GAMES, EXTRA_TAGS, ENGINE, rank_feed
+from backend.catalog import BY_ID, GAMES, EXTRA_TAGS, rank_feed
 from backend.recommender import CatalogIndex
-from backend.dense import load_kernel
 from .baselines import linucb, votes
 
 HERE = Path(__file__).resolve().parent
@@ -39,7 +38,7 @@ def validate(inputs, test, catalog=BY_ID):
     return candidates
 
 
-def algorithms(neural):
+def algorithms():
     def ranker(kernel,mode):
         return lambda g,r,a: INDEX.rank(g,r,allowed=a,kernel=kernel,mode=mode)
 
@@ -53,9 +52,6 @@ def algorithms(neural):
         "linucb":lambda g,r,a:linucb(INDEX,g,r,a),
         "hybrid":ranker(INDEX.kernel,"hybrid"),
     }
-    for name in neural:
-        for variant in (name, name+"+meta"):
-            methods[variant] = ranker(*load_kernel(INDEX,variant,neural))
     return methods
 
 
@@ -123,16 +119,14 @@ def demo():
             'after':rank_feed([],{first:'like'},[],pool).index(target)+1}
 
 
-def evaluate(trials=200, local_only=False):
+def evaluate(trials=200):
     inputs = read("profiles.json")
     test = read("holdout.json")
     pool = validate(inputs,test)
-    vectors = {}  # Prior 35-game embeddings do not apply to this catalog.
-    methods = algorithms(vectors)
+    methods = algorithms()
     info = {"k":K,"trials_per_profile":trials,"python":platform.python_version(),
             "arch":platform.machine(),"synthetic":True,"feedback_count":len(inputs["support"]),
-            "candidates":len(pool),
-            "encoders":{name:{k:v for k,v in row.items() if k!="vectors"} for name,row in vectors.items()}}
+            "candidates":len(pool)}
     for name,subset in [("yandex",pool)]:
         info[name] = run_suite(inputs["profiles"],test["labels"],subset,methods,trials)
     info["ceilings"] = {
@@ -157,12 +151,11 @@ def report(info):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("--runs",type=int,default=200)
-    cli.add_argument("--local-only",action="store_true",help="Ignore frozen neural vectors")
     cli.add_argument("--save",type=Path)
     opt = cli.parse_args()
     if opt.runs<1:
         cli.error("--runs must be positive")
-    result = evaluate(opt.runs,opt.local_only)
+    result = evaluate(opt.runs)
     report(result)
     if opt.save:
         opt.save.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")

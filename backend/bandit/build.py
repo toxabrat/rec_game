@@ -19,12 +19,11 @@ def main():
         from huggingface_hub import snapshot_download
         directory = Path(snapshot_download(game_bandit.MODEL, revision=REVISION,
                                            allow_patterns=["*.json", "*.safetensors"]))
-    manifest = HERE.parents[1] / "experiments" / "weights.sha256.json"
+    manifest = HERE / "gamespace.sha256.json"
     for name, expected in json.loads(manifest.read_text()).items():
-        if name.startswith("gamespace/"):
-            path = directory / name.split("/", 1)[1]
-            if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
-                raise ValueError(f"Incorrect model file: {path}")
+        path = directory / name
+        if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+            raise ValueError(f"Incorrect model file: {path}")
     games = model_games()
     game_bandit.MODEL = str(directory.resolve())
     S, K, X, G, genres = game_bandit.build_matrices(games, "cpu", "linear", 0.5, 0.3)
