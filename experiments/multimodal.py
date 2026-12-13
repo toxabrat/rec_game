@@ -51,7 +51,7 @@ def evaluate(steam):
             **{metric: mean(a[metric] for a, _ in paired) for metric in ("precision5", "ndcg5", "genres")})
     clicks = click_timing.measure(steam, dev=False, model=full)
     return dict(synthetic=True, config=full.info(), summary=summary, profiles=rows,
-                clicks={k: clicks["summary"][k] for k in ("off", "live")})
+                clicks=clicks["summary"])
 
 
 def display(data):

@@ -49,9 +49,10 @@ def scenarios(steam, dev, engine, games):
 
 def measure(steam, dev, model=None):
     from backend.catalog import ENGINE, BY_ID
-    from backend.bandit.plus import BanditPlus
-    if model is None:  # Preserve the original experiment when invoked standalone.
-        model = BanditPlus(ENGINE) if steam else ENGINE
+    from backend.bandit.fusion import production_model
+    if model is None:
+        model = production_model(ENGINE)
+    assert model.info()["catalog"] == ("steam" if steam else "yandex")
     schedule = {time: weights(events, dev) for time, events in TIMES.items()}
     metrics = defaultdict(list)
     n = 0
@@ -84,7 +85,7 @@ def measure(steam, dev, model=None):
         summary[policy] = {k:mean(row[k] for row in block) for k in ("precision5", "ndcg5")}
         for mode in ("liked", "interest", "noise"):
             summary[policy][mode] = mean(r["precision5"] for r in block if r["mode"] == mode)
-    return dict(histories=n, profiles=len({r["profile"] for r in rows}),
+    return dict(config=model.info(), histories=n, profiles=len({r["profile"] for r in rows}),
                 weights=schedule, summary=summary, rows=rows)
 
 
@@ -114,6 +115,9 @@ def main():
         print(key, round(100*mean(data[c]["summary"][key]["precision5"] for c in ("steam","yandex")), 3))
     if args.save:
         file = "click_dev.json" if args.dev else "click_timing.json"
+        if args.dev:
+            for catalog in ("steam", "yandex"):
+                del data[catalog]["rows"]
         path = ROOT / "reports" / "measurements" / file
         path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 

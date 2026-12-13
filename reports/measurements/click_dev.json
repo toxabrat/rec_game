@@ -1,0 +1,344 @@
+{
+  "synthetic": true,
+  "development": true,
+  "grace_hours": 2.0,
+  "minutes": {
+    "once": [
+      0
+    ],
+    "retry": [
+      0,
+      5,
+      90
+    ],
+    "6h": [
+      0,
+      360
+    ],
+    "24h": [
+      0,
+      1440
+    ]
+  },
+  "steam": {
+    "config": {
+      "method": "bandit_plus",
+      "encoder": "GulkoA/gamespace.2",
+      "revision": "a13138659fe72ac47585acd66847b337ace1f8d7",
+      "kernel": "linear",
+      "games": 200,
+      "tau": 0.1,
+      "gamma": 0.4,
+      "beta": 0.0,
+      "reg": 0.1,
+      "catalog": "steam",
+      "language": "english",
+      "tuning": {
+        "prior": 0.2,
+        "tags": 0.65,
+        "variety": 0.1,
+        "period": 5,
+        "follow": 0.4,
+        "after_skips": 2,
+        "on_likes": true,
+        "reach": 0.65,
+        "discovery_gap": 0.15
+      },
+      "fusion_encoder": "brunoramos09/game-similarity-bge-small",
+      "fusion_revision": "fd0972f93284f9608f66967ee0eb262b281d7d9a",
+      "visual_encoder": "google/siglip2-base-patch16-256",
+      "visual_revision": "3f9f96cb90da5dbc758b01813f2f6f1aee24c1ab",
+      "images": 979,
+      "weights": {
+        "text": 0.35,
+        "genre": 0.15,
+        "visual": 0.5
+      },
+      "fusion_share": 0.4
+    },
+    "histories": 242,
+    "profiles": 8,
+    "weights": {
+      "once": {
+        "off": 0.0,
+        "old": 0.08,
+        "grace": 0.08,
+        "live": 0.08,
+        "half": 0.04,
+        "low_start": 0.04,
+        "linear": 0.08,
+        "fast": 0.08,
+        "slow": 0.08,
+        "double": 0.16
+      },
+      "retry": {
+        "off": 0.0,
+        "old": 0.12,
+        "grace": 0.08,
+        "live": 0.08,
+        "half": 0.04,
+        "low_start": 0.04,
+        "linear": 0.08,
+        "fast": 0.08,
+        "slow": 0.08,
+        "double": 0.16
+      },
+      "6h": {
+        "off": 0.0,
+        "old": 0.12,
+        "grace": 0.12,
+        "live": 0.09,
+        "half": 0.045,
+        "low_start": 0.06,
+        "linear": 0.09,
+        "fast": 0.1,
+        "slow": 0.0825,
+        "double": 0.18
+      },
+      "24h": {
+        "off": 0.0,
+        "old": 0.12,
+        "grace": 0.12,
+        "live": 0.12,
+        "half": 0.06,
+        "low_start": 0.12,
+        "linear": 0.12,
+        "fast": 0.12,
+        "slow": 0.12,
+        "double": 0.24
+      }
+    },
+    "summary": {
+      "off": {
+        "precision5": 0.8367228349673203,
+        "ndcg5": 0.8556737231340269,
+        "liked": 0.8540972222222223,
+        "interest": 0.8106433823529412,
+        "noise": 0.8454279003267974
+      },
+      "old": {
+        "precision5": 0.8341954316448802,
+        "ndcg5": 0.8533158323056247,
+        "liked": 0.8529079861111111,
+        "interest": 0.8189874387254902,
+        "noise": 0.8306908700980392
+      },
+      "grace": {
+        "precision5": 0.8346694580610022,
+        "ndcg5": 0.8536848446221446,
+        "liked": 0.8533333333333333,
+        "interest": 0.8182046568627451,
+        "noise": 0.8324703839869281
+      },
+      "live": {
+        "precision5": 0.8350846779684096,
+        "ndcg5": 0.85381363681408,
+        "liked": 0.8537341707516339,
+        "interest": 0.8176286764705882,
+        "noise": 0.8338911866830065
+      },
+      "half": {
+        "precision5": 0.8364440359477124,
+        "ndcg5": 0.8554377092811298,
+        "liked": 0.8535153696895424,
+        "interest": 0.8155540236928105,
+        "noise": 0.8402627144607843
+      },
+      "low_start": {
+        "precision5": 0.8357621868191721,
+        "ndcg5": 0.8547847479266114,
+        "liked": 0.8531132557189542,
+        "interest": 0.8165104166666667,
+        "noise": 0.8376628880718955
+      },
+      "linear": {
+        "precision5": 0.8350846779684096,
+        "ndcg5": 0.85381363681408,
+        "liked": 0.8537341707516339,
+        "interest": 0.8176286764705882,
+        "noise": 0.8338911866830065
+      },
+      "fast": {
+        "precision5": 0.8348767701525055,
+        "ndcg5": 0.8537083127385194,
+        "liked": 0.8537456597222223,
+        "interest": 0.8178022875816994,
+        "noise": 0.8330823631535947
+      },
+      "slow": {
+        "precision5": 0.8353311376633987,
+        "ndcg5": 0.8540708895184671,
+        "liked": 0.8539425040849673,
+        "interest": 0.8176171875,
+        "noise": 0.8344337214052288
+      },
+      "double": {
+        "precision5": 0.8305208333333334,
+        "ndcg5": 0.8501157143565553,
+        "liked": 0.8483113766339869,
+        "interest": 0.8226046772875817,
+        "noise": 0.8206464460784314
+      }
+    }
+  },
+  "yandex": {
+    "config": {
+      "method": "bandit_plus",
+      "encoder": "GulkoA/gamespace.2",
+      "revision": "a13138659fe72ac47585acd66847b337ace1f8d7",
+      "kernel": "linear",
+      "games": 42,
+      "tau": 0.1,
+      "gamma": 0.4,
+      "beta": 0.0,
+      "reg": 0.1,
+      "tuning": {
+        "prior": 0.2,
+        "tags": 0.65,
+        "variety": 0.1,
+        "period": 5,
+        "follow": 0.4,
+        "after_skips": 2,
+        "on_likes": true,
+        "reach": 0.65,
+        "discovery_gap": 0.15
+      },
+      "catalog": "yandex",
+      "fusion_encoder": "brunoramos09/game-similarity-bge-small",
+      "fusion_revision": "fd0972f93284f9608f66967ee0eb262b281d7d9a",
+      "visual_encoder": "google/siglip2-base-patch16-256",
+      "visual_revision": "3f9f96cb90da5dbc758b01813f2f6f1aee24c1ab",
+      "images": 42,
+      "weights": {
+        "text": 0.35,
+        "genre": 0.15,
+        "visual": 0.5
+      },
+      "fusion_share": 0.4
+    },
+    "histories": 52,
+    "profiles": 7,
+    "weights": {
+      "once": {
+        "off": 0.0,
+        "old": 0.08,
+        "grace": 0.08,
+        "live": 0.08,
+        "half": 0.04,
+        "low_start": 0.04,
+        "linear": 0.08,
+        "fast": 0.08,
+        "slow": 0.08,
+        "double": 0.16
+      },
+      "retry": {
+        "off": 0.0,
+        "old": 0.12,
+        "grace": 0.08,
+        "live": 0.08,
+        "half": 0.04,
+        "low_start": 0.04,
+        "linear": 0.08,
+        "fast": 0.08,
+        "slow": 0.08,
+        "double": 0.16
+      },
+      "6h": {
+        "off": 0.0,
+        "old": 0.12,
+        "grace": 0.12,
+        "live": 0.09,
+        "half": 0.045,
+        "low_start": 0.06,
+        "linear": 0.09,
+        "fast": 0.1,
+        "slow": 0.0825,
+        "double": 0.18
+      },
+      "24h": {
+        "off": 0.0,
+        "old": 0.12,
+        "grace": 0.12,
+        "live": 0.12,
+        "half": 0.06,
+        "low_start": 0.12,
+        "linear": 0.12,
+        "fast": 0.12,
+        "slow": 0.12,
+        "double": 0.24
+      }
+    },
+    "summary": {
+      "off": {
+        "precision5": 0.2617460317460317,
+        "ndcg5": 0.7036812040073055,
+        "liked": 0.26095238095238094,
+        "interest": 0.24809523809523812,
+        "noise": 0.2761904761904762
+      },
+      "old": {
+        "precision5": 0.2646031746031746,
+        "ndcg5": 0.7106011355407755,
+        "liked": 0.2588095238095238,
+        "interest": 0.25523809523809526,
+        "noise": 0.27976190476190477
+      },
+      "grace": {
+        "precision5": 0.2650793650793651,
+        "ndcg5": 0.7121513453445166,
+        "liked": 0.25952380952380955,
+        "interest": 0.25523809523809526,
+        "noise": 0.2804761904761905
+      },
+      "live": {
+        "precision5": 0.26555555555555554,
+        "ndcg5": 0.7137015551482577,
+        "liked": 0.26023809523809527,
+        "interest": 0.25523809523809526,
+        "noise": 0.2811904761904762
+      },
+      "half": {
+        "precision5": 0.26412698412698415,
+        "ndcg5": 0.7114599117331132,
+        "liked": 0.26095238095238094,
+        "interest": 0.25523809523809526,
+        "noise": 0.2761904761904762
+      },
+      "low_start": {
+        "precision5": 0.26412698412698415,
+        "ndcg5": 0.7110295722146059,
+        "liked": 0.26023809523809527,
+        "interest": 0.25523809523809526,
+        "noise": 0.27690476190476193
+      },
+      "linear": {
+        "precision5": 0.26555555555555554,
+        "ndcg5": 0.7137015551482577,
+        "liked": 0.26023809523809527,
+        "interest": 0.25523809523809526,
+        "noise": 0.2811904761904762
+      },
+      "fast": {
+        "precision5": 0.26555555555555554,
+        "ndcg5": 0.7137965354573071,
+        "liked": 0.26023809523809527,
+        "interest": 0.25523809523809526,
+        "noise": 0.2811904761904762
+      },
+      "slow": {
+        "precision5": 0.26555555555555554,
+        "ndcg5": 0.7137015551482577,
+        "liked": 0.26023809523809527,
+        "interest": 0.25523809523809526,
+        "noise": 0.2811904761904762
+      },
+      "double": {
+        "precision5": 0.26571428571428574,
+        "ndcg5": 0.7101638805805914,
+        "liked": 0.26666666666666666,
+        "interest": 0.26023809523809527,
+        "noise": 0.2702380952380953
+      }
+    }
+  }
+}

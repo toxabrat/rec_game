@@ -5,6 +5,7 @@ process. Do not import this module from the running service.
 """
 import argparse
 from collections import defaultdict
+from contextlib import nullcontext
 from functools import partial
 from itertools import chain, combinations
 import json
@@ -167,9 +168,11 @@ def aggregate(rows):
 
 def evaluate(steam, dev):
     from backend.catalog import ENGINE, BY_ID
-    from backend.bandit import plus, runtime
-    model = plus.BanditPlus(ENGINE) if steam else ENGINE
-    features = affinities(model.sim if steam else ENGINE.S)
+    from backend.bandit import runtime
+    from backend.bandit.fusion import production_model
+    model = production_model(ENGINE)
+    assert model.info()["catalog"] == ("steam" if steam else "yandex")
+    features = affinities(model.sim)
     cases = list(scenarios(steam, dev, ENGINE, BY_ID))
     choice = "hybrid" if steam else "mutual"
     policies = list(POLICIES) if dev else ["current", choice]
@@ -178,7 +181,8 @@ def evaluate(steam, dev):
     for policy in policies:
         rows = []
         fn = partial(bonus, features=features, policy=policy)
-        with patch.object(runtime, "click_bonus", fn):
+        experiment = nullcontext() if policy == "current" else patch.object(runtime, "click_bonus", fn)
+        with experiment:
             for i,(name, genres, history, truth, pool) in enumerate(cases):
                 assert truth and truth <= pool and len(pool) >= 5 and pool.isdisjoint(history)
                 cache = {}
@@ -202,7 +206,7 @@ def evaluate(steam, dev):
         if not dev:
             result[policy]["changes"] = [[r["name"], r["mode"], r["time"], r["gains"]]
                                          for r in rows if r["gains"]]
-    return result
+    return {"config": model.info(), "policies": result}
 
 
 def main():
@@ -215,13 +219,15 @@ def main():
         os.environ["PLAYDECK_CATALOG"] = args.catalog
         print(json.dumps(evaluate(args.catalog == "steam", args.dev)))
         return
-    results = {"synthetic": True, "development": args.dev}
+    results = {"synthetic": True, "development": args.dev, "configs": {}}
     for catalog in ("steam","yandex"):
         cmd = [sys.executable, "-B", "-m", "experiments.click_context", "--catalog", catalog]
         if args.dev:
             cmd.append("--dev")
-        results[catalog] = json.loads(subprocess.check_output(
+        run = json.loads(subprocess.check_output(
             cmd, cwd=ROOT, env={**os.environ, "OPENBLAS_NUM_THREADS":"1"}))
+        results[catalog] = run["policies"]
+        results["configs"][catalog] = run["config"]
         print(catalog, "P@5 / nDCG@5 / genres / P@5 by scenario")
         columns = ["liked", "interest", "noise", "pair"]
         if not args.dev:
