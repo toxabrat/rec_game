@@ -1,0 +1,17 @@
+**
+!Dockerfile
+!requirements.txt
+!server.py
+!backend/
+!backend/**
+!data/
+!data/**
+!web/
+!web/**
+!deploy/
+!deploy/nginx.conf
+**/.DS_Store
+**/__pycache__/
+**/*.pyc
+**/*.sqlite*
+**/.env*

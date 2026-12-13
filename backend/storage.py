@@ -222,15 +222,31 @@ def start_round(db, profile, snapshot):
     event(db, profile, "revisit")
 
 
+def draw_stamp(db, profile):
+    # Reactions, genre changes, imports and card impressions all append events.
+    # A period change may clear the pinned game without adding an event.
+    return tuple(db.execute("""SELECT current_game,trend_game,trend_period,
+                            (SELECT max(id) FROM events WHERE profile=p.id)
+                            FROM profiles p WHERE id=?""", (profile,)).fetchone())
+
+
+def reserve_card(db, profile, snapshot, adaptive=None):
+    game = snapshot["feed"][0]
+    start_round(db, profile, snapshot)
+    db.execute("UPDATE profiles SET current_game=? WHERE id=?", (game, profile))
+    db.execute("INSERT OR IGNORE INTO seen VALUES(?,?)", (profile, game))
+    event(db, profile, "impression", game)
+    # Pinning the first result keeps the rest in order. At a round boundary
+    # the eligible pool may change, so recalculate both lanes there.
+    if snapshot["nextRound"] or len(snapshot["feed"]) == 1:
+        return {**state(db, profile, adaptive), "roundStarted": snapshot["nextRound"]}
+    return {**snapshot, "current": game, "roundStarted": False}
+
+
 def draw_card(db, profile, adaptive=None):
     snapshot = state(db, profile, adaptive)
     if snapshot["configured"] and not snapshot["current"] and snapshot["feed"]:
-        game = snapshot["feed"][0]
-        start_round(db, profile, snapshot)
-        db.execute("UPDATE profiles SET current_game=? WHERE id=?", (game, profile))
-        db.execute("INSERT OR IGNORE INTO seen VALUES(?,?)", (profile, game))
-        event(db, profile, "impression", game)
-        return {**state(db, profile, adaptive), "roundStarted": snapshot["nextRound"]}
+        return reserve_card(db, profile, snapshot, adaptive)
     return snapshot
 
 

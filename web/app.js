@@ -28,6 +28,7 @@ function notify(message) {
 }
 async function request(path, body) {
   const options = body===undefined ? {} : {method:'POST',keepalive:path==='event',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,activeUser:state?.user})};
+  if(body!==undefined && state?.catalog) options.headers['X-Playdeck-Compact']='1';
   const response = await fetch('/api/'+path,options);
   const data = await response.json();
   if(!response.ok) throw new Error(data.error || 'Не удалось связаться с сервером.');
@@ -37,8 +38,8 @@ function record(kind,game) {
   request('event',{kind,game}).catch(e=>notify(e.message));
 }
 function accept(data) {
-  state=data;
-  games=Object.fromEntries(state.catalog.map(game=>[game.id,game]));
+  if(data.catalog) games=Object.fromEntries(data.catalog.map(game=>[game.id,game]));
+  state={supportsSwipe:state?.supportsSwipe, ...data, catalog:data.catalog ?? state.catalog};
 }
 async function change(path, body) {
   const data=await request(path,body);
@@ -473,8 +474,10 @@ async function reaction(kind,id,lane,offset=0){
   const added=like && state.reactions[id]!=='like';
   const exit=!reduced.matches && moveOut(face,like,offset);
   try {
-    let data=await request('react',{kind,game:id,lane});
-    if(!data.current && data.feed.length && currentPage()==='feed') data=await request('card',{});
+    let data=await request(state.supportsSwipe?'swipe':'react',{kind,game:id,lane});
+    if(!state.supportsSwipe && !data.current && data.feed.length && currentPage()==='feed') {
+      data=await request('card',{});
+    }
     accept(data);
     if(exit && face.isConnected) await Promise.all([exit.finished,dealUnderneath(stack,lane)]);
     if(!face.isConnected) {await present();return;}

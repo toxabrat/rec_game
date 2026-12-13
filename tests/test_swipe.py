@@ -1,0 +1,81 @@
+"""Contracts shared by the WSGI server and single-request client."""
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
+import os
+from pathlib import Path
+import tempfile
+import threading
+import unittest
+from unittest.mock import patch
+
+from werkzeug.test import Client
+
+from backend import storage
+from server import Application
+
+
+class SwipeTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        env = patch.dict(os.environ, {"PLAYDECK_DB": str(Path(tmp.name)/"test.sqlite3")})
+        env.start()
+        self.addCleanup(env.stop)
+        storage.initialize()
+        self.app = Application(metrics=True)
+        self.client = Client(self.app)
+        self.assertTrue(self.client.get("/api/state").json["supportsSwipe"])
+        self.client.post("/api/preferences", json={"genres": []})
+        self.game = self.client.post("/api/card", json={}).json["current"]
+
+    def test_compact_response_retry_and_stale_account(self):
+        payload = {"game": self.game, "kind": "like"}
+        self.assertEqual(self.client.post("/api/swipe", json=dict(payload, activeUser="old")).status_code, 409)
+        data = self.client.post("/api/swipe", json=payload).json
+        self.assertNotIn("catalog", data)
+        self.assertNotEqual(data["current"], self.game)
+        self.assertEqual(data["reactions"], {self.game: "like"})
+        self.assertEqual(self.client.post("/api/swipe", json=payload).json["current"], data["current"])
+        full = self.client.get("/api/state").json
+        for key in ("current", "reactions", "feed", "trendGame", "recommendation"):
+            self.assertEqual(data[key], full[key])
+        self.assertIn("catalog", full)
+        events = self.client.get("/api/history").json["events"]
+        self.assertEqual(sum(r["kind"] == "like" for r in events), 1)
+        self.assertEqual(sum(r["kind"] == "impression" for r in events), 2)
+
+    def test_new_and_legacy_clients_show_same_games_across_rounds(self):
+        other = Client(self.app)
+        other.get("/api/state")
+        other.post("/api/preferences", json={"genres":[]})
+        for i in range(len(storage.GAMES)+2):
+            expected = other.post("/api/card", json={}).json["current"]
+            self.assertEqual(self.game, expected)
+            payload = {"game": expected, "kind": "skip" if i%3 else "like"}
+            other.post("/api/react", json=payload)
+            data = self.client.post("/api/swipe", json=payload).json
+            self.game = data["current"]
+            self.assertEqual(data["roundStarted"], i+1 == len(storage.GAMES))
+
+    def test_concurrent_retry_one_impression(self):
+        token = self.client.get_cookie(self.app.cookie_name).value
+        gate = threading.Barrier(4)
+        def post(_):
+            c = Client(self.app)
+            c.set_cookie(self.app.cookie_name, token)
+            gate.wait(timeout=5)
+            response = c.post("/api/swipe", json={"game": self.game,"kind": "skip"})
+            self.assertEqual(response.status_code, 200)
+            return response.json["current"]
+        with ThreadPoolExecutor(4) as pool:
+            self.assertEqual(len(set(pool.map(post, range(4)))), 1)
+        with closing(storage.connect()) as db:
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM events WHERE kind='impression'").fetchone()[0], 2)
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM events WHERE kind='skip'").fetchone()[0], 1)
+
+    def test_readiness_and_metrics(self):
+        self.assertTrue(self.client.get("/healthz").json["ok"])
+        self.assertEqual(Client(Application()).get("/metrics").status_code, 404)
+        self.assertIn(b"playdeck_request_seconds_count", self.client.get("/metrics").data)
+        secure = Client(Application(secure=True)).get("/api/state")
+        self.assertIn("Secure", secure.headers["Set-Cookie"])

@@ -7,18 +7,18 @@ import threading
 import time
 from contextlib import closing
 from http.cookies import SimpleCookie
-from http.server import ThreadingHTTPServer
+from wsgiref.simple_server import make_server, WSGIRequestHandler
 from pathlib import Path
 from unittest.mock import patch
 
 from backend import storage
 from backend.catalog import GAMES, RANKER
 from backend.bandit.runtime import GameBandit
-from server import Handler
+from server import Application
 from .compare import summarize_latency
 
 
-class Silent(Handler):
+class Silent(WSGIRequestHandler):
     def log_message(self, fmt, *args):
         pass
 
@@ -46,7 +46,7 @@ def measure():
         build.append((time.perf_counter_ns()-start)/1e6)
     with tempfile.TemporaryDirectory() as root, patch.dict(os.environ,{"PLAYDECK_DB":str(Path(root)/"temp.db")}):
         storage.initialize()
-        with ThreadingHTTPServer(("127.0.0.1",0), Silent) as server:
+        with make_server("127.0.0.1", 0, Application(), handler_class=Silent) as server:
             threading.Thread(target=server.serve_forever,daemon=True).start()
             addr = server.server_address
             try:

@@ -7,7 +7,7 @@ import threading
 import unittest
 from contextlib import closing
 from http.cookies import SimpleCookie
-from http.server import ThreadingHTTPServer
+from wsgiref.simple_server import make_server, WSGIRequestHandler
 from pathlib import Path
 from unittest.mock import patch
 
@@ -17,10 +17,10 @@ from backend import storage
 from backend.games import GAMES, SOURCES
 from backend.bandit import game_bandit
 from backend.bandit.inputs import CACHE, HERE
-from server import Handler
+from server import Application
 
 
-class QuietHandler(Handler):
+class QuietHandler(WSGIRequestHandler):
     def log_message(self, fmt, *args):
         pass
 
@@ -33,7 +33,7 @@ class ProfilesTest(unittest.TestCase):
         env.start()
         self.addCleanup(env.stop)
         storage.initialize()
-        self.server = ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler)
+        self.server = make_server("127.0.0.1", 0, Application(), handler_class=QuietHandler)
         thread = threading.Thread(target=self.server.serve_forever, daemon=True)
         thread.start()
         self.addCleanup(self.server.server_close)

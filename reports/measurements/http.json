@@ -1,0 +1,100 @@
+{
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "python": "3.9.6",
+  "ranker": "bandit_plus",
+  "catalog": "steam200",
+  "workers": 6,
+  "rows": [
+    {
+      "mode": "react",
+      "users": 1,
+      "paced": false,
+      "target": 50,
+      "complete": 50,
+      "errors": {},
+      "aborted": 0,
+      "seconds": 0.733,
+      "swipes_s": 68.22,
+      "p95_ms": 24.36,
+      "response_KiB": 396.49
+    },
+    {
+      "mode": "react",
+      "users": 20,
+      "paced": false,
+      "target": 400,
+      "complete": 400,
+      "errors": {},
+      "aborted": 0,
+      "seconds": 3.408,
+      "swipes_s": 117.36,
+      "p95_ms": 235.17,
+      "response_KiB": 396.29
+    },
+    {
+      "mode": "react",
+      "users": 50,
+      "paced": false,
+      "target": 800,
+      "complete": 800,
+      "errors": {},
+      "aborted": 0,
+      "seconds": 16.382,
+      "swipes_s": 48.83,
+      "p95_ms": 2425.8,
+      "response_KiB": 396.27
+    },
+    {
+      "mode": "swipe",
+      "users": 1,
+      "paced": false,
+      "target": 50,
+      "complete": 50,
+      "errors": {},
+      "aborted": 0,
+      "seconds": 0.186,
+      "swipes_s": 268.79,
+      "p95_ms": 4.21,
+      "response_KiB": 4.19
+    },
+    {
+      "mode": "swipe",
+      "users": 20,
+      "paced": false,
+      "target": 400,
+      "complete": 400,
+      "errors": {},
+      "aborted": 0,
+      "seconds": 0.772,
+      "swipes_s": 517.91,
+      "p95_ms": 62.57,
+      "response_KiB": 4.09
+    },
+    {
+      "mode": "swipe",
+      "users": 50,
+      "paced": false,
+      "target": 800,
+      "complete": 800,
+      "errors": {},
+      "aborted": 0,
+      "seconds": 1.925,
+      "swipes_s": 415.66,
+      "p95_ms": 236.79,
+      "response_KiB": 4.08
+    },
+    {
+      "mode": "swipe",
+      "users": 100,
+      "paced": true,
+      "target": 1000,
+      "complete": 1000,
+      "errors": {},
+      "aborted": 0,
+      "seconds": 35.234,
+      "swipes_s": 28.38,
+      "p95_ms": 17.88,
+      "response_KiB": 4.06
+    }
+  ]
+}
