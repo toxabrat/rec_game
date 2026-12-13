@@ -10,7 +10,7 @@ import sqlite3
 import sys
 import threading
 import webbrowser
-from contextlib import closing
+from contextlib import closing, contextmanager, nullcontext
 from pathlib import Path
 from time import perf_counter
 from urllib.parse import urlsplit
@@ -70,6 +70,7 @@ class Application:
         self.cookie_name = cookie_name
         self.secure = secure
         self.started = perf_counter()
+        self.writer = threading.Lock()
         self.metrics = metrics
         self.live = LiveStats() if metrics else None
         self.registry = CollectorRegistry()
@@ -180,6 +181,14 @@ class Application:
             raise ApiError("Аккаунт сменился в другой вкладке. Обнови страницу.", 409)
         return row
 
+    @contextmanager
+    def write_transaction(self, db):
+        # SQLite allows a single writer. Queue Waitress threads here instead of
+        # making each connection retry BEGIN IMMEDIATE with increasing delays.
+        with self.writer, db:
+            db.execute("BEGIN IMMEDIATE")
+            yield
+
     def api(self, req, route, body):
         token = req.cookies.get(self.cookie_name, "")
         fresh = None
@@ -202,41 +211,42 @@ class Application:
             result["outside"] = len(apps) - len(matched)
         with closing(storage.connect()) as db, db:
             read = route in ("state", "history", "card")
-            db.execute("BEGIN" if read else "BEGIN IMMEDIATE")
-            row = self.session_row(db, token, body)
-            if row:
-                profile = row["profile"]
-            elif route == "state" and req.method == "GET":
-                db.commit()
-                db.execute("BEGIN IMMEDIATE")
-                profile, fresh = storage.guest(db)
-            else:
-                raise ApiError("Сессия истекла. Обнови страницу.", 401)
-            if route in ("register", "login", "switch", "logout", "reset"):
-                profile, fresh = self.auth(db, route, profile, token, body, row["name"])
-            elif route == "launch":
-                if req.method != "GET":
-                    raise ApiError("Открой ссылку на игру.", 405)
-                game = BY_ID[game_id(body)]
-                source = req.args.get("from", "feed")
-                if source not in ("feed", "collection", "trend", "baseline"):
-                    source = "other"
-                storage.event(db, profile, "store_open" if game["store"] == "steam" else "launch_click",
-                              game["id"], source)
-                return Response(status=302, headers={"Location": game["launch_url"]})
-            elif route == "history":
-                rows = db.execute("""SELECT kind,game,detail,at FROM events WHERE profile=?
-                                     ORDER BY id DESC LIMIT 100""", (profile,))
-                return self.json({"events": [dict(row) for row in rows]})
-            elif route not in ("state", "card"):
-                result.update(self.mutate(db, "react" if route == "swipe" else route, profile, body))
-                if route in ("event", "prompt"):
-                    return self.json({"ok": True})
+            if read:
+                db.execute("BEGIN")
+            with nullcontext() if read else self.write_transaction(db):
+                row = self.session_row(db, token, body)
+                if row:
+                    profile = row["profile"]
+                elif route == "state" and req.method == "GET":
+                    db.commit()
+                    with self.write_transaction(db):
+                        profile, fresh = storage.guest(db)
+                else:
+                    raise ApiError("Сессия истекла. Обнови страницу.", 401)
+                if route in ("register", "login", "switch", "logout", "reset"):
+                    profile, fresh = self.auth(db, route, profile, token, body, row["name"])
+                elif route == "launch":
+                    if req.method != "GET":
+                        raise ApiError("Открой ссылку на игру.", 405)
+                    game = BY_ID[game_id(body)]
+                    source = req.args.get("from", "feed")
+                    if source not in ("feed", "collection", "trend", "baseline"):
+                        source = "other"
+                    storage.event(db, profile, "store_open" if game["store"] == "steam" else "launch_click",
+                                  game["id"], source)
+                    return Response(status=302, headers={"Location": game["launch_url"]})
+                elif route == "history":
+                    rows = db.execute("""SELECT kind,game,detail,at FROM events WHERE profile=?
+                                         ORDER BY id DESC LIMIT 100""", (profile,))
+                    return self.json({"events": [dict(row) for row in rows]})
+                elif route not in ("state", "card"):
+                    result.update(self.mutate(db, "react" if route == "swipe" else route, profile, body))
+                    if route in ("event", "prompt"):
+                        return self.json({"ok": True})
 
             # A committed reaction survives a lost connection. A retry or a
             # reload can safely resume at the same pending draw.
             if not read or fresh:
-                db.commit()
                 db.execute("BEGIN")
                 current = self.session_row(db, fresh or token, {})
                 if not current or current["profile"] != profile:
@@ -264,13 +274,12 @@ class Application:
             if data["current"] or not data["configured"] or not data["feed"]:
                 return data
             db.commit()
-            db.execute("BEGIN IMMEDIATE")
-            row = self.session_row(db, token, {})
-            if not row or row["profile"] != profile:
-                raise ApiError("Сессия изменилась. Обнови страницу.", 409)
-            if stamp == storage.draw_stamp(db, profile):
-                return storage.reserve_card(db, profile, data, self.adaptive)
-            db.commit()
+            with self.write_transaction(db):
+                row = self.session_row(db, token, {})
+                if not row or row["profile"] != profile:
+                    raise ApiError("Сессия изменилась. Обнови страницу.", 409)
+                if stamp == storage.draw_stamp(db, profile):
+                    return storage.reserve_card(db, profile, data, self.adaptive)
             db.execute("BEGIN")
             row = self.session_row(db, token, {})
             if not row or row["profile"] != profile:

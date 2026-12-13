@@ -121,3 +121,30 @@ class SwipeTest(unittest.TestCase):
                          storage.ENGINE.rank([], {target:"skip"}, ()))
         self.client.post("/api/reset", json={"confirm":True})
         self.assertEqual(self.client.get("/api/state").json["feed"], storage.ENGINE.ids)
+
+    def test_writer_rollback_releases_queue_and_keeps_profiles_isolated(self):
+        with closing(storage.connect()) as db:
+            with self.assertRaises(RuntimeError):
+                with self.app.write_transaction(db):
+                    db.execute("INSERT INTO profiles(name) VALUES('rolled-back')")
+                    raise RuntimeError("cancel write")
+            self.assertIsNone(db.execute("SELECT id FROM profiles WHERE name='rolled-back'").fetchone())
+        self.assertFalse(self.app.writer.locked())
+        gate = threading.Barrier(6)
+
+        def answer(i):
+            client = Client(self.app)
+            client.get("/api/state")
+            client.post("/api/preferences", json={"genres": []})
+            game = client.post("/api/card", json={}).json["current"]
+            gate.wait(timeout=5)
+            kind = "like" if i % 2 else "skip"
+            data = client.post("/api/swipe", json={"game": game, "kind": kind}).json
+            self.assertEqual(data["reactions"], {game: kind})
+            return game
+
+        with ThreadPoolExecutor(6) as pool:
+            self.assertEqual(set(pool.map(answer, range(6))), {self.game})
+        self.assertFalse(self.client.get("/api/state").json["reactions"])
+        rows = self.client.get("/api/trends?period=day").json["items"]
+        self.assertEqual((rows[0]["id"], rows[0]["likes"]), (self.game, 3))

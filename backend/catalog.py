@@ -22,6 +22,10 @@ def _baseline(period):
     return sorted(items, key=lambda item: (-item["growth"], -item["now"]))
 
 
+# Source popularity is fixed for the lifetime of the catalog, votes are live.
+_BASELINES = {period: _baseline(period) for period in ("day", "week")}
+
+
 def trends(period, db=None):
     """One current explicit like per profile. Stable fallback for cold starts and ties."""
     votes = {}
@@ -31,7 +35,5 @@ def trends(period, db=None):
             SELECT game,count(*) FROM reactions
             WHERE kind='like' AND liked_at >= strftime('%Y-%m-%dT%H:%M:%fZ','now',?)
             GROUP BY game""", (window,)))
-    items = _baseline(period)
-    for item in items:
-        item["likes"] = votes.get(item["id"], 0)
+    items = [dict(item, likes=votes.get(item["id"], 0)) for item in _BASELINES[period]]
     return sorted(items, key=lambda item: -item["likes"])
