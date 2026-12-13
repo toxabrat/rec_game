@@ -1,4 +1,7 @@
 import json
+import os
+import tempfile
+from pathlib import Path
 import sqlite3
 import unittest
 from unittest.mock import patch
@@ -6,7 +9,9 @@ from urllib.parse import urlsplit
 
 from werkzeug.test import Client
 
-from backend.monitor import Monitor, probe
+from backend import storage
+from backend.monitor import Monitor, collect, probe
+from backend.telemetry import LiveStats, percentile_ms
 from server import Application
 
 
@@ -59,3 +64,67 @@ class MonitorTest(unittest.TestCase):
         self.assertEqual(self.client.get("/api/state").status_code, 404)
         with patch("backend.monitor.get", return_value=(200, json.dumps({}).encode(), 1)):
             self.assertEqual(probe(self.target)["status"], "down")
+
+    def test_failed_model_probe_and_recovery(self):
+        for at, latency in [(100, None), (105, 1.5)]:
+            row = dict(at=at, status="ok", web=True, api=True, db=True, api_ms=3, db_ms=1)
+            stats = dict(started=1, clock=at, cpu=at / 2, windows={"300": {"requests": 2}},
+                         probe_ms=latency, feed={"300": {"answers": 1}})
+            with patch("backend.monitor.get", return_value=(200, json.dumps(stats).encode(), 1)):
+                collect(self.target, self.monitor.history[-1] if self.monitor.history else None, row)
+            self.monitor.history.append(row)
+        with patch("backend.monitor.time", return_value=106):
+            snap = self.monitor.snapshot(300)
+            self.assertEqual(snap["passed"], 1)
+            self.assertEqual([e["status"] for e in snap["events"]], ["ok", "partial"])
+            self.assertFalse(snap["events"][1]["model"])
+            self.assertEqual(snap["latest"]["cpu_pct"], 50)
+            self.assertEqual(snap["metrics"]["http"]["requests"], 2)
+            self.assertEqual(snap["series"][1]["model"], 1.5)
+            self.assertNotIn("stats", snap["latest"])
+        with patch("backend.monitor.time", return_value=150):
+            self.assertIsNone(self.monitor.snapshot(300)["metrics"])
+
+    def test_p95_traffic_and_errors_per_window(self):
+        self.assertIsNone(percentile_ms([]))
+        self.assertEqual(percentile_ms([i / 1000 for i in range(1, 21)]), 19)
+        with patch("backend.telemetry.perf_counter", return_value=0):
+            stats = LiveStats()
+            stats.record(500, .120, [])
+        with patch("backend.telemetry.perf_counter", return_value=400):
+            stats.record(200, .020, [.002, .003])
+            stats.record(404, .004, [])
+        with patch("backend.telemetry.perf_counter", return_value=410):
+            windows = stats.windows()
+        self.assertIsNone(windows["5"]["api_p95"])
+        self.assertEqual(windows["300"]["api_p95"], 20)
+        self.assertEqual(windows["300"]["rank_p95"], 3)
+        self.assertEqual(windows["300"]["rankings"], 2)
+        self.assertEqual(windows["300"]["errors"], 0)
+        self.assertEqual(windows["300"]["client_errors"], 1)
+        self.assertEqual(windows["900"]["errors"], 1)
+        self.assertEqual(windows["900"]["seconds"], 410)
+        self.assertEqual(windows["900"]["api_p95"], 120)
+
+    def test_real_swipe_and_private_probe(self):
+        self.assertEqual(Client(Application()).get("/metrics/live").status_code, 404)
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(
+            os.environ, {"PLAYDECK_DB": str(Path(tmp) / "stats.sqlite3")}
+        ):
+            storage.initialize()
+            client = Client(Application(metrics=True))
+            client.get("/api/state")
+            client.post("/api/preferences", json={"genres": []})
+            game = client.post("/api/card", json={}).json["current"]
+            client.post("/api/swipe", json={"game": game, "kind": "like"})
+            client.get("/healthz")
+            before = storage.feed_totals([300])
+            snapshot = client.get("/metrics/live").json
+            self.assertEqual(snapshot["feed"]["300"], dict(
+                profiles=1, impressions=2, unique_games=2, likes=1, answers=1))
+            self.assertEqual(storage.feed_totals([300]), before)
+            self.assertIsNotNone(snapshot["probe_ms"])
+            self.assertEqual(snapshot["windows"]["300"]["requests"], 4)
+            self.assertGreater(snapshot["windows"]["300"]["rankings"], 0)
+            self.assertNotIn(game, json.dumps(snapshot))
+            self.assertIn(b"playdeck_rank_seconds_count", client.get("/metrics").data)

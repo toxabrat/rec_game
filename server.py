@@ -32,6 +32,7 @@ from werkzeug.utils import send_file
 from werkzeug.wrappers import Request, Response
 
 from backend import storage
+from backend.telemetry import LiveStats, rank_times
 from backend.bandit.inputs import STEAM
 from backend.bandit.runtime import BETA
 from backend.catalog import BY_ID, ENGINE, GENRES, trends
@@ -70,13 +71,18 @@ class Application:
         self.secure = secure
         self.started = perf_counter()
         self.metrics = metrics
+        self.live = LiveStats() if metrics else None
         self.registry = CollectorRegistry()
+        self.rank_timer = Histogram("playdeck_rank_seconds", "Personal feed ranking", registry=self.registry,
+                                    buckets=(.00025,.0005,.001,.002,.005,.01,.025,.05,.1,.25,.5,1))
         self.timer = Histogram("playdeck_request_seconds", "HTTP handling, excluding transfer",
                                ["operation", "status"], registry=self.registry,
                                buckets=(.005,.01,.025,.05,.1,.2,.3,.5,1,2,5))
 
     def __call__(self, environ, start_response):
         request = Request(environ)
+        ranks = []
+        token = rank_times.set(ranks) if self.metrics and request.path.startswith("/api/") else None
         start = perf_counter()
         try:
             response = self.dispatch(request)
@@ -90,14 +96,21 @@ class Application:
         except Exception:
             logging.exception("Request failed")
             response = self.json({"error": "Не удалось выполнить запрос."}, 500)
+        finally:
+            if token is not None:
+                rank_times.reset(token)
         response.headers.setdefault("Cache-Control", "no-store")
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "no-referrer"
-        if self.metrics and request.path.startswith("/api/"):
+        if token is not None:
             operation = request.path[5:]
             if operation not in {"swipe", "state", "card", "react", "login", "register"}:
                 operation = "other"
-            self.timer.labels(operation, str(response.status_code)).observe(perf_counter()-start)
+            elapsed = perf_counter() - start
+            self.timer.labels(operation, str(response.status_code)).observe(elapsed)
+            for duration in ranks:
+                self.rank_timer.observe(duration)
+            self.live.record(response.status_code, elapsed, ranks)
         return response(environ, start_response)
 
     def json(self, data, status=200, token=None):
@@ -121,9 +134,11 @@ class Application:
                     return self.json({**result, "ok": False, "database": False}, 503)
                 return self.json({**result, "ok": True, "database": True,
                                   "db_ms": round(1000 * (perf_counter() - start), 2)})
-            if path == "/metrics":
+            if path in ("/metrics", "/metrics/live"):
                 if not self.metrics:
                     raise ApiError("Маршрут не найден.", 404)
+                if path == "/metrics/live":
+                    return self.json(self.live.snapshot(ENGINE, self.adaptive, storage.feed_totals))
                 return Response(generate_latest(self.registry), content_type=CONTENT_TYPE_LATEST)
             if path == "/api/model":
                 return self.json((self.adaptive or ENGINE).info())
@@ -386,7 +401,7 @@ def main():
     parser.add_argument("--secure-cookie", action="store_true",
                         default=os.environ.get("PLAYDECK_SECURE_COOKIE") == "1",
                         help="HTTPS deployments only")
-    parser.add_argument("--metrics", action="store_true", help="Internal Prometheus endpoint at /metrics")
+    parser.add_argument("--metrics", action="store_true", help="Internal metrics at /metrics and /metrics/live")
     parser.add_argument("--steam", action="store_true", help="200 Steam games in English")
     parser.add_argument("--ranker", choices=("game_bandit", "adaptive", "bandit_plus", "fusion"), default="game_bandit")
     parser.add_argument("--fusion-share", type=float, help="Fusion share in [0,1], default .40")

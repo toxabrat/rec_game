@@ -5,6 +5,7 @@ import secrets
 import sqlite3
 from pathlib import Path
 
+from .telemetry import timed_rank
 from .catalog import BY_ID, GAMES, GENRES, ENGINE, rank_feed, trends
 
 DEFAULT_DB = Path(__file__).resolve().parents[1] / "var" / "duo.sqlite3"
@@ -40,6 +41,7 @@ CREATE TABLE IF NOT EXISTS events (
     kind TEXT NOT NULL, game TEXT, detail TEXT,
     at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
 );
+CREATE INDEX IF NOT EXISTS events_at ON events(at);
 CREATE INDEX IF NOT EXISTS events_profile ON events(profile,id);
 CREATE TABLE IF NOT EXISTS seen (
     profile INTEGER NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
@@ -55,11 +57,35 @@ def connect():
     return db
 
 
-def check_ready():
+def readonly():
     path = Path(os.environ.get("PLAYDECK_DB", DEFAULT_DB)).resolve()
-    db = sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=.5)
+    return sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=.5)
+
+
+def check_ready():
+    db = readonly()
     try:
         db.execute("SELECT id,current_game FROM profiles LIMIT 1").fetchone()
+    finally:
+        db.close()
+
+
+def feed_totals(windows):
+    """Count only personal impressions and confirmed responses, excluding Trends."""
+    db = readonly()
+    try:
+        db.row_factory = sqlite3.Row
+        db.execute("BEGIN")
+        return {str(window): dict(db.execute("""
+            SELECT count(DISTINCT profile) AS profiles,
+                   count(CASE WHEN kind='impression' THEN 1 END) AS impressions,
+                   count(DISTINCT CASE WHEN kind='impression' THEN game END) AS unique_games,
+                   count(CASE WHEN kind='like' THEN 1 END) AS likes,
+                   count(CASE WHEN kind!='impression' THEN 1 END) AS answers
+            FROM events WHERE at >= strftime('%Y-%m-%dT%H:%M:%fZ','now',?)
+              AND ((kind='impression' AND detail IS NULL)
+                   OR (detail='feed' AND kind IN ('like','skip','pass')))
+            """, (f"-{window} seconds",)).fetchone()) for window in windows}
     finally:
         db.close()
 
@@ -184,7 +210,7 @@ def state(db, profile, adaptive=None):
         return game == last, reactions.get(game) == "like"
 
     if adaptive is None:
-        feed = rank_feed(genres, reactions, owned, allowed, include_reviewed=True)
+        feed = timed_rank(rank_feed, genres, reactions, owned, allowed, include_reviewed=True)
         feed.sort(key=priority)
         if current:
             feed.remove(current)
@@ -196,7 +222,7 @@ def state(db, profile, adaptive=None):
         previous = db.execute("""SELECT game, COUNT(*) OVER () AS answered FROM events
                                  WHERE profile=? AND detail='feed' AND kind IN ('like','skip','pass')
                                  ORDER BY id DESC LIMIT 2""", (profile,)).fetchall()
-        feed, model = adaptive.rank(genres, reactions, allowed, current=current, priority=priority,
+        feed, model = timed_rank(adaptive.rank, genres, reactions, allowed, current=current, priority=priority,
                                     recent=[r["game"] for r in previous],
                                     answered=previous[0]["answered"] if previous else 0)
     period = user["trend_period"]

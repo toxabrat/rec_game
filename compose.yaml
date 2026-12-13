@@ -30,7 +30,7 @@ services:
       target: api
     restart: unless-stopped
     entrypoint: ["python", "-m", "backend.monitor"]
-    command: ["--host", "0.0.0.0", "--target", "http://web:8080"]
+    command: ["--host", "0.0.0.0", "--target", "http://web:8080", "--metrics-target", "http://api:8771"]
     ports:
       - "127.0.0.1:${PLAYDECK_MONITOR_PORT:-9071}:9071"
 volumes:
