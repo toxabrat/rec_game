@@ -94,3 +94,34 @@ if __name__ == "__main__":
     subset = set(feedback)
     repeated, _ = plus.rank([], feedback, subset, priority=lambda k: feedback[k] == "like")
     assert set(repeated) == subset and feedback[repeated[0]] == "skip"
+
+    # A local fixture exercises the optional Steam API without an account or credentials.
+    import tempfile
+    from unittest.mock import patch
+    from werkzeug.test import Client
+    from backend import storage
+    from server import Application
+
+    with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {
+        "PLAYDECK_DB": str(Path(tmp) / "library.sqlite3"), "STEAM_WEB_API_KEY": "test-key"
+    }), patch("backend.steam_library.HTTPSConnection") as https:
+        storage.initialize()
+        client = Client(Application(BanditPlus(ENGINE)))
+        assert client.get("/api/state").json["steamLookup"]
+        payload = {"steamId": "76561198000000000", "activeUser": "tester"}
+        assert client.post("/api/import", json=payload).status_code == 401
+        client.post("/api/register", json={"name":"tester", "password":"test-password"})
+        assert client.post("/api/import", json=dict(payload,steamId="http://example.org")).status_code == 400
+        assert not https.called
+        reply = https.return_value.getresponse.return_value
+        reply.status = 200
+        reply.read.return_value = b'{"response":{}}'
+        assert client.post("/api/import", json=payload).status_code == 400
+        reply.read.return_value = b'{"response":{"game_count":3,"games":[{"appid":413150},{"appid":620},{"appid":1}]}}'
+        result = client.post("/api/import", json=payload).json
+        assert result["matched"] == 2 and result["outside"] == 1
+        assert result["reactions"] == {"steam-413150":"like","steam-620":"like"}
+        assert set(result["owned"]).isdisjoint(result["feed"])
+        assert all(g["likes"]==0 for g in client.get("/api/trends").json["items"])
+        assert client.post("/api/import", json=payload).json["imported"] == 0
+        assert "test-key" not in json.dumps(result)

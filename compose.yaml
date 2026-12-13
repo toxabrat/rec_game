@@ -5,6 +5,7 @@ services:
       target: api
     restart: unless-stopped
     environment:
+      STEAM_WEB_API_KEY: "${STEAM_WEB_API_KEY:-}"
       PLAYDECK_SECURE_COOKIE: "${PLAYDECK_SECURE_COOKIE:-0}"
     volumes:
       - profiles:/app/var

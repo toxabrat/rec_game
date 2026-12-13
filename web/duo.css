@@ -338,3 +338,5 @@ body[data-page=feed] main {padding-bottom:0}
 @media (max-width:740px){
   .collection-tools {width:100%;margin-bottom:3px;gap:14px;order:-1}
 }
+#import-form small {color:#b4b4bc;font-size:13px;line-height:1.45}
+#import-form .helper-link {margin:0;text-align:left}

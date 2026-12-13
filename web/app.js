@@ -115,6 +115,7 @@ function menuItems(){
   return `${accounts}
     <button data-act="auth" data-value="login">${icon(state.user?'plus':'user',18)}${state.user?'Добавить аккаунт':'Войти в профиль'}</button>
     ${!state.user?'<button data-act="auth" data-value="register">'+icon('plus',18)+'Создать аккаунт</button>':''}
+    ${state.catalog[0].store==='steam' && state.configured?`<button data-act="import">${icon('steam',18)}Импорт из Steam</button>`:''}
     ${state.configured?`<button data-act="edit-genres">${icon('layers',18)}Любимые жанры</button>`:''}
     ${state.user?`<button data-act="logout">${icon('logout',18)}Выйти из аккаунта</button>`:''}`;
 }
@@ -345,11 +346,12 @@ function collectionResults(){
 }
 function collectionPage() {
   const groups={liked:likes(),owned:state.owned}, items=collectionItems();
+  const tabs=state.owned.length?{...collectionTabs,owned:'Из Steam'}:collectionTabs;
   const fromSteam=collectionTab==='owned';
   const importer=`<button class="btn" data-act="import">${icon('steam',17)}Импорт из Steam</button>`;
   const search=`<div class="collection-tools"><button class="collection-filter" data-act="filter-collection" aria-haspopup="dialog">${icon('settings',17)}Жанры${collectionGenres.size?` · ${collectionGenres.size}`:''}</button><label class="collection-search">${icon('search',18)}<input type="search" id="collection-search" aria-label="Поиск по коллекции" placeholder="Найти игру" value="${esc(collectionQuery)}"></label></div>`;
   return pageHead('Коллекция',fromSteam && items.length?importer:'')+
-    `<div class="page-tools"><div class="tabs" role="group" aria-label="Раздел коллекции">${Object.entries(collectionTabs).map(([key,label])=>`<button data-act="tab" data-value="${key}" aria-pressed="${collectionTab===key}">${label} <span>${groups[key].length}</span></button>`).join('')}</div>${items.length?search:''}</div>`+
+    `<div class="page-tools"><div class="tabs" role="group" aria-label="Раздел коллекции">${Object.entries(tabs).map(([key,label])=>`<button data-act="tab" data-value="${key}" aria-pressed="${collectionTab===key}">${label} <span>${groups[key].length}</span></button>`).join('')}</div>${items.length?search:''}</div>`+
     (items.length?`<div id="collection-results">${collectionResults()}</div>`:
     `<div class="empty">${icon(fromSteam?'steam':'heart',32)}<h2>${fromSteam?'Библиотека Steam пока пуста':'Здесь будут твои игры'}</h2><p>${fromSteam?'Добавь игры по Steam App ID или ссылкам на магазин.':'Нажми «Интересно» в подборе. Мы разложим игры по жанрам.'}</p>${fromSteam?importer:'<a class="btn primary" href="#feed">Перейти к подбору</a>'}</div>`);
 }
@@ -419,9 +421,17 @@ function resetDialog(){
 }
 
 function importDialog() {
-  showDialog(`<div class="modal-pad">${modalHeader('Импорт из Steam')}<p class="modal-copy">Вставь ссылки на игры или их App ID. Совпадения из каталога появятся в коллекции и будут учтены в рекомендациях.</p>
-    <form id="import-form" class="modal-form"><label>Ссылки или App ID<textarea name="ids" required maxlength="40000" placeholder="1145360, 367520&#10;https://store.steampowered.com/app/413150/"></textarea></label>
-    <button type="button" class="helper-link" data-act="example">Подставить пример</button><p class="form-error" role="alert"></p><div class="result" role="status"></div><button class="btn primary">${icon('import',16)}Импортировать</button></form></div>`);
+  const lookup=state.steamLookup && state.user;
+  showDialog(`<div class="modal-pad">${modalHeader('Импорт из Steam')}
+    <p class="modal-copy">Совпадения попадут в «Интересные» и повлияют на подбор. Твои прошлые ответы сохранятся.</p>
+    <form id="import-form" class="modal-form">
+      <a class="helper-link" href="https://store.steampowered.com/dynamicstore/userdata/" target="_blank" rel="noopener noreferrer">Открыть мои данные в Steam ↗</a>
+      <label>${lookup?'Свой SteamID64 для открытой библиотеки или список игр':'Войди в Steam и вставь список с открывшейся страницы'}
+      <textarea name="ids" required maxlength="2000000" placeholder="${lookup?'SteamID64, ':''}JSON, App ID или ссылки на игры"></textarea></label>
+      <small>Из JSON отправим только номера игр из каталога. Пароль Steam не нужен.</small>
+      <p class="form-error" role="alert"></p><div class="result" role="status"></div>
+      <button class="btn primary">${icon('import',16)}Импортировать</button>
+    </form></div>`);
 }
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 function moveOut(face,like,offset) {
@@ -502,8 +512,26 @@ async function reaction(kind,id,lane,offset=0){
   }
 }
 function parseSteam(text) {
+  text=text.trim();
+  if(text.startsWith('{') || text.startsWith('[')){
+    let apps;
+    try {
+      const obj=JSON.parse(text);
+      apps=Array.isArray(obj)?obj:obj.rgOwnedApps ?? obj.response?.games;
+    } catch {}
+    if(!Array.isArray(apps)) throw new Error('Вставь JSON целиком или перечисли App ID игр.');
+    if(!apps.length) throw new Error('Список пуст. Проверь вход в Steam в этом браузере.');
+    const ids=[...new Set(apps.map(app=>String(app?.appid ?? app)).filter(app=>games['steam-'+app]))];
+    if(!ids.length) throw new Error('Совпадений с каталогом нет.');
+    return {ids};
+  }
+  if(/^(?:https:\/\/steamcommunity\.com\/profiles\/)?7656\d{13}\/?$/.test(text)){
+    if(!state.steamLookup) throw new Error('Импорт по SteamID не настроен. Вставь JSON из Steam.');
+    if(!state.user) throw new Error('Для импорта по SteamID войди в аккаунт Playdeck.');
+    return {steamId:text};
+  }
   const tokens=text.trim().split(/[\s,;]+/).filter(Boolean);
-  return tokens.map(token=>{
+  const ids=tokens.map(token=>{
     if(/^\d{1,12}$/.test(token)) return token;
     try {
       const url=new URL(token);
@@ -512,6 +540,7 @@ function parseSteam(text) {
     } catch {}
     throw new Error('Введи Steam App ID или ссылку на игру в магазине Steam.');
   });
+  return {ids};
 }
 function filterGenres(input) {
   const normalize=s=>s.trim().toLowerCase().replaceAll('ё','е');
@@ -601,7 +630,6 @@ async function act(button) {
     case 'switch': await openAccount('switch',{name:value});break;
     case 'close': dismiss();break;
     case 'import': importDialog();break;
-    case 'example': $('#import-form textarea').value='1145360, 367520, 413150';break;
     case 'logout': await openAccount('logout',{});break;
     case 'retry': location.reload();break;
   }
@@ -626,10 +654,16 @@ document.addEventListener('submit',event=>{
     if(form.id==='auth-form') {
       await openAccount(form.dataset.mode,Object.fromEntries(data));
     } else {
-      const ids=parseSteam(data.get('ids'));
-      const res=await change('import',{ids});
+      const payload=parseSteam(data.get('ids'));
+      const submit=form.querySelector('button[type=submit],button.primary');
+      submit.disabled=true;
+      let res;
+      try {res=await change('import',payload);}
+      finally {submit.disabled=false;}
+      form.reset();
       const box=form.querySelector('.result');
-      box.textContent=`Добавлено: ${res.imported}. Уже в библиотеке: ${res.matched-res.imported}. Вне каталога: ${res.unmatched}.`;
+      box.textContent=`Добавлено игр — ${res.imported}. Уже в библиотеке — ${res.matched-res.imported}.`+
+        (res.outside || res.unmatched?` Вне каталога — ${res.outside || res.unmatched}.`:'');
       if(res.matched) {
         const link=document.createElement('a');
         link.className='helper-link';

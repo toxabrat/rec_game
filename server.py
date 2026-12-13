@@ -31,7 +31,7 @@ from werkzeug.exceptions import HTTPException
 from werkzeug.utils import send_file
 from werkzeug.wrappers import Request, Response
 
-from backend import storage
+from backend import steam_library, storage
 from backend.telemetry import LiveStats, rank_times
 from backend.bandit.inputs import STEAM
 from backend.bandit.runtime import BETA
@@ -184,6 +184,22 @@ class Application:
         token = req.cookies.get(self.cookie_name, "")
         fresh = None
         result = {}
+        if STEAM and route == "import" and "steamId" in body:
+            # Authorize before contacting Steam, then recheck after I/O outside the write lock.
+            with closing(storage.readonly()) as db:
+                row = db.execute("""SELECT p.name FROM sessions s JOIN profiles p ON p.id=s.profile
+                                   WHERE s.token=?""", (token,)).fetchone()
+            if not row or not row[0] or row[0] != body.get("activeUser"):
+                raise ApiError("Войди в профиль Playdeck.", 401)
+            try:
+                apps = steam_library.owned_apps(body["steamId"])
+            except steam_library.LibraryError as error:
+                raise ApiError(str(error)) from None
+            matched = [app for app in apps if "steam-"+app in BY_ID]
+            if not matched:
+                raise ApiError("В библиотеке нет игр из каталога Playdeck.")
+            body = {**body, "ids": matched}
+            result["outside"] = len(apps) - len(matched)
         with closing(storage.connect()) as db, db:
             read = route in ("state", "history", "card")
             db.execute("BEGIN" if read else "BEGIN IMMEDIATE")
@@ -209,7 +225,7 @@ class Application:
                                      ORDER BY id DESC LIMIT 100""", (profile,))
                 return self.json({"events": [dict(row) for row in rows]})
             elif route not in ("state", "card"):
-                result = self.mutate(db, "react" if route == "swipe" else route, profile, body)
+                result.update(self.mutate(db, "react" if route == "swipe" else route, profile, body))
                 if route in ("event", "prompt"):
                     return self.json({"ok": True})
 
@@ -230,6 +246,7 @@ class Application:
             data.update(result)
             if route == "state":
                 data["supportsSwipe"] = True
+            data["steamLookup"] = STEAM and steam_library.enabled()
         if route == "swipe" or req.headers.get("X-Playdeck-Compact") == "1":
             data.pop("catalog", None)
         return self.json(data, token=fresh)
@@ -376,13 +393,18 @@ class Application:
             if not isinstance(ids,list) or not 1<=len(ids)<=2000 or any(not isinstance(i,str) or not re.fullmatch(r"\d{1,12}", i) for i in ids):
                 raise ApiError("Укажи от 1 до 2000 Steam App ID.")
             added = known = 0
-            for ident in set(ids):
+            for ident in dict.fromkeys(ids):
                 key = "steam-"+ident
                 if key in BY_ID:
                     known += 1
                     if db.execute("INSERT OR IGNORE INTO owned VALUES(?,?)",(profile,key)).rowcount:
                         added += 1
+                        # Imported games seed the model but never vote in public trends.
+                        db.execute("""INSERT OR IGNORE INTO reactions(profile,game,kind,lane)
+                                   VALUES(?,?,'like','import')""", (profile,key))
                         storage.event(db,profile,"import",key)
+            if added:
+                db.execute("UPDATE profiles SET current_game=NULL WHERE id=?", (profile,))
             return {"imported":added,"matched":known,"unmatched":len(set(ids))-known}
         elif route == "prompt":
             if db.execute("UPDATE profiles SET prompt_seen=1 WHERE id=? AND prompt_seen=0",(profile,)).rowcount:
