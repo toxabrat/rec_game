@@ -21,6 +21,10 @@ class FusionTest(unittest.TestCase):
 if __name__ == "__main__":
     sys.path.insert(0, str(ROOT))
     from contextlib import closing
+    from dataclasses import replace
+    from werkzeug.test import Client
+    from server import Application
+    from backend.bandit.fusion import production_model
     import numpy as np
     from backend import storage
     from backend.bandit import game_bandit_late_fusion as lf
@@ -43,11 +47,40 @@ if __name__ == "__main__":
     assert all(m.valid.all() for m in raw.modalities)
     assert all(m.name != "visual" for m in off.modalities)
     assert not any(name in sys.modules for name in ("torch", "transformers", "sentence_transformers"))
+    # The default application and the offline evaluation must use the SAME model.
+    live = Application()
+    client = Client(live)
+    current = production_model(ENGINE)
+    meta = client.get("/api/model").json
+    assert meta == current.info()
+    assert meta["method"] == "bandit_plus" and meta["images"] == raw.frames
+    assert meta["catalog"] == ("steam" if STEAM else "yandex")
+    assert meta["tuning"]["tags"] > 0 and meta["tuning"]["variety"] > 0
+    assert meta["fusion_share"] * meta["weights"]["visual"] == .2
+    assert (current.popular.any() if STEAM else not current.popular.any())
+    text_only = production_model(ENGINE, weights=replace(BLEND, visual=0))
+    assert not np.allclose(text_only.sim, current.sim)
+    assert current.rank([], {}, set(ENGINE.ids))[0] == ENGINE.ids
+    visual_changes = False
+    click_changes = False
     changed = False
     for _, genres, events, pool, _ in evaluation(STEAM):
         reactions = dict(reversed(events))
         recent = list(reactions)[:2]
         n = len(reactions)
+        kwargs = dict(recent=recent, answered=n)
+        actual = live.adaptive.rank(genres, reactions, pool, **kwargs)[0]
+        assert actual == current.rank(genres, reactions, pool, **kwargs)[0]
+        assert len(actual) == len(pool) and set(actual) == pool
+        visual_changes |= actual[:5] != text_only.rank(genres, reactions, pool, **kwargs)[0][:5]
+        skipped = next(k for k, action in reactions.items() if action == "skip")
+        assert actual == current.rank(genres, reactions, pool, click_weights={skipped:.12}, **kwargs)[0]
+        clicks = {skipped: .08}
+        by_click = current.rank([], {}, pool, click_weights=clicks)[0]
+        click_changes |= by_click[:5] != text_only.rank([], {}, pool, click_weights=clicks)[0][:5]
+        # A click alone should be ranked by the same combined similarity as the feed.
+        affinity = np.maximum(0, current.sim[:, ENGINE.index[skipped]])
+        assert by_click == [ENGINE.ids[j] for j in np.argsort(-affinity, kind="stable") if ENGINE.ids[j] in pool]
         expected = [ENGINE.ids[i] for i in raw.profile(genres, reactions).ranking() if ENGINE.ids[i] in pool]
         assert expected == raw.rank(genres, reactions, pool)[0]
         changed |= expected != off.rank(genres, reactions, pool)[0]
@@ -56,8 +89,8 @@ if __name__ == "__main__":
         assert len(result) == len(set(result)) and set(result) == pool
         assert all(a + 1e-10 >= b for a,b in zip(hybrid.diversity(result[:5]), hybrid.diversity(base[:5])))
         assert hybrid.rank(genres, reactions, pool, current=result[-1])[0][0] == result[-1]
-    assert changed
-    for model in (raw,hybrid):
+    assert changed and visual_changes and click_changes
+    for model in (raw, hybrid, current):
         assert model.rank([], {}, set())[0] == []
         assert model.rank([], {}, set(ENGINE.ids))[0] == ENGINE.ids
         assert set(model.rank([], {ENGINE.ids[0]: "like"}, set(ENGINE.ids))[0]) == set(ENGINE.ids)

@@ -34,6 +34,7 @@ from werkzeug.wrappers import Request, Response
 from backend import steam_library, storage
 from backend.telemetry import LiveStats, rank_times
 from backend.bandit.inputs import STEAM
+from backend.bandit.fusion import production_model
 from backend.bandit.runtime import BETA
 from backend.catalog import BY_ID, ENGINE, GENRES, trends
 
@@ -62,11 +63,14 @@ def credentials(body):
     return name.strip(), password
 
 
+_DEFAULT_RANKER = object()
+
+
 class Application:
     """One WSGI application per catalog. No per-request state on this object."""
 
-    def __init__(self, adaptive=None, cookie_name=SESSION_COOKIE, *, secure=False, metrics=False):
-        self.adaptive = adaptive
+    def __init__(self, adaptive=_DEFAULT_RANKER, cookie_name=SESSION_COOKIE, *, secure=False, metrics=False):
+        self.adaptive = production_model(ENGINE) if adaptive is _DEFAULT_RANKER else adaptive
         self.cookie_name = cookie_name
         self.secure = secure
         self.started = perf_counter()
@@ -456,26 +460,26 @@ def main():
                         help="HTTPS deployments only")
     parser.add_argument("--metrics", action="store_true", help="Internal metrics at /metrics and /metrics/live")
     parser.add_argument("--steam", action="store_true", help="200 Steam games in English")
-    parser.add_argument("--ranker", choices=("game_bandit", "adaptive", "bandit_plus", "fusion"), default="game_bandit")
+    parser.add_argument("--ranker", choices=("game_bandit", "adaptive", "bandit_plus", "fusion"), default="bandit_plus",
+                        help="Default bandit_plus combines Game Bandit, tags, BGE and SigLIP 2")
     parser.add_argument("--fusion-share", type=float, help="Fusion share in [0,1], default .40")
     for channel in ("text", "genre", "visual"):
         parser.add_argument(f"--{channel}-weight", type=float, help=f"Relative {channel} weight in fusion")
     parser.add_argument("--first-shot", action="store_true", help="Use one frame per game in fusion")
     parser.add_argument("--beta", type=float, default=BETA, choices=[BETA],
-                        help="Playdeck Duo uses game_bandit with exploration disabled")
+                        help="Disable the kernel uncertainty bonus. Diversity reranking is independent.")
     parser.add_argument("--open", action="store_true", help="Open the app in the default browser")
     args = parser.parse_args()
     if not 1 <= args.threads <= 64:
         parser.error("--threads must be between 1 and 64")
-    app = Application(secure=args.secure_cookie, metrics=args.metrics)
     preview = args.ranker == "adaptive"
     plus = args.ranker == "bandit_plus"
     fusion = args.ranker == "fusion"
     weights = (args.text_weight, args.genre_weight, args.visual_weight)
     if not fusion and (args.first_shot or args.fusion_share is not None or any(w is not None for w in weights)):
         parser.error("Fusion parameters require --ranker fusion")
-    if plus and not STEAM:
-        parser.error("bandit_plus requires --steam")
+    app = Application(adaptive=production_model(ENGINE) if plus else None,
+                      secure=args.secure_cookie, metrics=args.metrics)
     if args.port is None:
         if fusion:
             args.port = 8773 if STEAM else 8772
@@ -489,9 +493,6 @@ def main():
         app.cookie_name = os.environ.get("PLAYDECK_COOKIE", "pd_duo_adaptive")
         if not STEAM:
             os.environ.setdefault("PLAYDECK_DB", str(storage.DEFAULT_DB.with_name("adaptive.sqlite3")))
-    if plus:
-        from backend.bandit.plus import BanditPlus
-        app.adaptive = BanditPlus(ENGINE)
     if fusion:
         from backend.bandit.fusion import BLEND, SHARE, Weights, FusionDeck
         share = SHARE if args.fusion_share is None else args.fusion_share
@@ -524,9 +525,9 @@ def main():
     url = f"http://{args.host}:{server.effective_port}"
     if preview:
         print(f"adaptive · {app.adaptive.encoder} · centroid / multi-max / multi-turns")
-    elif fusion:
+    elif plus or fusion:
         info = app.adaptive.info()
-        print(f"Fusion · {info['catalog']} · {info['encoder']} + {info['visual_encoder']} · "
+        print(f"{info['method']} · {info['catalog']} · {info['encoder']} + {info['visual_encoder']} · "
               f"share={info['fusion_share']} · beta={args.beta}")
     else:
         print(f"{args.ranker} · {ENGINE.info()['encoder']} · beta={args.beta}")

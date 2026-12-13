@@ -6,7 +6,7 @@ import numpy as np
 from . import game_bandit_late_fusion as lf
 from .build_fusion import stamp, TEXT_REV, IMAGE_REV
 from .inputs import HERE, STEAM, model_games
-from .plus import BanditPlus
+from .plus import BanditPlus, Tuning
 from .runtime import PARAMETERS
 from ..games import GAMES, SOURCES
 
@@ -23,7 +23,7 @@ class Weights:
             raise ValueError("Set finite nonnegative weights with at least one positive channel")
 
 
-# Chosen on the two development sets in experiments.compare_fusion.
+# Reuse the weights from the earlier rank-blending experiment for score blending.
 BLEND = Weights(.35, .15, .50)
 SHARE = .40
 
@@ -36,21 +36,24 @@ def features(path=None, first=False):
             raise ValueError("Stale fusion cache. Run python -m backend.bandit.build_fusion")
         text = data["text"].astype(float)
         visual = data["first" if first else "visual"].astype(float)
-        frames = int(data["counts"].sum())
+        counts = data["counts"]
+        if counts.shape != (len(games),) or (counts <= 0).any():
+            raise ValueError("Missing fusion images")
+        frames = int(counts.sum())
     for matrix, dim in ((text, 384), (visual, 768)):
-        if matrix.shape != (len(games), dim) or not np.isfinite(matrix).all():
+        if (matrix.shape != (len(games), dim) or not np.isfinite(matrix).all()
+                or not np.all(np.linalg.norm(matrix, axis=1) > 0)):
             raise ValueError("Invalid fusion features")
     return text, visual, frames
 
 
-class FusionDeck:
-    """share=1 uses the participant's scores directly. Smaller shares blend ranked lists."""
+class LateFusion:
+    """Shared BGE, genre and SigLIP 2 channels from the supplied model."""
 
     def __init__(self, engine, weights=Weights(), share=1., *, first=False):
         if not 0 <= share <= 1:
             raise ValueError("Fusion share must be between 0 and 1")
         self.engine, self.weights, self.share = engine, weights, share
-        self.plus = BanditPlus(engine) if STEAM else None
         text, visual, frames = features(first=first)
         self.frames = len(visual) if first else frames
         self.first = first
@@ -60,15 +63,19 @@ class FusionDeck:
                                          ("genre", engine.G, weights.genre),
                                          ("visual", visual, weights.visual)) if weight > 0
         ]
-        self.genres = {g["id"]: g["genre"] for g in GAMES}
-        self.tags = {g["id"]: set(g["tags"]) for g in GAMES}
 
-    def info(self):
-        return {**self.engine.info(), "method": "fusion", "catalog": "steam" if STEAM else "yandex",
-                "encoder": lf.MODEL, "revision": TEXT_REV, "visual_revision": IMAGE_REV,
-                "visual_encoder": lf.VISUAL_MODEL, "images": self.frames,
-                "weights": {m.name: m.weight for m in self.modalities}, "fusion_share": self.share,
-                "base_method": "bandit_plus" if self.plus else "game_bandit"}
+    def metadata(self):
+        return {"catalog": "steam" if STEAM else "yandex",
+                "fusion_encoder": lf.MODEL, "fusion_revision": TEXT_REV,
+                "visual_encoder": lf.VISUAL_MODEL, "visual_revision": IMAGE_REV,
+                "images": self.frames, "weights": {m.name: m.weight for m in self.modalities},
+                "fusion_share": self.share}
+
+    def similarity(self):
+        return sum(m.weight * m.S for m in self.modalities) / sum(m.weight for m in self.modalities)
+
+    def blend(self, base, extra):
+        return (1 - self.share) * base + self.share * extra
 
     def profile(self, genres, reactions):
         e = self.engine
@@ -81,12 +88,34 @@ class FusionDeck:
                 rec.feedback(e.index[key], action == "like")
         return rec
 
-    def late(self, genres, reactions, allowed):
+    def scores(self, genres, reactions):
         rec = self.profile(genres, reactions)
         _, pos, neg, _ = rec.scores()
-        # The app can start another round once all cards have been answered.
-        # Reconstruct pre-mask scores so those cards can be ranked on that round.
-        order = np.argsort(-(pos - rec.gamma * neg), kind="stable")
+        # The app can start another round. Only the serving layer masks seen games.
+        return pos - rec.gamma * neg
+
+
+def production_model(engine, *, weights=BLEND):
+    """One score-level blend for both catalogs. No rank fallback can drop vision."""
+    return BanditPlus(engine, Tuning(discovery_gap=.15), fusion=LateFusion(engine, weights, SHARE))
+
+
+class FusionDeck(LateFusion):
+    """Original reciprocal-rank experiment, retained for reproducible comparisons."""
+
+    def __init__(self, engine, weights=Weights(), share=1., *, first=False):
+        super().__init__(engine, weights, share, first=first)
+        self.plus = BanditPlus(engine) if STEAM else None
+        self.genres = {g["id"]: g["genre"] for g in GAMES}
+        self.tags = {g["id"]: set(g["tags"]) for g in GAMES}
+
+    def info(self):
+        return {**self.engine.info(), **self.metadata(), "method": "fusion",
+                "encoder": lf.MODEL, "revision": TEXT_REV,
+                "base_method": "bandit_plus" if self.plus else "game_bandit"}
+
+    def late(self, genres, reactions, allowed):
+        order = np.argsort(-self.scores(genres, reactions), kind="stable")
         return [self.engine.ids[i] for i in order if self.engine.ids[i] in allowed]
 
     def original(self, genres, reactions, allowed, recent, answered, click_weights=None):

@@ -1,11 +1,12 @@
-"""Steam reranking on top of the original Game Bandit (beta stays zero)."""
+"""Shared feedback, exploration and reranking for either catalog."""
 from dataclasses import asdict, dataclass
+from typing import Optional
 
 import numpy as np
 
 from ..games import GAMES
 from .game_bandit import log_mean_exp
-from .runtime import click_bonus
+from . import runtime
 
 
 @dataclass(frozen=True)
@@ -18,10 +19,11 @@ class Tuning:
     after_skips: int = 2
     on_likes: bool = True
     reach: float = .65
+    discovery_gap: Optional[float] = None
 
 
 def tag_similarity(games):
-    """Cosine on ordered English Steam tags. Common tags carry less weight."""
+    """Cosine on ordered catalog tags. Common tags carry less weight."""
     vocab = {t: j for j, t in enumerate(sorted({t for g in games for t in g["tags"]}))}
     matrix = np.zeros((len(games), len(vocab)))
     for i, game in enumerate(games):
@@ -33,18 +35,20 @@ def tag_similarity(games):
 
 
 class BanditPlus:
-    def __init__(self, engine, tuning=Tuning()):
-        if engine.info().get("catalog") != "steam":
-            raise ValueError("Bandit+ requires Playdeck's Steam catalog")
-        self.engine, self.tuning = engine, tuning
+    def __init__(self, engine, tuning=Tuning(), *, fusion=None):
+        self.engine, self.tuning, self.fusion = engine, tuning, fusion
         self.tags = tag_similarity(GAMES)
         self.sim = .55 * engine.S + .45 * self.tags
-        # Review volume is a fallback for discovery, never a proxy for a user's likes.
-        volume = np.log1p([g["review_count"] for g in GAMES])
+        if fusion:
+            # Use the same content channels for recency, clicks and exploration.
+            self.sim = fusion.blend(self.sim, fusion.similarity())
+        # No proxy from synthetic trends when real review counts are unavailable.
+        volume = np.log1p([g.get("review_count", 0) for g in GAMES])
         self.popular = (volume - volume.min()) / max(np.ptp(volume), 1e-12)
 
     def info(self):
-        return {**self.engine.info(), "method": "bandit_plus", "tuning": asdict(self.tuning)}
+        return {**self.engine.info(), "method": "bandit_plus", "tuning": asdict(self.tuning),
+                **(self.fusion.metadata() if self.fusion else {})}
 
     def rank(self, genres, reactions, allowed, *, current=None, priority=None, recent=(), answered=0, click_weights=None):
         e, cfg = self.engine, self.tuning
@@ -66,10 +70,12 @@ class BanditPlus:
             score -= (1 - 1 / (1 + .12 * len(skips))) * rec.base
         if skips and cfg.tags:
             score -= cfg.tags * .45 * log_mean_exp(self.tags[:, skips], rec.tau)
+        if self.fusion and (likes or skips):
+            score = self.fusion.blend(score, self.fusion.scores(genres, reactions))
         if tail and cfg.variety:
             score -= cfg.variety * self.sim[:, tail].max(axis=1)
 
-        score += click_bonus(self.sim, e.index, reactions, click_weights)
+        score += runtime.click_bonus(self.sim, e.index, reactions, click_weights)
         ranked = [e.ids[i] for i in np.argsort(-score, kind="stable") if e.ids[i] in allowed]
         explore = cfg.period and (answered + 1) % cfg.period == 0
         if cfg.after_skips and history:
@@ -81,9 +87,12 @@ class BanditPlus:
             explore = explore or (streak > 0 and streak % cfg.after_skips == 0)
         fresh_like = likes and history[0] == likes[0]
         explore_after_like = cfg.on_likes and (not genres or (history and rec.base[history[0]] > 0))
-        if explore and history and (not fresh_like or explore_after_like):
+        if ranked and explore and history and (not fresh_like or explore_after_like):
             # Only replace one suggestion. Keep the rest of the personal ranking intact.
-            candidates = [e.index[k] for k in ranked if k not in reactions and rec.base[e.index[k]] == 0]
+            # Avoid displacing a strong match with an unrelated game solely by schedule.
+            floor = -np.inf if cfg.discovery_gap is None else score[e.index[ranked[0]]] - cfg.discovery_gap
+            candidates = [e.index[k] for k in ranked if k not in reactions
+                          and rec.base[e.index[k]] == 0 and score[e.index[k]] >= floor]
             if candidates:
                 distance = self.sim[:, history[:12]].max(axis=1)
                 novelty = .35 * score + .25 * self.popular - cfg.reach * distance
@@ -95,4 +104,16 @@ class BanditPlus:
         if current in ranked:
             ranked.remove(current)
             ranked.insert(0, current)
-        return ranked, self.info()
+        info = self.info()
+        if self.fusion and ranked:
+            top = e.index[ranked[0]]
+            others = [j for j in likes if j != top]
+            if others:
+                nearest = max(others, key=self.sim[top].__getitem__)
+                info["reason"] = (f"Из понравившихся игр ближе всего {e.titles[e.ids[nearest]]} "
+                                  "по описанию, жанрам, тегам и изображениям.")
+            elif click_weights and not skips and not genres:
+                info["reason"] = "Учтены переходы к играм."
+            else:
+                info["reason"] = e.reason(ranked[0], genres, reactions)
+        return ranked, info

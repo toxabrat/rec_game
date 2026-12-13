@@ -112,6 +112,7 @@ class ProfilesTest(unittest.TestCase):
         self.assertEqual(self.call("switch", {"name":"Demo2"})["accounts"], ["Demo2","Demo1","Demo3"])
 
     def test_personal_feed_matches_supplied_recommender(self):
+        self.server.set_app(Application(adaptive=None))  # Explicit --ranker game_bandit reference.
         info = self.call("model")
         self.assertEqual(info["encoder"], "GulkoA/gamespace.2")
         self.assertEqual(info["method"], "game_bandit")
@@ -258,8 +259,8 @@ class ProfilesTest(unittest.TestCase):
         self.call("react", {"game":first,"kind":"like"})
         state = self.call("card", {})
         info = state["recommendation"]
-        self.assertEqual(state["current"], "yandex-312160")
-        self.assertEqual(state["baselinePosition"], 1)
+        self.assertEqual(state["current"], "yandex-400255")
+        self.assertEqual(state["baselinePosition"], 2)
         self.assertEqual(info["personalTop"][0],state["current"])
         self.assertIn("Cute Tiles: Puzzle",info["reason"])
         self.assertNotIn(first,info["fixedTop"])

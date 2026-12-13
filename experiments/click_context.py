@@ -168,7 +168,6 @@ def aggregate(rows):
 def evaluate(steam, dev):
     from backend.catalog import ENGINE, BY_ID
     from backend.bandit import plus, runtime
-    module = plus if steam else runtime
     model = plus.BanditPlus(ENGINE) if steam else ENGINE
     features = affinities(model.sim if steam else ENGINE.S)
     cases = list(scenarios(steam, dev, ENGINE, BY_ID))
@@ -179,7 +178,7 @@ def evaluate(steam, dev):
     for policy in policies:
         rows = []
         fn = partial(bonus, features=features, policy=policy)
-        with patch.object(module, "click_bonus", fn):
+        with patch.object(runtime, "click_bonus", fn):
             for i,(name, genres, history, truth, pool) in enumerate(cases):
                 assert truth and truth <= pool and len(pool) >= 5 and pool.isdisjoint(history)
                 cache = {}
