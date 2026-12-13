@@ -98,7 +98,7 @@ async function finishChoice() {
   }
 }
 function genreLine(g,lane) {
-  const matches=lane==='feed' && state.strictGenres ? g.genres.filter(t=>state.preferences.includes(t)) : [];
+  const matches=lane==='feed' ? g.genres.filter(t=>state.preferences.includes(t)) : [];
   const labels=g.store==='steam'?[...new Set([...matches,g.genre,...g.store_genres])].slice(0,3):g.genres;
   return `<span class="game-genres">${labels.map(label=>`<span>${esc(label)}</span>`).join('')}</span>`;
 }

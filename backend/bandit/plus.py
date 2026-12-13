@@ -4,7 +4,7 @@ from typing import Optional
 
 import numpy as np
 
-from ..games import GAMES
+from ..games import BY_ID, GAMES
 from .game_bandit import log_mean_exp
 from . import runtime
 
@@ -34,6 +34,32 @@ def tag_similarity(games):
     return matrix @ matrix.T
 
 
+def alternate_genre(ranked, genres, reactions, recent, window):
+    """Offer a different selected primary genre after consecutive feed skips."""
+    if len(genres) < 2 or not window or len(recent) < window:
+        return None
+    skipped = recent[:window]
+    if any(reactions.get(k) != "skip" for k in skipped):
+        return None
+    offered = {BY_ID[k]["genre"] for k in skipped if k in BY_ID}
+    missing = set(genres) - offered
+    if not missing:
+        return None
+
+    # A hybrid game can match both filters without changing the feel of the
+    # feed. Prefer a distinct title, preserving model order within each group.
+    fallback = None
+    for key in ranked:
+        game = BY_ID.get(key)
+        if not game or game["genre"] not in missing or reactions.get(key) == "like":
+            continue
+        if offered.isdisjoint(game["genres"]):
+            return key
+        if fallback is None:
+            fallback = key
+    return fallback
+
+
 class BanditPlus:
     def __init__(self, engine, tuning=Tuning(), *, fusion=None):
         self.engine, self.tuning, self.fusion = engine, tuning, fusion
@@ -50,14 +76,17 @@ class BanditPlus:
         return {**self.engine.info(), "method": "bandit_plus", "tuning": asdict(self.tuning),
                 **(self.fusion.metadata() if self.fusion else {})}
 
-    def rank(self, genres, reactions, allowed, *, current=None, priority=None, recent=(), answered=0, click_weights=None):
+    def rank(self, genres, reactions, allowed, *, current=None, priority=None, recent=None, answered=0, click_weights=None):
         e, cfg = self.engine, self.tuning
         rec = e.profile(genres, reactions)
         _, pos, neg, _ = rec.scores()
         likes, skips = rec.liked, rec.disliked
         history = [e.index[k] for k, v in reactions.items() if k in e.index and v in ("like", "skip")]
         # In storage both the reaction dict and the feed history are newest first.
-        tail = [e.index[k] for k in recent if k in e.index] or history[:2]
+        # An explicit empty list means no feed answers, even with reactions in Trends.
+        if recent is None:
+            recent = [e.ids[i] for i in history[:max(2, cfg.after_skips)]]
+        tail = [e.index[k] for k in recent if k in e.index][:2] or history[:2]
         score = pos - rec.gamma * neg
         if likes:
             score += cfg.prior * rec.base / (1 + .2 * len(likes))
@@ -87,7 +116,11 @@ class BanditPlus:
             explore = explore or (streak > 0 and streak % cfg.after_skips == 0)
         fresh_like = likes and history[0] == likes[0]
         explore_after_like = cfg.on_likes and (not genres or (history and rec.base[history[0]] > 0))
-        if ranked and explore and history and (not fresh_like or explore_after_like):
+        alternate = alternate_genre(ranked, genres, reactions, recent, cfg.after_skips)
+        if alternate is not None:
+            ranked.remove(alternate)
+            ranked.insert(0, alternate)
+        elif ranked and explore and history and (not fresh_like or explore_after_like):
             # Only replace one suggestion. Keep the rest of the personal ranking intact.
             # Avoid displacing a strong match with an unrelated game solely by schedule.
             floor = -np.inf if cfg.discovery_gap is None else score[e.index[ranked[0]]] - cfg.discovery_gap
@@ -108,7 +141,9 @@ class BanditPlus:
         if self.fusion and ranked:
             top = e.index[ranked[0]]
             others = [j for j in likes if j != top]
-            if others:
+            if ranked[0] == alternate:
+                info["reason"] = f"После пропусков показываем другой выбранный жанр — {BY_ID[alternate]['genre']}."
+            elif others:
                 nearest = max(others, key=self.sim[top].__getitem__)
                 info["reason"] = (f"Из понравившихся игр ближе всего {e.titles[e.ids[nearest]]} "
                                   "по описанию, жанрам, тегам и изображениям.")

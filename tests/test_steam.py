@@ -1,4 +1,5 @@
 """Run in a separate process to avoid mixing global catalog snapshots."""
+from itertools import combinations
 import json
 import os
 from pathlib import Path
@@ -20,7 +21,8 @@ if __name__ == "__main__":
     root = Path(__file__).resolve().parents[1]
     sys.path.insert(0, str(root))
     from backend.adaptive import AdaptiveRanker
-    from backend.bandit.plus import BanditPlus
+    from backend.bandit.fusion import production_model
+    from backend.bandit.plus import BanditPlus, alternate_genre
     from backend.catalog import BY_ID, GAMES, GENRES, ENGINE, trends
     from backend.bandit.inputs import model_games
     from backend.steam import PICKS, community_apps
@@ -98,6 +100,31 @@ if __name__ == "__main__":
     subset = set(feedback)
     repeated, _ = plus.rank([], feedback, subset, priority=lambda k: feedback[k] == "like")
     assert set(repeated) == subset and feedback[repeated[0]] == "skip"
+
+    # A shared tag alone is not a switch. Both choices should appear as
+    # primary genres early, even if the first two games are hybrids.
+    live = production_model(ENGINE)
+    for pair in combinations(GENRES, 2):
+        for strict in (False, True):
+            pool = {k for k, g in BY_ID.items() if not strict or set(pair).intersection(g["genres"])}
+            history = {}
+            for turn in range(4):
+                order, _ = live.rank(pair, history, pool, recent=list(history)[:2], answered=turn)
+                game = order[0]
+                pool.remove(game)
+                history = {game: "skip", **history}
+            assert set(pair) <= {BY_ID[k]["genre"] for k in history}, (pair, strict, history)
+
+    pair = ["Simulation", "Racing"]
+    recent = [g["id"] for g in GAMES if g["genre"] == pair[0]][:2]
+    racing = next(g["id"] for g in GAMES if g["genre"] == pair[1])
+    rejected = dict.fromkeys(recent, "skip")
+    assert alternate_genre([racing], pair, rejected, recent, 2) == racing
+    assert alternate_genre([racing], pair, rejected, recent[:1], 2) is None
+    assert alternate_genre([racing], pair, rejected, [], 2) is None  # Trends only
+    assert alternate_genre([racing], pair, {**rejected, racing: "like"}, recent, 2) is None
+    for key in recent:
+        assert alternate_genre([racing], pair, {**rejected, key: "like"}, recent, 2) is None
 
     # A local fixture exercises the optional Steam API without an account or credentials.
     import tempfile
