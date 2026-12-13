@@ -51,7 +51,7 @@ async function change(path, body) {
 async function present() {
   if(currentPage()==='feed' && state.configured && state.feed.length && !state.current) {
     accept(await request('card',{}));
-    if(state.roundStarted) notify('Новый круг');
+    if(state.roundStarted) notify('Все игры просмотрены · Новый круг');
   }
   render();
 }
@@ -174,6 +174,8 @@ function hero(lane) {
   const trend=lane==='trend', baseline=lane==='baseline';
   const id=baseline?state.catalog[baselineIndex].id:trend?state.trendGame:state.current;
   if(!id) {
+    if(!trend && state.strictGenres) return `<section class="hero empty"><h2>Нет игр в выбранных жанрах</h2>
+      <button class="btn primary" data-act="edit-genres">Выбрать жанры</button></section>`;
     return `<section class="hero empty">${icon('deck',34)}<h2>Нет доступных игр</h2>
       <p>Сохранённые игры доступны в коллекции.</p>
       <a class="btn primary" data-collection="liked" href="#collection">Открыть коллекцию</a></section>`;
@@ -271,8 +273,7 @@ function feedPage(){
     </section>`;
   if(!state.configured) return `<div class="single-feed catalog-only">${baseline}</div>`;
   const controls=`<div class="deck-tools">
-    <a class="jump-catalog" href="#baseline">${icon('deck',17)}<span>Без рекомендаций</span><span>Каталог</span></a>
-    <span class="tool-divider"></span>
+    ${state.preferences.length?`<button data-act="strict" class="strict-switch" role="switch" aria-checked="${state.strictGenres}" aria-label="Только выбранные жанры"><span aria-hidden="true"></span>Только выбранные</button>`:''}
     <button data-act="edit-genres">${icon('settings',17)}Жанры${state.preferences.length?` · ${state.preferences.length}`:''}</button>
   </div>`;
   const periods=`<div class="segmented" role="group" aria-label="Период трендов">${[['day','За сутки'],['week','За неделю']].map(([key,title])=>`<button data-act="period" data-value="${key}" aria-pressed="${state.trendPeriod===key}">${title}</button>`).join('')}</div>`;
@@ -281,12 +282,12 @@ function feedPage(){
       <header class="lane-head"><h1>Для тебя<span>.</span></h1>${rankingControl()}${controls}</header>
       ${hero('feed')}
     </section>
-    <section class="lane" data-lane="trend" aria-label="Тренды">
+    ${state.strictGenres && !state.trendGame?'':`<section class="lane" data-lane="trend" aria-label="Тренды">
       ${week.demo===false?
         '<header class="lane-head"><h2>Популярные<span>.</span></h2><span class="demo-info">По числу отзывов в Steam</span></header>':
         `<header class="lane-head"><h2>Тренды<span>.</span></h2><span class="demo-info">Рост сохранений · Демоданные</span>${periods}</header>`}
       ${hero('trend')}
-    </section>
+    </section>`}
     ${baseline}
   </div>`;
 }
@@ -475,7 +476,7 @@ async function reaction(kind,id,lane,offset=0){
     if(exit && face.isConnected) await Promise.all([exit.finished,dealUnderneath(stack,lane)]);
     if(!face.isConnected) {await present();return;}
     render();
-    if(data.roundStarted) notify(added?'Добавлено в коллекцию · Новый круг':'Новый круг');
+    if(data.roundStarted) notify(added?'Добавлено · Все игры просмотрены · Новый круг':'Все игры просмотрены · Новый круг');
     else if(added) notify('Добавлено в коллекцию');
     if(added){
       if(!reduced.matches) $('.like-count')?.animate([
@@ -545,6 +546,10 @@ async function act(button) {
     case 'details': details(id,!!button.closest('#baseline'));break;
     case 'browse': browse(Number(value));break;
     case 'edit-genres': editGenres();break;
+    case 'strict':
+      await change('preferences',{genres:state.preferences,strictGenres:!state.strictGenres});
+      $('[data-act=strict]')?.focus({preventScroll:true});
+      break;
     case 'ranking-info': rankingInfo();break;
     case 'apply-library':
       await change('preferences',{genres:[...draft]});

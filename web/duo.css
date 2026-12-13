@@ -27,7 +27,6 @@ body[data-page=feed] main {display:block;overflow-x:clip;padding:clamp(12px,2.1s
   gap:9px;min-height:40px;font-size:14px;letter-spacing:-.022em;border-radius:4px;
   padding:0;font-weight:555;border:0;background:transparent;color:inherit
 }
-.tool-divider {height:16px;width:1px;background:#ffffff26}
 .deck-tools select {padding-right:24px}
 .deck-tools option {background:#27272c;color:var(--paper)}
 .deck-tools .store-select svg {right:0}
@@ -230,15 +229,12 @@ body[data-page=genres] .nav-tools {pointer-events:auto}
 body[data-page=genres]:has(.topbar:not([hidden])) .picker {padding-top:88px}
 
 /* Read-only catalog. Its position and arrows are independent of reactions. */
-.jump-catalog {display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:14px;font-weight:555;letter-spacing:-.022em;color:#c6c6cc}
-.jump-catalog:hover {color:white}
 body[data-page=feed] main {padding-bottom:0}
 #baseline {
   display:flex;flex-direction:column;justify-content:center;min-height:100svh;
   margin-top:0;padding:clamp(35px,5svh,60px) 0;
 }
 .catalog-only #baseline {min-height:calc(100svh - var(--bar) - 25px)}
-.jump-catalog span:last-child {display:none}
 .browse-controls {display:flex;align-items:center;justify-content:center;gap:18px;margin-top:clamp(22px,3.8svh,40px)}
 .browse-controls button {height:50px;width:62px;background:#303034;display:grid;place-items:center;border-radius:99px}
 .browse-controls button:hover {color:var(--ink);background:var(--paper)}
@@ -256,9 +252,6 @@ body[data-page=feed] main {padding-bottom:0}
 }
 @media (max-width:760px){
   .quick-user:nth-of-type(n+2) {display:none}
-  .jump-catalog {font-size:12px;gap:5px}
-  .deck-tools .tool-divider {display:none}
-  .jump-catalog svg {display:none}
   .browse-controls button {height:46px;width:56px}
   .browse-controls {gap:12px}
 }
@@ -270,11 +263,8 @@ body[data-page=feed] main {padding-bottom:0}
   .topbar {gap:2.6vw}
   #nav {gap:3vw}
   .deck-tools {gap:13px}
-  .jump-catalog {font-size:12px}
 }
 @media (max-width:405px){
-  .jump-catalog span:first-of-type {display:none}
-  .jump-catalog span:last-child {display:inline}
   .topbar {gap:2vw;padding-inline:3vw}
   .topbar:has(.quick-user) .brand {font-size:18px}
   .topbar:has(.quick-user) .nav-link {font-size:12px}
@@ -322,4 +312,16 @@ body[data-page=feed] main {padding-bottom:0}
 @media(max-width:450px) {
   .steam-catalog .hero-links {gap:14px}
   .steam-catalog .hero-links .play-link {padding:0 13px;gap:7px}
+}
+
+.strict-switch>span {display:block;width:31px;height:18px;border-radius:20px;padding:3px;background:#46464c}
+.strict-switch>span::after {content:"";display:block;width:12px;height:12px;border-radius:50%;background:var(--paper)}
+.strict-switch[aria-checked=true]>span {background:var(--sun)}
+.strict-switch[aria-checked=true]>span::after {transform:translateX(13px);background:#19191c}
+@media (max-width:780px){
+  .lane-head:has(.strict-switch){flex-wrap:wrap}
+  .lane-head:has(.strict-switch) .demo-info{display:none}
+}
+@media (max-width:510px){
+  .deck-tools:has(.strict-switch){justify-content:space-between;flex-basis:100%}
 }

@@ -298,16 +298,18 @@ class Application:
             if not isinstance(genres, list) or len(genres)>len(GENRES) or any(g not in GENRES for g in genres):
                 raise ApiError("Выбери жанры из списка.")
             genres = list(dict.fromkeys(genres))
-            user = db.execute("SELECT genres,browser_only FROM profiles WHERE id=?", (profile,)).fetchone()
-            browser = False
-            if not isinstance(browser, bool):
-                raise ApiError("Проверь фильтр платформы.")
-            if set(json.loads(user["genres"])) != set(genres) or browser != user["browser_only"]:
+            user = db.execute("SELECT genres,strict_genres FROM profiles WHERE id=?", (profile,)).fetchone()
+            strict = body.get("strictGenres", bool(user["strict_genres"]))
+            if type(strict) is not bool:
+                raise ApiError("Проверь фильтр жанров.")
+            strict = bool(genres and strict)
+            changed = set(json.loads(user["genres"])) != set(genres) or strict != user["strict_genres"]
+            if changed:
                 db.execute("UPDATE profiles SET current_game=NULL WHERE id=?", (profile,))
-            if browser != user["browser_only"]:
-                db.execute("UPDATE profiles SET trend_game=NULL WHERE id=?", (profile,))
-            db.execute("UPDATE profiles SET genres=?,browser_only=?,configured=1 WHERE id=?",
-                       (json.dumps(genres),browser,profile))
+                if strict or user["strict_genres"]:
+                    db.execute("UPDATE profiles SET trend_game=NULL WHERE id=?", (profile,))
+            db.execute("UPDATE profiles SET genres=?,strict_genres=?,configured=1 WHERE id=?",
+                       (json.dumps(genres), strict, profile))
             storage.event(db, profile, "preferences", detail=json.dumps(genres, ensure_ascii=False))
         elif route == "trend-shown":
             storage.show_trend(db, profile, game_id(body), self.adaptive)

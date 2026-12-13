@@ -91,6 +91,9 @@ def initialize():
             db.execute("ALTER TABLE profiles ADD COLUMN trend_period TEXT NOT NULL DEFAULT 'week'")
             db.execute("ALTER TABLE reactions ADD COLUMN lane TEXT NOT NULL DEFAULT 'feed'")
             db.execute("PRAGMA user_version=2")
+        if db.execute("PRAGMA user_version").fetchone()[0] < 3:
+            db.execute("ALTER TABLE profiles ADD COLUMN strict_genres INTEGER NOT NULL DEFAULT 0")
+            db.execute("PRAGMA user_version=3")
         db.commit()
     finally:
         db.close()
@@ -139,8 +142,8 @@ def migrate_guest(db, guest_id, account):
         cols = "game,kind,lane" if table == "reactions" else "game"
         db.execute(f"INSERT OR IGNORE INTO {table}(profile,{cols}) SELECT ?,{cols} FROM {table} WHERE profile=?",
                    (account, guest_id))
-    db.execute("""UPDATE profiles SET (genres,browser_only,configured) =
-                  (SELECT genres,browser_only,1 FROM profiles WHERE id=?)
+    db.execute("""UPDATE profiles SET (genres,browser_only,strict_genres,configured) =
+                  (SELECT genres,browser_only,strict_genres,1 FROM profiles WHERE id=?)
                   WHERE id=? AND configured=0 AND (SELECT configured FROM profiles WHERE id=?)=1""",
                (guest_id, account, guest_id))
     db.execute("UPDATE events SET profile=? WHERE profile=?", (account, guest_id))
@@ -161,11 +164,14 @@ def state(db, profile, adaptive=None):
     seen = {r[0] for r in db.execute("SELECT game FROM seen WHERE profile=?", (profile,))}
     current = user["current_game"]
     pool = [g["id"] for g in GAMES]
-    eligible = set(pool).difference(owned)
+    strict = bool(user["strict_genres"] and genres)
+    catalog = set(pool).difference(owned)
+    eligible = ({key for key in catalog if set(genres).intersection(BY_ID[key]["genres"])}
+                if strict else catalog)
     if current not in eligible:
         current = None
     pinned = user["trend_game"]
-    if pinned not in eligible or pinned == current:
+    if pinned not in catalog or pinned == current or (strict and pinned in eligible):
         pinned = None
 
     # Preview the next pass without changing progress. The other lane may
@@ -209,13 +215,17 @@ def state(db, profile, adaptive=None):
     # A pending draw in Trends must not expose next-round games behind
     # the last unreviewed card in the personal feed.
     candidates = remaining if next_round and current else set(feed[1:])
+    if strict:
+        # Keep the filtered deck independent even when only one game matches.
+        candidates = catalog - eligible - seen
+        next_round = bool(not current and next_round)
     chart = (m["id"] for m in trends(period) if m["id"] in candidates)
     trend = pinned or min(chart, key=priority, default=None)
     fixed = [g for g in pool if g in allowed]
     total = len(eligible)
     return {"catalog": GAMES, "genres": GENRES, "preferences": genres, "configured": bool(user["configured"]),
             "user": user["name"], "feed": feed, "reactions": reactions, "current": current,
-            "browserOnly": False, "deckSize": total,
+            "browserOnly": False, "strictGenres": strict, "deckSize": total,
             "trendGame": trend, "trendShown": bool(pinned), "trendPeriod": period, "lastByLane": recent,
             "nextRound": next_round,
             "recommendation": {**model, "personalTop": feed[:5], "fixedTop": fixed[:5]},
@@ -232,7 +242,8 @@ def start_round(db, profile, snapshot):
     if snapshot["trendShown"]:
         keep.add(snapshot["trendGame"])
     scope = [(profile, g["id"]) for g in GAMES
-             if g["id"] not in keep]
+             if g["id"] not in keep and (not snapshot["strictGenres"] or
+                                         set(g["genres"]).intersection(snapshot["preferences"]))]
     db.executemany("DELETE FROM seen WHERE profile=? AND game=?", scope)
     event(db, profile, "revisit")
 
@@ -270,7 +281,8 @@ def show_trend(db, profile, game, adaptive=None):
     if not row["configured"] or not game or row["trendGame"] != game:
         return False
     if not row["trendShown"]:
-        start_round(db, profile, row)
+        if not row["strictGenres"]:
+            start_round(db, profile, row)
         db.execute("UPDATE profiles SET trend_game=? WHERE id=?", (game, profile))
         db.execute("INSERT OR IGNORE INTO seen VALUES(?,?)", (profile, game))
         event(db, profile, "impression", game, "trend")

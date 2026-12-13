@@ -79,3 +79,26 @@ class SwipeTest(unittest.TestCase):
         self.assertIn(b"playdeck_request_seconds_count", self.client.get("/metrics").data)
         secure = Client(Application(secure=True)).get("/api/state")
         self.assertIn("Secure", secure.headers["Set-Cookie"])
+
+    def test_strict_genres_persist_and_scope_rounds(self):
+        genre = "Гонки"
+        matches = {g["id"] for g in storage.GAMES if genre in g["genres"]}
+        prefs = {"genres": [genre], "strictGenres": True}
+        self.client.post("/api/preferences", json=prefs)
+        seen = set()
+        data = self.client.post("/api/card", json={}).json
+        self.assertTrue(self.client.get("/api/state").json["strictGenres"])
+        self.assertEqual(data["deckSize"], len(matches))
+        self.assertNotIn(data["trendGame"], matches)
+        for _ in matches:
+            self.assertNotIn(data["current"], seen)
+            seen.add(data["current"])
+            data = self.client.post("/api/swipe", json={"game": data["current"], "kind": "skip"}).json
+        self.assertEqual(seen, matches)
+        self.assertTrue(data["roundStarted"])
+        self.assertIn(data["current"], matches)
+        full = self.client.post("/api/preferences", json={"genres": []}).json
+        self.assertFalse(full["strictGenres"])
+        self.assertEqual(full["deckSize"], len(storage.GAMES))
+        self.assertNotIn(self.game, full["feed"])
+        self.assertEqual(self.client.post("/api/preferences", json={"genres": [], "strictGenres": 1}).status_code, 400)
