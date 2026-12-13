@@ -1,6 +1,7 @@
 import {steamCovers,titleScreen,genreScreen,genreLibrary,refreshHand,dealGenres,collectGenres,revealGame} from './deck.js';
 import {icon} from './icons.js';
 import {posterFor} from './posters.js';
+import {loadScreenshots, mountGallery, galleryKeys} from './gallery.js';
 const $ = selector => document.querySelector(selector);
 const main = $('#main'), dialog = $('#dialog'), modal = $('#modal-content');
 
@@ -8,7 +9,7 @@ const pages={start:'Во что сыграть дальше?',genres:'Выбор
 const collectionTabs = {liked:'Интересные'};
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let state, games, week, day, busy=false;
-let collectionTab='liked', collectionQuery='', toastTimer, activeDetail='', draft=new Set();
+let collectionTab='liked', collectionQuery='', toastTimer, draft=new Set();
 let baselineIndex=0;
 const accountChanges=typeof BroadcastChannel==='function'?new BroadcastChannel('playdeck-accounts'):null;
 function currentPage() {
@@ -227,6 +228,10 @@ function profileMode() {
   return (mode==='multi_turns'?'Чередование':'Multi-Max')+' · '+groups.length+' центра';
 }
 function rankingControl(){
+  if(state.recommendation.method==='fusion') {
+    const visuals=state.recommendation.fusion_share && state.recommendation.weights.visual;
+    return `<span class="demo-info">Bandit · ${visuals?'SigLIP 2':'Без изображений'}</span>`;
+  }
   if(state.recommendation.method==='bandit_plus') return '<span class="demo-info">Game Bandit+ · Steam</span>';
   if(state.recommendation.method!=='adaptive') return state.recommendation.catalog==='steam'?
     '<span class="demo-info">Game Bandit · Steam</span>':'';
@@ -261,7 +266,6 @@ function feedPage(){
   const baseline=`<section class="lane" id="baseline" data-lane="baseline" aria-label="Без рекомендаций">
       <header class="lane-head"><h2>Без рекомендаций<span>.</span></h2>
         <span class="demo-info">Все игры в порядке каталога</span>
-        <a class="back-to-feed" href="#feed">${icon('arrow',17)}К подбору</a>
       </header>
       ${hero('baseline')}
     </section>`;
@@ -308,7 +312,7 @@ function tile(id) {
   const g=games[id];
   return `<button class="tile" data-act="details" data-game="${id}" aria-label="Подробнее об игре ${esc(g.title)}">
     <span class="tile-art"><img src="${g.art}" alt="" loading="lazy" style="object-position:${posterFor(g).x}% center"></span>
-    <span class="tile-copy"><span class="tile-name">${esc(g.title)}</span><span class="tile-meta">${esc(g.platform)}</span></span>
+    <span class="tile-copy"><span class="tile-name" title="${esc(g.title)}">${esc(g.title)}</span><span class="tile-meta">${esc(g.platform)}</span></span>
     ${icon('chevron',18)}
   </button>`;
 }
@@ -341,8 +345,10 @@ function render() {
   const entry=page==='start' || page==='genres';
   document.body.dataset.page=page;
   $('.topbar').hidden=entry && !(page==='genres' && state.accounts.length>1);
-  document.title=pages[page]+' · Playdeck Duo'+(state.recommendation.catalog==='steam'?
-    ` · ${{adaptive:'Multi',bandit_plus:'Bandit+',game_bandit:'Bandit'}[state.recommendation.method]} · Steam`:'');
+  const {method,catalog}=state.recommendation;
+  const model={adaptive:'Multi',bandit_plus:'Bandit+',game_bandit:'Bandit',fusion:'Fusion'}[method];
+  document.title=pages[page]+' · Playdeck Duo'+(catalog==='steam'?` · ${model} · Steam`:
+    method==='fusion'?' · Fusion · Яндекс Игры':'');
   if(!$('.topbar').hidden) nav();
   switch(page){
     case 'start': main.innerHTML=titleScreen(state); break;
@@ -354,23 +360,12 @@ function render() {
     case 'collection': main.innerHTML=collectionPage(); break;
   }
 }
-const detailTrail=[];
-function relatedGames(game) {
-  const labels=new Set([...game.genres,...game.tags]);
-  const overlap=g=>[...new Set([...g.genres,...g.tags])].filter(name=>labels.has(name)).length;
-  return state.catalog
-    .filter(g=>g.id!==game.id && state.reactions[g.id]!=='skip')
-    .map(g=>({g,score:overlap(g)+(g.genre===game.genre?1:0)}))
-    .filter(item=>item.score>0).sort((a,b)=>b.score-a.score).slice(0,3);
-}
-function details(id, track=true, baseline=false) {
-  const g=games[id], steam=g.store==='steam', related=baseline?[]:relatedGames(g);
-  activeDetail=id;
-  if(track && !baseline) record('details',id);
+function details(id, baseline=false) {
+  const g=games[id], steam=g.store==='steam';
+  if(!baseline) record('details',id);
   showDialog(`<article class="game-detail">
     <div class="detail-art" style="--tone:${posterFor(g).tone}">
       <img class="detail-image" src="${g.art}" alt="">
-      ${detailTrail.length?`<button class="square prev-game" data-act="previous-detail" aria-label="К предыдущей игре">${icon('back',19)}</button>`:''}
       ${closeButton()}
     </div>
     <div class="detail-body">
@@ -383,18 +378,17 @@ function details(id, track=true, baseline=false) {
       <div class="game-tags">${(steam?g.tags.slice(0,10):[...new Set([...g.genres,...g.tags])]).map(t=>`<span>${esc(t)}</span>`).join('')}</div>
       <div class="detail-actions">${launch(g)} ${!baseline && state.reactions[id]==='like'?`<button class="save-game" data-act="remove-like" data-game="${id}">Убрать из коллекции</button>`:''}
       </div>
-      ${related.length?`<div class="related"><h3>Похожие игры</h3><div class="similar-games">${related.map(({g:item})=>`<button data-act="similar" data-game="${item.id}"><img src="${item.art}" alt=""><span>${esc(item.title)}</span></button>`).join('')}</div></div>`:''}
     </div>
   </article>`);
-  if(track) dialog.scrollTop=0;
+  mountGallery(modal.querySelector('.game-detail'),g);
+  dialog.scrollTop=0;
 }
 function auth(mode='register') {
-  activeDetail='';
   const register=mode==='register';
   const title=register?'Регистрация':state.user?'Добавить аккаунт':'Вход в Playdeck';
   const copy=state.user
     ? (register?'У нового аккаунта будут свои жанры и коллекция.':'Войди ещё в один аккаунт. Переключаться можно по аватаркам вверху.')
-    : (register?'Твои жанры, ответы и коллекция сохранятся в новом профиле.':'Введи ник и пароль от профиля на этом компьютере.');
+    : (register?'Твои жанры, ответы и коллекция сохранятся в новом профиле.':'Введи ник и пароль от аккаунта Playdeck.');
   showDialog(`<div class="modal-pad">${modalHeader(title)}<p class="modal-copy">${copy}</p>
     <form class="modal-form" id="auth-form" data-mode="${mode}"><label>Ник<input name="name" required minlength="3" maxlength="32" autocomplete="username"></label>
     <label>Пароль<input type="password" name="password" required minlength="8" maxlength="128" placeholder="От 8 символов" autocomplete="${register?'new-password':'current-password'}"></label>
@@ -406,12 +400,11 @@ function account(){
   showDialog(`<div class="modal-pad">${modalHeader(esc(state.user||'Профиль'))}<div class="menu-items">${menuItems()}</div></div>`);
 }
 function resetDialog(){
-  showDialog(`<div class="modal-pad">${modalHeader('Сбросить профиль?')}<p class="modal-copy">${state.user?'Будет удалён этот локальный аккаунт, включая логин и пароль. ':''}Жанры, ответы, коллекция, импорт и журнал этого профиля будут удалены. ${state.accounts.length>1?'Остальные аккаунты сохранятся.':'Следующий подбор начнётся с чистого гостевого профиля.'}</p>
+  showDialog(`<div class="modal-pad">${modalHeader('Сбросить профиль?')}<p class="modal-copy">${state.user?'Этот аккаунт будет удалён вместе с ником и паролем. ':''}Жанры, ответы, коллекция, импорт и журнал этого профиля будут удалены. ${state.accounts.length>1?'Остальные аккаунты сохранятся.':'Следующий подбор начнётся с чистого гостевого профиля.'}</p>
     <div class="modal-actions"><button class="btn" data-act="edit-genres" autofocus>Отмена</button><button class="btn danger" data-act="reset">Сбросить полностью</button></div></div>`);
 }
 
 function importDialog() {
-  activeDetail='';
   showDialog(`<div class="modal-pad">${modalHeader('Импорт из Steam')}<p class="modal-copy">Вставь ссылки на игры или их App ID. Совпадения из каталога появятся в коллекции и будут учтены в рекомендациях.</p>
     <form id="import-form" class="modal-form"><label>Ссылки или App ID<textarea name="ids" required maxlength="40000" placeholder="1145360, 367520&#10;https://store.steampowered.com/app/413150/"></textarea></label>
     <button type="button" class="helper-link" data-act="example">Подставить пример</button><p class="form-error" role="alert"></p><div class="result" role="status"></div><button class="btn primary">${icon('import',16)}Импортировать</button></form></div>`);
@@ -549,10 +542,8 @@ async function openAccount(path,body) {
 async function act(button) {
   const {act:action,game:id,value}=button.dataset;
   switch(action) {
-    case 'details': detailTrail.length=0;details(id,true,!!button.closest('#baseline'));break;
+    case 'details': details(id,!!button.closest('#baseline'));break;
     case 'browse': browse(Number(value));break;
-    case 'similar': detailTrail.push(activeDetail);details(id);break;
-    case 'previous-detail': if(detailTrail.length) details(detailTrail.pop());break;
     case 'edit-genres': editGenres();break;
     case 'ranking-info': rankingInfo();break;
     case 'apply-library':
@@ -635,6 +626,7 @@ dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog
 dialog.addEventListener('input',event=>{
   if(event.target.id==='genre-search') filterGenres(event.target);
 });
+dialog.addEventListener('keydown',galleryKeys);
 dialog.addEventListener('keydown',event=>{
   if(event.key==='Escape' && $('#genre-search')?.value) {
     event.preventDefault();
@@ -643,8 +635,6 @@ dialog.addEventListener('keydown',event=>{
 });
 dialog.addEventListener('close',()=>{
   if(dialog.open) return;
-  activeDetail='';
-  detailTrail.length=0;
   if(modal.querySelector('.library[data-editing=false]') && currentPage()==='genres') refreshHand(draft);
   modal.replaceChildren();
 });
@@ -671,30 +661,44 @@ document.addEventListener('keydown',event=>{
   }
 });
 let drag;
+const tapSlop=10;
+function isSwipe(dx,dy,threshold){
+  return Math.abs(dx)>=threshold && Math.abs(dx)>Math.abs(dy)*1.25;
+}
 main.addEventListener('pointerdown',e=>{
   const art=e.target.closest('[data-swipe]');
-  if(!art || !e.isPrimary || e.button!==0 || e.target.closest('button,a') || busy) return;
-  drag={id:e.pointerId,x:e.clientX,y:e.clientY,art};
+  if(!art || !e.isPrimary || e.button!==0 || busy) return;
+  if(e.target.closest('button,a') && !e.target.closest('.hero-title')) return;
+  const threshold=Math.max(24,Math.min(36,Math.round(art.clientWidth*.07)));
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,art,threshold,moved:false};
   art.setPointerCapture(e.pointerId);
 });
 main.addEventListener('pointermove',e=>{
   if(!drag || drag.id!==e.pointerId) return;
-  const {x,y,art}=drag,dx=e.clientX-x;
-  if(Math.abs(dx)<6 || Math.abs(dx)<Math.abs(e.clientY-y)){
+  const {x,y,art,threshold}=drag,dx=e.clientX-x,dy=e.clientY-y;
+  if(Math.hypot(dx,dy)>=tapSlop) drag.moved=true;
+  if(Math.abs(dx)<6 || Math.abs(dx)<Math.abs(dy)){
     art.style.removeProperty('transform');
     delete art.dataset.direction;
     return;
   }
-  art.dataset.direction=art.closest('#baseline')?'browse':dx>0?'like':'skip';
+  // Show the reaction only when releasing now would commit it.
+  art.dataset.direction=art.closest('#baseline')?'browse':
+    !isSwipe(dx,dy,threshold)?'pending':dx>0?'like':'skip';
   if(!reduced.matches) art.style.transform=`translate3d(${dx}px,0,0) rotate(${dx*.026}deg)`;
 });
 function release(e){
   if(!drag || drag.id!==e.pointerId) return;
-  const {art,x,y}=drag,dx=e.clientX-x;
+  const {art,x,y,moved,threshold}=drag,dx=e.clientX-x,dy=e.clientY-y;
   drag=null;
   delete art.dataset.direction;
   art.style.removeProperty('transform');
-  if(e.type==='pointerup' && Math.abs(dx)>Math.min(85,art.clientWidth*.19) && Math.abs(dx)>Math.abs(e.clientY-y)*1.5){
+  if(e.type!=='pointerup') return;
+  if(!moved && Math.hypot(dx,dy)<tapSlop){
+    art.querySelector('.hero-detail').click();
+    return;
+  }
+  if(isSwipe(dx,dy,threshold)){
     const lane=art.closest('[data-lane]').dataset.lane;
     safely(()=>lane==='baseline'?browse(dx<0?1:-1):reaction(dx>0?'like':'skip',art.dataset.swipe,lane,dx));
   }
@@ -718,6 +722,7 @@ async function init() {
     accept(data); week=w; day=d; draft=new Set(state.preferences);
     if(data.catalog[0]?.store==='steam') {
       steamCovers();
+      await loadScreenshots();
       document.body.classList.add('steam-catalog');
     }
     if(!state.configured && location.hash==='#feed') accept(await request('preferences',{genres:[]}));

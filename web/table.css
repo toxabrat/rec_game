@@ -155,7 +155,6 @@ dialog:has(.game-detail) {width:min(740px,94vw);border:0;max-height:92svh;backgr
 .detail-art.yandex-art .detail-image {object-fit:contain}
 .detail-art .square {position:absolute;top:15px;right:15px;background:#131316b3;color:white;backdrop-filter:blur(8px)}
 .detail-art .square:hover {background:#151517}
-.detail-art .prev-game {left:15px;right:auto}
 .detail-body {padding:clamp(24px,3.8svh,38px)}
 .byline {color:#b6b6bf;display:flex;align-items:center;gap:9px;font-size:13px;font-weight:520;letter-spacing:-.015em;overflow-wrap:anywhere}
 .detail-body h2 {margin:8px 0 13px;font-size:clamp(32px,5svh,50px);line-height:1.03;font-weight:745;letter-spacing:-.055em}
@@ -169,12 +168,6 @@ dialog:has(.game-detail) {width:min(740px,94vw);border:0;max-height:92svh;backgr
 .store-link {margin-left:auto;font-size:14px;color:#ceced2}
 .detail-body .steam-help {font-size:12px;color:#a6a6af;margin-top:12px}
 .detail-body .rank-note {font-size:13px;color:#c6c6ca;margin-top:14px}
-.related {border-top:1px solid #ffffff19;margin-top:24px;padding-top:22px}
-.related h3 {font-size:20px;letter-spacing:-.04em;margin-bottom:16px}
-.similar-games {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
-.similar-games button {display:grid;padding:0;gap:9px;text-align:left;font-size:15px;letter-spacing:-.025em;line-height:1.18}
-.similar-games button:hover {color:var(--sun)}
-.similar-games img {border-radius:10px;width:100%;aspect-ratio:2.05;object-fit:cover}
 
 @media (max-width:1050px){
   .single-feed,body:is([data-page=collection],[data-page=trends]) main {width:91vw}
@@ -235,8 +228,6 @@ dialog:has(.game-detail) {width:min(740px,94vw);border:0;max-height:92svh;backgr
   .detail-body {padding:22px}
   .detail-body p {font-size:15px}
   .detail-actions .save-game,.detail-actions .play-link {font-size:13px;padding:0 14px;min-height:42px}
-  .similar-games button {font-size:13px}
-  .similar-games img {aspect-ratio:1.4}
 }
 @media (max-width:530px){
   .hero-copy {padding:5.25vw}

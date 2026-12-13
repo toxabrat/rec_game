@@ -1,4 +1,6 @@
 const paths = {
+  expand:'<path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>',
+  shrink:'<path d="M10 4v6H4m16 0h-6V4m0 16v-6h6M4 14h6v6"/>',
   search:'<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>',
   plus:'<path d="M5 12h14M12 5v14"/>',
   flag:'<path d="M5 21V4m0 1c5-5 9 4 15-1v9c-6 5-10-4-15 1"/>',

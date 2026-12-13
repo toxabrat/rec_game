@@ -1,0 +1,77 @@
+/* Game details share the same gallery in all three lanes and the collection. */
+.hero-art {cursor:pointer}
+.shot-count, .shot-arrow, .shot-expand {
+  position:absolute;display:inline-flex;align-items:center;justify-content:center;
+  border-radius:999px;background:rgba(15,15,19,.74);color:var(--paper);
+  font-size:14px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;
+  backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)
+}
+.shot-arrow:hover,.shot-frame:hover .shot-expand {background:#151519}
+
+dialog:has(.with-gallery) {width:min(820px,112svh,94vw);scrollbar-width:none}
+dialog:has(.with-gallery)::-webkit-scrollbar {display:none}
+.with-gallery {--inset:16px;--control:40px}
+.with-gallery .detail-art {height:auto;aspect-ratio:16/9;background:#101012}
+.with-gallery .detail-art .square {
+  top:var(--inset);right:var(--inset);width:var(--control);height:var(--control);
+  background:#101014b8;z-index:2
+}
+.with-gallery .detail-art .square:hover {background:#151519}
+.with-gallery .detail-image {display:none}
+.shot-frame {
+  position:absolute;inset:0;width:100%;height:100%;padding:0;cursor:zoom-in;
+  touch-action:pan-y pinch-zoom;user-select:none
+}
+.shot-frame img {position:absolute;inset:0;object-fit:contain;width:100%;height:100%;pointer-events:none}
+.shot-count {bottom:var(--inset);left:var(--inset);height:30px;padding:0 13px;font-size:13px;pointer-events:none}
+.shot-expand {bottom:var(--inset);right:var(--inset);height:var(--control);width:var(--control);pointer-events:none}
+.shot-arrow {
+  top:50%;transform:translateY(-50%);width:calc(var(--control) + 4px);height:calc(var(--control) + 4px);
+  transition:background .15s,scale .15s
+}
+.shot-left {left:var(--inset)}
+.shot-left svg {transform:rotate(180deg)}
+.shot-right {right:var(--inset)}
+.shot-arrow:active {scale:.94}
+.shot-arrow svg {stroke-width:2}
+.shot-strip {display:flex;justify-content:center;gap:clamp(7px,1vw,12px);padding:16px 22px 0}
+.shot-strip button {
+  position:relative;max-width:148px;padding:0;flex:1;min-width:0;aspect-ratio:16/9;
+  border-radius:9px;overflow:hidden;background:#101013
+}
+.shot-strip img {width:100%;height:100%;object-fit:cover;opacity:.63;transition:opacity .15s}
+.shot-strip button:is(:hover,[aria-pressed=true]) img {opacity:1}
+.shot-strip button[aria-pressed=true]::after {
+  content:"";position:absolute;inset:0;border:3px solid var(--sun);border-radius:inherit
+}
+.shot-strip button:focus-visible {outline-color:var(--paper)}
+.with-gallery .detail-body {padding:clamp(20px,3.3svh,32px) clamp(22px,3vw,34px) 32px}
+.with-gallery .detail-body h2 {font-size:clamp(29px,4.6svh,46px)}
+.with-gallery .detail-body p[lang] {line-height:1.55}
+.shot-frame:focus-visible {outline-offset:-3px}
+dialog:has(.shot-zoom) {
+  width:100vw;height:100dvh;max-width:none;max-height:none;overflow:hidden;
+  background:#09090b;border-radius:0
+}
+.shot-zoom {display:flex;flex-direction:column;height:100dvh}
+.shot-zoom .detail-body {display:none}
+.shot-zoom .detail-art {flex:1;min-height:0;aspect-ratio:auto;background:#09090b}
+.shot-zoom .shot-frame {cursor:zoom-out}
+.shot-zoom .shot-strip {padding-block:12px max(12px,env(safe-area-inset-bottom))}
+.shot-zoom .shot-strip button {max-width:min(128px,18svh)}
+@media(max-width:680px) {
+  dialog:has(.with-gallery:not(.shot-zoom)) {width:96vw;border-radius:17px}
+  .with-gallery {--inset:9px;--control:36px}
+  .shot-count {height:26px;font-size:12px;padding:0 10px}
+  .shot-strip {padding:11px 11px 0;gap:6px}
+  .shot-strip button {border-radius:6px;min-height:38px}
+  .shot-strip button[aria-pressed=true]::after {border-width:2px}
+  .with-gallery .detail-body {padding:20px 18px 24px}
+}
+@media (orientation:landscape) and (max-height:520px) {
+  dialog:has(.with-gallery:not(.shot-zoom)) {width:min(90vw,132svh)}
+  .shot-zoom .shot-strip {display:none}
+}
+@media(prefers-reduced-motion:reduce) {
+  .shot-strip img,.shot-arrow {transition:none}
+}

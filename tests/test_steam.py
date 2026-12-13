@@ -1,4 +1,5 @@
 """Run in a separate process to avoid mixing global catalog snapshots."""
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -31,6 +32,14 @@ if __name__ == "__main__":
         assert card["store_genres"] and card["tags"] and card["review_count"] >= 15000
         assert set(card["genres"]) <= set(card["store_genres"] + card["tags"])
         assert (root / "web" / card["art"][1:]).read_bytes()[:3] == b"\xff\xd8\xff"
+    shots = json.loads((root / "web/steam-shots.json").read_text())
+    assert set(shots) == {str(g["source_id"]) for g in GAMES}
+    for appid, urls in shots.items():
+        assert 4 <= len(urls) <= 5 and len(set(urls)) == len(urls)
+        for number, url in enumerate(urls, 1):
+            assert url.startswith(f"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/{appid}/")
+            with (root / f"web/assets/shots/{appid}-{number}.jpg").open("rb") as preview:
+                assert preview.read(3) == b"\xff\xd8\xff"
     counts = [m["reviews"] for m in trends("week")]
     assert counts == sorted(counts, reverse=True)
 

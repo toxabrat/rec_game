@@ -88,13 +88,13 @@ body[data-page=feed] main {display:block;overflow-x:clip;padding:clamp(12px,2.1s
 .vote {width:clamp(210px,18vw,266px)}
 .signal {display:none;pointer-events:none;position:absolute;top:13%;right:8%;color:var(--ink);background:var(--sun);width:64px;height:64px;border-radius:50%;place-items:center}
 .hero-art[data-direction] {transition:none}
-[data-direction] .signal {display:grid}
+[data-direction=like] .signal,[data-direction=skip] .signal {display:grid}
 [data-direction=skip] .signal {background:var(--paper);right:auto;left:8%}
 [data-direction=like] .signal svg {fill:currentColor}
 [data-direction=skip] .signal svg:first-child,[data-direction=like] .signal svg:last-child {display:none}
 .lane .empty {min-height:365px;background:#212125;border-radius:24px}
 
-/* Genre groups share spare space within each row. */
+/* Short shelves share a row. Every cover occupies one collection column. */
 body[data-page=collection] main {padding-top:clamp(23px,3.8svh,44px)}
 .page-head h1 {font-size:clamp(44px,4.2vw,68px)}
 .page-tools {margin:clamp(23px,3.8svh,38px) 0 0}
@@ -102,31 +102,31 @@ body[data-page=collection] main {padding-top:clamp(23px,3.8svh,44px)}
 .collection-search input {width:16ch;padding:5px 0;background:none;color:var(--paper);border:0}
 .collection-search input::placeholder {color:#a7a7ae}
 #collection-results {
-  --cols:4;--gap:22px;display:flex;flex-wrap:wrap;
+  --cols:4;--gap:22px;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));
   gap:38px var(--gap);margin-top:32px;
 }
-#collection-results>.empty {width:100%}
+#collection-results>.empty {grid-column:1/-1}
 .shelf {
   --span:min(var(--count),var(--cols));
-  flex:var(--span) 0 calc((100% + var(--gap)) * var(--span) / var(--cols) - var(--gap) - .1px);
+  grid-column:span var(--span);
   min-width:0;
 }
 .shelf h2 {margin-bottom:16px;font-size:25px;letter-spacing:-.044em;font-weight:680}
 .shelf h2 span {font-size:15px;color:#9999a4;font-weight:540;vertical-align:middle;margin-left:4px}
-.shelf .games-grid {grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:22px var(--gap);align-items:start}
-.shelf:has(.tile:only-child) {max-width:440px}
+.shelf .games-grid {grid-template-columns:repeat(var(--span),minmax(0,1fr));gap:22px var(--gap);align-items:start}
 .shelf .tile {gap:12px;width:100%}
 .shelf .tile-art {aspect-ratio:1.88;border:0;border-radius:15px}
-.shelf .tile-name {font-size:clamp(17px,1.4vw,22px);overflow-wrap:anywhere}
+.shelf .tile-name {
+  font-size:clamp(17px,1.4vw,22px);overflow-wrap:anywhere;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+  min-height:2.26em;
+}
 .shelf .tile:hover>svg {transform:translate(3px,0)}
 @media(max-width:1050px){
   .single-feed {width:79vw}
   #collection-results {--cols:3;--gap:17px}
   .hero-copy p {max-width:64%}
   .hero-title.long {max-width:78%}
-  .shelf .games-grid {display:flex;flex-wrap:wrap}
-  .shelf .tile {flex:1 0 calc((100% - 2 * var(--gap)) / 3 - .1px)}
-  .shelf:has(.tile:nth-child(4):last-child) .tile {flex-basis:calc(50% - var(--gap))}
 }
 @media(min-width:761px) and (max-height:680px){
   .single-feed {width:min(77vw,960px)}
@@ -171,8 +171,6 @@ body[data-page=collection] main {padding-top:clamp(23px,3.8svh,44px)}
   #collection-results {--cols:2;--gap:13px;margin-top:27px;row-gap:27px}
   .shelf h2 {font-size:clamp(16px,4.5vw,22px);margin-bottom:13px}
   .shelf h2 span {font-size:13px}
-  .shelf .tile {flex-basis:calc(50% - var(--gap))}
-  .shelf:has(.tile:nth-child(3):last-child) .tile {flex-basis:calc((100% - 2 * var(--gap)) / 3 - .1px)}
   .shelf .tile-art {aspect-ratio:1.6;border-radius:12px}
   .library-footer .reset-link {font-size:11px}
 }
@@ -187,13 +185,12 @@ body[data-page=collection] main {padding-top:clamp(23px,3.8svh,44px)}
   .page-tools {flex-wrap:wrap;gap:10px}
   .collection-search {width:100%;margin-bottom:3px;order:-1}
   .collection-search input {width:100%}
-  #collection-results {display:block}
-  .shelf+.shelf {margin-top:27px}
+  #collection-results {--cols:1}
   .shelf h2 {font-size:20px}
-  .shelf .games-grid {display:grid;grid-template-columns:1fr;gap:12px}
-  .shelf .tile {grid-template-columns:34% 1fr auto;gap:12px}
+  .shelf .games-grid {gap:12px}
+  .shelf .tile {grid-template-columns:34% minmax(0,1fr) auto;gap:12px}
   .shelf .tile-art {grid-column:1;aspect-ratio:1.75;border-radius:10px}
-  .shelf .tile-name {font-size:16px}
+  .shelf .tile-name {font-size:16px;min-height:0}
   .shelf .tile>svg {display:block;margin:0}
 }
 @media(max-width:380px){
@@ -233,10 +230,8 @@ body[data-page=genres] .nav-tools {pointer-events:auto}
 body[data-page=genres]:has(.topbar:not([hidden])) .picker {padding-top:88px}
 
 /* Read-only catalog. Its position and arrows are independent of reactions. */
-.jump-catalog,.back-to-feed {display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:14px;font-weight:555;letter-spacing:-.022em;color:#c6c6cc}
-.jump-catalog:hover,.back-to-feed:hover {color:white}
-.back-to-feed {margin-left:auto;white-space:nowrap}
-.back-to-feed svg {transform:rotate(-90deg)}
+.jump-catalog {display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:14px;font-weight:555;letter-spacing:-.022em;color:#c6c6cc}
+.jump-catalog:hover {color:white}
 body[data-page=feed] main {padding-bottom:0}
 #baseline {
   display:flex;flex-direction:column;justify-content:center;min-height:100svh;
@@ -261,7 +256,7 @@ body[data-page=feed] main {padding-bottom:0}
 }
 @media (max-width:760px){
   .quick-user:nth-of-type(n+2) {display:none}
-  .jump-catalog,.back-to-feed {font-size:12px;gap:5px}
+  .jump-catalog {font-size:12px;gap:5px}
   .deck-tools .tool-divider {display:none}
   .jump-catalog svg {display:none}
   .browse-controls button {height:46px;width:56px}
@@ -275,8 +270,6 @@ body[data-page=feed] main {padding-bottom:0}
   .topbar {gap:2.6vw}
   #nav {gap:3vw}
   .deck-tools {gap:13px}
-  .back-to-feed {font-size:0;gap:0;justify-content:flex-end;min-width:28px}
-  .back-to-feed svg {width:20px;height:20px}
   .jump-catalog {font-size:12px}
 }
 @media (max-width:405px){
