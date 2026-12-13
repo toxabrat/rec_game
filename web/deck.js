@@ -89,7 +89,7 @@ function genreScreen(genres, draft) {
           data-extra="${extra.length}" title="${extra.join(', ')}">${stackCover(extra)}</button>`:''}
     </div>
     <div class="choice-footer">
-      <button class="arcade" data-act="apply-genres">Продолжить ${icon('arrow',22)}</button>
+      <button class="arcade" data-act="apply-genres"><span>${draft.size?'Продолжить':'Пропустить'}</span> ${icon('arrow',22)}</button>
     </div>
   </section>`;
 }
@@ -118,6 +118,7 @@ function genreLibrary(genres,draft,editing=false) {
 function refreshHand(draft) {
   const hand=document.querySelector('.hand');
   if(!hand) return;
+  document.querySelector('[data-act=apply-genres] span').textContent=draft.size?'Продолжить':'Пропустить';
   const cards=[...hand.children];
   const {slots,extra}=arrangeHand(cards.map(el=>el.dataset.genre),draft);
   const deck=document.querySelector('.more-deck');
