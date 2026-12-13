@@ -55,6 +55,15 @@ def connect():
     return db
 
 
+def check_ready():
+    path = Path(os.environ.get("PLAYDECK_DB", DEFAULT_DB)).resolve()
+    db = sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=.5)
+    try:
+        db.execute("SELECT id,current_game FROM profiles LIMIT 1").fetchone()
+    finally:
+        db.close()
+
+
 def initialize():
     Path(os.environ.get("PLAYDECK_DB", DEFAULT_DB)).parent.mkdir(parents=True, exist_ok=True)
     db = connect()

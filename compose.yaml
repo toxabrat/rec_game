@@ -24,5 +24,14 @@ services:
     restart: unless-stopped
     ports:
       - "127.0.0.1:${PLAYDECK_PORT:-8080}:8080"
+  monitor:
+    build:
+      context: .
+      target: api
+    restart: unless-stopped
+    entrypoint: ["python", "-m", "backend.monitor"]
+    command: ["--host", "0.0.0.0", "--target", "http://web:8080"]
+    ports:
+      - "127.0.0.1:${PLAYDECK_MONITOR_PORT:-9071}:9071"
 volumes:
   profiles:

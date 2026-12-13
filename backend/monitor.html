@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Состояние сервиса · Playdeck</title>
+<style>
+@font-face{font-family:Inter;src:url(/inter.ttf) format("truetype");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--bg:#19191c;--paper:#f5f2ea;--muted:#b3b3ba;--line:#333338;--accent:#ff6137;--good:#75e0aa;--bad:#ff7968;--warn:#ffbd66}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(94%,1020px);padding:0 24px 56px;background:var(--bg);color:var(--paper);font:500 15px Inter,system-ui,sans-serif;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+header,.row,.toolbar,.hero,.header-side,.signal,.range,.service,.name,.pill,.foot,.event{display:flex;align-items:center}
+header,.row,.toolbar,.foot{justify-content:space-between}
+header{height:92px;border-bottom:1px solid var(--line);gap:10px}
+.logo{font-size:30px;font-weight:930;letter-spacing:-.09em}
+.logo span{color:var(--accent)}
+.header-side{gap:20px}
+.header-side b{color:var(--muted);font-size:14px;font-weight:550;padding-left:20px;border-left:1px solid #44444a}
+h1,h2,p{margin:0}
+h1{font-size:clamp(34px,4.35vw,56px);font-weight:760;letter-spacing:-.066em;line-height:1.04;text-wrap:balance}
+h2{font-size:23px;font-weight:680;letter-spacing:-.046em}
+.hero{margin:46px 0 42px;gap:21px}
+.signal{width:75px;height:75px;border-radius:50%;flex:none;justify-content:center;background:color-mix(in srgb,currentColor 10%,transparent)}
+.signal svg{width:43px;height:43px}
+svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.muted,#caption,.foot,.event time,#last{color:var(--muted);font-size:13px;font-weight:480}
+#caption{margin-top:10px;font-size:15px;line-height:1.4}
+#last{display:flex;gap:7px;align-items:center;text-align:right}
+#last svg{width:15px;height:15px}
+.panel{padding:24px 27px;background:#232327;border-radius:22px}
+.toolbar{gap:12px}
+.range{padding:4px;background:#19191d;border-radius:30px;flex:none}
+button{color:var(--muted);background:none;border:0;border-radius:22px;padding:8px 14px;font:inherit;font-weight:630;font-size:13px;letter-spacing:-.02em;cursor:pointer}
+button[aria-pressed=true]{color:var(--paper);background:#414147}
+button:hover{color:white}
+button:focus-visible{outline:2px solid var(--accent)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);margin:25px 0 23px}
+.metrics>div+div{border-left:1px solid #3c3c42;padding-left:10%}
+.metrics strong{display:block;font-size:clamp(25px,3vw,34px);font-weight:670;letter-spacing:-.055em;line-height:1.24;margin-top:3px}
+#bars{height:36px;display:grid;grid-template-columns:repeat(60,1fr);gap:clamp(2px,.3vw,5px);margin-bottom:10px}
+#bars span{background-color:currentColor;border-radius:4px;position:relative}
+#bars span.gap{color:#39393f}
+#bars span:hover{filter:brightness(1.3)}
+.ok{color:var(--good)}.down{color:var(--bad)}.partial{color:var(--warn)}.gap{color:var(--muted)}
+.foot{font-size:12px}
+.foot span:nth-child(2){color:var(--muted)}
+.section{margin-top:34px}
+.service{padding:16px 0;border-bottom:1px solid var(--line);gap:18px}
+.name{margin-right:auto;gap:13px;font-size:16px;font-weight:600}
+.name svg{color:#c6c6ce}
+.pill{min-width:132px;justify-content:flex-end;gap:8px;font-size:14px;font-weight:560}
+.pill:before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%}
+.event{gap:16px;padding:11px 0;font-size:14px;line-height:1.45}
+.event time{min-width:58px}
+#events{padding-top:12px}
+footer{padding-top:24px;line-height:1.6}
+@media(max-width:650px){
+ body{width:100%;padding:0 17px 32px}
+ header{height:68px}.logo{font-size:25px}.header-side b{display:none}
+ #last{font-size:12px}.hero{margin:32px 0;gap:13px}.signal{width:50px;height:50px}.signal svg{width:30px;height:30px}
+ h1{font-size:31px}h2{font-size:20px}#caption{font-size:13px;margin-top:7px}
+ .panel{padding:18px 15px;border-radius:18px}.range{padding:3px}button{padding:7px 10px;font-size:12px}
+ .metrics{grid-template-columns:1.1fr 1fr 1fr;margin:20px 0}.metrics>div+div{padding-left:12%}
+ .metrics strong{font-size:clamp(18px,5.3vw,25px)}.metrics .muted{font-size:12px}
+ #bars{height:31px;gap:2px}.foot{font-size:11px}.section{margin-top:26px}
+ .name{font-size:14px;gap:9px}.name svg{width:18px}.service{gap:12px}.pill{font-size:12px;min-width:93px}
+ .service .muted{font-size:12px}.event{font-size:13px}.row .muted{font-size:12px}
+}
+@media(max-width:380px){.toolbar{flex-wrap:wrap}.name svg,#last svg{display:none}.metrics>div+div{padding-left:7%}.foot span:nth-child(2){display:none}.service{gap:5px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="header-side"><div class="logo">playdeck<span>.</span></div><b>Состояние сервиса</b></div>
+ <div id="last"><svg viewBox="0 0 24 24"><path d="M21 5v5h-5M3 19v-5h5M4.6 8a8.5 8.5 0 0 1 16 1M19.4 16a8.5 8.5 0 0 1-16-1"/></svg><span>Проверяем…</span></div>
+</header>
+<main>
+ <div class="hero">
+  <div class="signal gap" id="pulse"><svg viewBox="0 0 32 32"><path d="M2 17h7l4-11 6 21 4-10h7" stroke-width="2.4"/></svg></div>
+  <div><h1 role="status" id="heading">Проверяем сервис</h1><p id="caption">Ожидаем первую проверку</p></div>
+ </div>
+ <div class="panel">
+  <div class="toolbar"><h2>Доступность</h2>
+   <div class="range" role="group" aria-label="Период">
+    <button data-range="300" aria-pressed="true">5 мин</button>
+    <button data-range="900" aria-pressed="false">15 мин</button>
+    <button data-range="3600" aria-pressed="false">1 час</button>
+   </div>
+  </div>
+  <div class="metrics">
+   <div><span class="muted">Успешность</span><strong id="rate">—</strong></div>
+   <div><span class="muted">Проверки</span><strong id="count">—</strong></div>
+   <div><span class="muted">Неудачные</span><strong id="fail">—</strong></div>
+  </div>
+  <div id="bars" aria-label="Статус по интервалам"></div>
+  <div class="foot"><span id="from">—</span><span>Серый — нет данных</span><span id="to">Сейчас</span></div>
+ </div>
+ <section class="section">
+  <div class="row"><h2>Компоненты</h2><span class="muted">Каждые 5 секунд</span></div>
+  <div id="components"></div>
+ </section>
+ <section class="section"><h2>История сбоев</h2><div id="events" class="muted">Загрузка…</div></section>
+</main>
+<footer class="muted">Время ответа API включает проверку SQLite. Доступность рассчитана по фактическим проверкам за выбранный период.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const clock=t=>new Date(t*1000).toLocaleTimeString('ru-RU',{hour12:false});
+const services=[
+ ['web','Сайт','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 4 5 14 0 18M12 3c-5 4-5 14 0 18"/>'],
+ ['api','API','<path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/>'],
+ ['db','База данных','<ellipse cx="12" cy="5.5" rx="8" ry="3.5"/><path d="M4 5.5v13c0 4.7 16 4.7 16 0v-13M4 12c0 4.7 16 4.7 16 0"/>']
+];
+function duration(s){
+ if(s<60)return s+' с';
+ if(s<3600)return Math.floor(s/60)+' мин';
+ return Math.floor(s/3600)+' ч '+Math.floor(s/60)%60+' мин';
+}
+function describe(r){
+ if(r.status==='gap')return 'Перерыв в наблюдении';
+ if(r.status==='ok')return 'Работа восстановлена';
+ return services.filter(([k])=>r[k]===false).map(s=>s[1]).join(' и ')+' · сбой';
+}
+function servicesView(r){
+ $('components').innerHTML=services.map(([k,label,icon])=>{
+  const ok=r?.[k],v=r?.[k+'_ms'];
+  const ms=v==null?'—':(v<1?'<1':Math.round(v))+' мс';
+  const state=ok==null?'gap':ok?'ok':'down';
+  return '<div class="service"><div class="name"><svg viewBox="0 0 24 24">'+icon+'</svg>'+label+'</div><span class="muted">'+ms+'</span><span class="pill '+state+'">'+(ok==null?'Нет данных':ok?'Работает':'Сбой')+'</span></div>';
+ }).join('');
+}
+function statusView(r, lost=false){
+ const state=r?.status||'gap';
+ $('pulse').className='signal '+state;
+ const text={ok:'Всё работает',partial:'Есть сбой',down:'Сервис недоступен',gap:lost?'Нет связи с монитором':'Нет свежих данных'}[state];
+ if($('heading').textContent!==text)$('heading').textContent=text;
+ document.title=text+' · Playdeck';
+ $('caption').textContent=state==='ok'?'API работает без перезапуска '+duration(r.uptime):
+    state==='gap'?'Статус Playdeck неизвестен. Повторяем проверку…':
+    state==='down'?'Сайт и API не отвечают. Монитор продолжает проверку.':describe(r);
+ document.querySelector('#last span').textContent=r?'Проверено в '+clock(r.at):'Нет обновлений';
+ servicesView(r);
+}
+function display(d){
+ statusView(d.latest);
+ $('count').textContent=d.checks;
+ $('rate').textContent=d.checks?Number((d.passed/d.checks*100).toFixed(2)).toLocaleString('ru-RU')+'%':'—';
+ $('fail').textContent=d.checks-d.passed;
+ $('fail').className=d.passed===d.checks?'':'down';
+ $('from').textContent=clock(d.now-d.window);
+ $('to').textContent=clock(d.now);
+ $('bars').replaceChildren(...d.columns.map((c,i)=>{
+    const el=document.createElement('span');
+    el.className=c?.status||'gap';
+    el.title=clock(d.now-(60-i)*d.window/60)+' – '+clock(d.now-(59-i)*d.window/60)+' · '+(c?'Успешно '+(c.checks-c.failed)+' из '+c.checks:'Нет данных');
+    return el;
+ }));
+ $('events').innerHTML=d.events.map(e=>'<div class="event"><time>'+clock(e.at)+'</time><span class="'+e.status+'">'+describe(e)+'</span></div>').join('')||(d.checks?'За время наблюдения сбоев не было.':'Проверок пока нет.');
+}
+let period=300,active,timeout;
+async function refresh(){
+ clearTimeout(timeout);
+ active?.abort();
+ const request=active=new AbortController();
+ const cancel=setTimeout(()=>request.abort(),3500);
+ try{
+  const res=await fetch('/status.json?window='+period,{cache:'no-store',credentials:'omit',signal:request.signal});
+  if(!res.ok)throw Error();
+  const data=await res.json();
+  if(active===request)display(data);
+ }catch(e){if(active===request){statusView(null,true);$('to').textContent='Последние данные';}}
+ finally{clearTimeout(cancel);if(active===request)timeout=setTimeout(refresh,2500);}
+}
+for(const button of document.querySelectorAll('[data-range]')){
+ button.onclick=()=>{
+  period=Number(button.dataset.range);
+  for(const item of document.querySelectorAll('[data-range]'))item.setAttribute('aria-pressed',String(item===button));
+  refresh();
+ };
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+window.addEventListener('pageshow',refresh);
+</script>
+</body>
+</html>

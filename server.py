@@ -11,14 +11,8 @@ import sys
 import threading
 import webbrowser
 from contextlib import closing
-from time import perf_counter
-
-from prometheus_client import CollectorRegistry, Histogram, generate_latest, CONTENT_TYPE_LATEST
-from waitress import create_server
-from werkzeug.exceptions import HTTPException
-from werkzeug.utils import send_file
-from werkzeug.wrappers import Request, Response
 from pathlib import Path
+from time import perf_counter
 from urllib.parse import urlsplit
 
 # Keep the original python3 server.py launcher usable after adding NumPy.
@@ -30,6 +24,12 @@ if __name__ == "__main__" and sys.prefix == sys.base_prefix:
 # The catalog and its feature cache are loaded once, at import time.
 if __name__ == "__main__" and "--steam" in sys.argv[1:]:
     os.environ["PLAYDECK_CATALOG"] = "steam"
+
+from prometheus_client import CollectorRegistry, Histogram, generate_latest, CONTENT_TYPE_LATEST
+from waitress import create_server
+from werkzeug.exceptions import HTTPException
+from werkzeug.utils import send_file
+from werkzeug.wrappers import Request, Response
 
 from backend import storage
 from backend.bandit.inputs import STEAM
@@ -68,6 +68,7 @@ class Application:
         self.adaptive = adaptive
         self.cookie_name = cookie_name
         self.secure = secure
+        self.started = perf_counter()
         self.metrics = metrics
         self.registry = CollectorRegistry()
         self.timer = Histogram("playdeck_request_seconds", "HTTP handling, excluding transfer",
@@ -111,9 +112,15 @@ class Application:
         path = req.path
         if req.method in ("GET", "HEAD"):
             if path == "/healthz":
-                with closing(storage.connect()) as db:
-                    db.execute("SELECT id FROM profiles LIMIT 1").fetchone()
-                return self.json({"ok": True})
+                # Probe actual storage without creating sessions, events or a missing DB.
+                result = {"uptime": int(perf_counter() - self.started)}
+                start = perf_counter()
+                try:
+                    storage.check_ready()
+                except sqlite3.Error:
+                    return self.json({**result, "ok": False, "database": False}, 503)
+                return self.json({**result, "ok": True, "database": True,
+                                  "db_ms": round(1000 * (perf_counter() - start), 2)})
             if path == "/metrics":
                 if not self.metrics:
                     raise ApiError("Маршрут не найден.", 404)
