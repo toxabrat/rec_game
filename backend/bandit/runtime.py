@@ -9,10 +9,10 @@ BETA = 0.0
 PARAMETERS = dict(tau=0.1, gamma=0.4, beta=BETA, reg=0.1)
 
 
-def click_bonus(similarity, index, reactions, clicks):
-    """Weak implicit feedback. Two store visits saturate, explicit skips win."""
-    anchors = [(index[k], .08 if n == 1 else .12) for k, n in (clicks or {}).items()
-               if k in index and n > 0 and reactions.get(k) != "skip"]
+def click_bonus(similarity, index, reactions, click_weights):
+    """Use only the strongest match. An explicit skip vetoes that anchor."""
+    anchors = [(index[k], weight) for k, weight in (click_weights or {}).items()
+               if k in index and weight > 0 and reactions.get(k) != "skip"]
     if not anchors:
         return 0.
     columns, weights = zip(*anchors)
@@ -57,13 +57,13 @@ class GameBandit:
                 rec.feedback(self.index[key], kind == "like")
         return rec
 
-    def rank(self, genres, reactions, owned, allowed=None, *, include_reviewed=False, clicks=None):
+    def rank(self, genres, reactions, owned, allowed=None, *, include_reviewed=False, click_weights=None):
         eligible = set(self.ids if allowed is None else allowed).difference(owned)
         if not eligible:
             return []
         rec = self.profile(genres, reactions)
-        bonus = click_bonus(self.S, self.index, reactions, clicks)
-        if clicks:
+        bonus = click_bonus(self.S, self.index, reactions, click_weights)
+        if click_weights:
             scores = rec.scores()[0] + bonus
             order = np.argsort(-scores, kind="stable")
             order = order[np.isfinite(scores[order])]

@@ -6,8 +6,8 @@ ENGINE = GameBandit()
 RANKER = ENGINE.info()["method"]
 
 
-def rank_feed(genres, reactions, owned, allowed=None, *, include_reviewed=False, clicks=None):
-    return ENGINE.rank(genres, reactions, owned, allowed, include_reviewed=include_reviewed, clicks=clicks)
+def rank_feed(genres, reactions, owned, allowed=None, *, include_reviewed=False, click_weights=None):
+    return ENGINE.rank(genres, reactions, owned, allowed, include_reviewed=include_reviewed, click_weights=click_weights)
 
 
 def _baseline(period):

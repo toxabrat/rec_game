@@ -5,6 +5,7 @@ import secrets
 import sqlite3
 from pathlib import Path
 
+from .clicks import profile_weights
 from .telemetry import timed_rank
 from .catalog import BY_ID, GAMES, GENRES, ENGINE, rank_feed, trends
 
@@ -171,9 +172,7 @@ def state(db, profile, adaptive=None):
     saved = [r[0] for r in db.execute("SELECT game FROM saved WHERE profile=? ORDER BY rowid DESC", (profile,)) if r[0] in BY_ID]
     owned = [r[0] for r in db.execute("SELECT game FROM owned WHERE profile=? ORDER BY rowid DESC", (profile,)) if r[0] in BY_ID]
     seen = {r[0] for r in db.execute("SELECT game FROM seen WHERE profile=?", (profile,))}
-    clicks = dict(db.execute("""SELECT game,min(2,count(*)) FROM events
-                         WHERE profile=? AND kind IN ('store_open','launch_click')
-                         AND detail IN ('feed','collection','trend') GROUP BY game""", (profile,)))
+    click_weights = profile_weights(db, profile)
     current = user["current_game"]
     pool = [g["id"] for g in GAMES]
     strict = bool(user["strict_genres"] and genres)
@@ -208,7 +207,7 @@ def state(db, profile, adaptive=None):
         return game == last, reactions.get(game) == "like"
 
     if adaptive is None:
-        feed = timed_rank(rank_feed, genres, reactions, owned, allowed, include_reviewed=True, clicks=clicks)
+        feed = timed_rank(rank_feed, genres, reactions, owned, allowed, include_reviewed=True, click_weights=click_weights)
         feed.sort(key=priority)
         if current:
             feed.remove(current)
@@ -220,7 +219,7 @@ def state(db, profile, adaptive=None):
         previous = db.execute("""SELECT game, COUNT(*) OVER () AS answered FROM events
                                  WHERE profile=? AND detail='feed' AND kind IN ('like','skip','pass')
                                  ORDER BY id DESC LIMIT 2""", (profile,)).fetchall()
-        signals = {"clicks": clicks} if clicks and adaptive.info()["method"] in ("bandit_plus", "fusion") else {}
+        signals = {"click_weights": click_weights} if click_weights and adaptive.info()["method"] in ("bandit_plus", "fusion") else {}
         feed, model = timed_rank(adaptive.rank, genres, reactions, allowed, current=current, priority=priority,
                                     **signals,
                                     recent=[r["game"] for r in previous],

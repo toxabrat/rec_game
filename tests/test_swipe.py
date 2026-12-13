@@ -1,6 +1,7 @@
 """Contracts shared by the WSGI server and single-request client."""
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
+from datetime import timedelta
 import os
 from pathlib import Path
 import tempfile
@@ -12,6 +13,7 @@ from werkzeug.test import Client
 
 from backend import storage
 from backend.bandit.runtime import click_bonus
+from backend.clicks import click_weight, profile_weights
 from server import Application
 
 
@@ -110,17 +112,56 @@ class SwipeTest(unittest.TestCase):
         self.client.get("/play/" + target + "?from=baseline")
         self.assertEqual(self.client.get("/api/state").json["feed"], before["feed"])
         with patch("backend.bandit.runtime.click_bonus", wraps=click_bonus) as boost:
-            for i, origin in enumerate(("feed", "collection", "collection"), 1):
+            for origin in ("feed", "collection", "trend"):
                 self.assertEqual(self.client.get("/play/" + target + "?from=" + origin).status_code, 302)
                 after = self.client.get("/api/state").json
-                self.assertEqual(boost.call_args.args[-1], {target: min(2, i)})
+                self.assertEqual(boost.call_args.args[-1], {target: .08})
                 self.assertEqual(after["current"], before["current"])
                 self.assertFalse(after["reactions"])
             self.assertNotEqual(before["feed"], after["feed"])
-        self.assertEqual(storage.ENGINE.rank([], {target:"skip"}, (), clicks={target:2}),
+        events = self.client.get("/api/history").json["events"]
+        self.assertEqual(sum(r["kind"] == "launch_click" for r in events), 4)
+        self.assertEqual(storage.ENGINE.rank([], {target:"skip"}, (), click_weights={target:.12}),
                          storage.ENGINE.rank([], {target:"skip"}, ()))
         self.client.post("/api/reset", json={"confirm":True})
         self.assertEqual(self.client.get("/api/state").json["feed"], storage.ENGINE.ids)
+
+    def test_time_weight_and_cap(self):
+        self.assertEqual(click_weight(None), .08)
+        self.assertEqual(click_weight(timedelta(minutes=119)), .08)
+        self.assertAlmostEqual(click_weight(timedelta(hours=2)), .08 + .04 / 12)
+        self.assertAlmostEqual(click_weight(timedelta(hours=6)), .09)
+        self.assertAlmostEqual(click_weight(timedelta(hours=12)), .10)
+        self.assertEqual(click_weight(timedelta(days=1)), .12)
+        self.assertEqual(click_weight(timedelta(days=30)), .12)
+
+    def test_returns_use_the_last_two_accepted_clicks(self):
+        with closing(storage.connect()) as db:
+            profile, _ = storage.guest(db)
+            other, _ = storage.guest(db)
+
+            def visit(at, game="a", lane="feed", owner=profile, kind="store_open"):
+                db.execute("INSERT INTO events(profile,kind,game,detail,at) VALUES(?,?,?,?,?)",
+                           (owner, kind, game, lane, "2026-01-" + at + "Z"))
+
+            visit("01T23:00:00.000")
+            visit("02T00:59:59.999", lane="collection")
+            visit("02T01:00:00.000", lane="baseline")
+            visit("02T01:00:00.000", kind="details")
+            visit("02T01:00:00.000", owner=other)
+            self.assertEqual(profile_weights(db, profile), {"a":click_weight(None)})
+            visit("02T01:00:00.000", lane="trend")
+            self.assertEqual(profile_weights(db, profile)["a"], click_weight(timedelta(hours=2)))
+            visit("02T01:30:00.000", game="b", kind="launch_click")
+            visit("03T01:00:00.000", lane="collection")
+            visit("03T02:59:59.999")
+            self.assertEqual(profile_weights(db, profile), {"a":click_weight(timedelta(days=1)),
+                                                            "b":click_weight(None)})
+            visit("03T07:00:00.000")
+            self.assertEqual(profile_weights(db, profile)["a"], click_weight(timedelta(hours=6)))
+            self.assertEqual(profile_weights(db, other), {"a":click_weight(None)})
+            self.assertEqual(db.execute("SELECT count(*) FROM events WHERE profile=? AND game='a'",
+                                        (profile,)).fetchone()[0], 8)
 
     def test_writer_rollback_releases_queue_and_keeps_profiles_isolated(self):
         with closing(storage.connect()) as db:

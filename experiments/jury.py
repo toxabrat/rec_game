@@ -39,15 +39,15 @@ def inputs(steam, index):
         yield p, pool, labels
 
 
-def rank(model, genres, history, pool, clicks=None):
+def rank(model, genres, history, pool, click_weights=None):
     """The serving implementation receives candidate IDs, never evaluation labels."""
     from backend.catalog import ENGINE
     if model is None:
         return [k for k in ENGINE.ids if k in pool]
     if model.info()["method"] == "game_bandit":
-        return model.rank(genres, history, (), pool, clicks=clicks)
+        return model.rank(genres, history, (), pool, click_weights=click_weights)
     return model.rank(genres, history, pool, recent=list(history)[:2],
-                      answered=len(history), clicks=clicks)[0]
+                      answered=len(history), click_weights=click_weights)[0]
 
 
 def timed(fn):

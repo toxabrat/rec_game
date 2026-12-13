@@ -84,11 +84,12 @@ def measure(models, samples):
         if liked and rejected:
             full = models["full"]
             partial = {k:v for k,v in history.items() if k != liked}
-            for n in (1, 2):
-                orders[f"like_click{n}"] = rank(full, genres, history, pool, {liked:n})
-                orders[f"only_click{n}"] = rank(full, genres, partial, pool, {liked:n})
+            # Reproduce the original frozen count-only experiment, without timestamps.
+            for n, weight in ((1, .08), (2, .12)):
+                orders[f"like_click{n}"] = rank(full, genres, history, pool, {liked:weight})
+                orders[f"only_click{n}"] = rank(full, genres, partial, pool, {liked:weight})
             orders["missing_like"] = rank(full, genres, partial, pool)
-            assert rank(full, genres, history, pool, {rejected:2}) == orders["full"]
+            assert rank(full, genres, history, pool, {rejected:.12}) == orders["full"]
         data = {}
         for key, order in orders.items():
             assert len(order) == len(pool) and set(order) == pool
