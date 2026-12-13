@@ -1,4 +1,4 @@
-"""Run both deployed models offline: python -m experiments.jury [--save]."""
+"""Evaluate the default multimodal model on both catalogs offline."""
 import argparse
 import json
 import os
@@ -63,8 +63,9 @@ def timed(fn):
 
 def trial(steam):
     from backend.catalog import ENGINE
-    from backend.bandit.plus import BanditPlus
-    model = BanditPlus(ENGINE) if steam else ENGINE
+    from backend.bandit.fusion import production_model
+    model = production_model(ENGINE)
+    assert model.info()["catalog"] == ("steam" if steam else "yandex")
     rows = []
     for p, pool, labels in inputs(steam, ENGINE.ids):
         responses, genres = p["feedback"], p["genres"]
@@ -87,7 +88,8 @@ def trial(steam):
     assert all(r["fixed"]["top"] == rows[0]["fixed"]["top"] for r in rows)
     averages = {method: {k: mean(r[method][k] for r in rows) for k in ("ms", "precision5", "ndcg5")}
                 for method in ("fixed", "model")}
-    return dict(method=model.info()["method"], synthetic=True, k=5, repeats=REPEATS, profiles=rows, mean=averages)
+    return dict(method=model.info()["method"], config=model.info(), synthetic=True, k=5,
+                repeats=REPEATS, profiles=rows, mean=averages)
 
 
 def run_both(module, callback, display, filename):

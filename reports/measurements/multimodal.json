@@ -1,0 +1,1923 @@
+{
+  "steam": {
+    "synthetic": true,
+    "config": {
+      "method": "bandit_plus",
+      "encoder": "GulkoA/gamespace.2",
+      "revision": "a13138659fe72ac47585acd66847b337ace1f8d7",
+      "kernel": "linear",
+      "games": 200,
+      "tau": 0.1,
+      "gamma": 0.4,
+      "beta": 0.0,
+      "reg": 0.1,
+      "catalog": "steam",
+      "language": "english",
+      "tuning": {
+        "prior": 0.2,
+        "tags": 0.65,
+        "variety": 0.1,
+        "period": 5,
+        "follow": 0.4,
+        "after_skips": 2,
+        "on_likes": true,
+        "reach": 0.65,
+        "discovery_gap": 0.15
+      },
+      "fusion_encoder": "brunoramos09/game-similarity-bge-small",
+      "fusion_revision": "fd0972f93284f9608f66967ee0eb262b281d7d9a",
+      "visual_encoder": "google/siglip2-base-patch16-256",
+      "visual_revision": "3f9f96cb90da5dbc758b01813f2f6f1aee24c1ab",
+      "images": 979,
+      "weights": {
+        "text": 0.35,
+        "genre": 0.15,
+        "visual": 0.5
+      },
+      "fusion_share": 0.4
+    },
+    "summary": {
+      "fixed": {
+        "hits": 5,
+        "slots": 55,
+        "changed": 11,
+        "precision5": 0.09090909090909091,
+        "ndcg5": 0.10608813157467012,
+        "genres": 4
+      },
+      "previous": {
+        "hits": 41,
+        "slots": 55,
+        "changed": 10,
+        "precision5": 0.7454545454545455,
+        "ndcg5": 0.8757893646833984,
+        "genres": 2.3636363636363638
+      },
+      "no_visual": {
+        "hits": 40,
+        "slots": 55,
+        "changed": 9,
+        "precision5": 0.7272727272727273,
+        "ndcg5": 0.856693610380997,
+        "genres": 2.4545454545454546
+      },
+      "no_tag_kernel": {
+        "hits": 37,
+        "slots": 55,
+        "changed": 11,
+        "precision5": 0.6727272727272727,
+        "ndcg5": 0.7553968549842429,
+        "genres": 2.272727272727273
+      },
+      "no_diversity": {
+        "hits": 43,
+        "slots": 55,
+        "changed": 4,
+        "precision5": 0.7818181818181819,
+        "ndcg5": 0.9006732457219635,
+        "genres": 2.3636363636363638
+      },
+      "full": {
+        "hits": 41,
+        "slots": 55,
+        "changed": 0,
+        "precision5": 0.7454545454545455,
+        "ndcg5": 0.8746803450111649,
+        "genres": 2.4545454545454546
+      }
+    },
+    "profiles": [
+      {
+        "profile": "street",
+        "genres": [
+          "Racing"
+        ],
+        "history": {
+          "steam-1332010": "skip",
+          "steam-242760": "skip",
+          "steam-814380": "skip",
+          "steam-646910": "like",
+          "steam-291550": "skip",
+          "steam-1551360": "like"
+        },
+        "labels": [
+          "steam-1222680",
+          "steam-1262580",
+          "steam-1846380",
+          "steam-3240220"
+        ],
+        "candidates": 56,
+        "results": {
+          "fixed": {
+            "top": [
+              "steam-1174180",
+              "steam-413150",
+              "steam-1778820",
+              "steam-1245620",
+              "steam-3240220"
+            ],
+            "genres": 4,
+            "precision5": 0.2,
+            "ndcg5": 0.15101961822780524
+          },
+          "previous": {
+            "top": [
+              "steam-1846380",
+              "steam-1222680",
+              "steam-1262580",
+              "steam-3240220",
+              "steam-1238840"
+            ],
+            "genres": 2,
+            "precision5": 0.8,
+            "ndcg5": 1.0
+          },
+          "no_visual": {
+            "top": [
+              "steam-1222680",
+              "steam-1846380",
+              "steam-1262580",
+              "steam-3240220",
+              "steam-1238840"
+            ],
+            "genres": 2,
+            "precision5": 0.8,
+            "ndcg5": 1.0
+          },
+          "no_tag_kernel": {
+            "top": [
+              "steam-1846380",
+              "steam-1222680",
+              "steam-3240220",
+              "steam-1262580",
+              "steam-1238840"
+            ],
+            "genres": 2,
+            "precision5": 0.8,
+            "ndcg5": 1.0
+          },
+          "no_diversity": {
+            "top": [
+              "steam-1222680",
+              "steam-1846380",
+              "steam-1262580",
+              "steam-3240220",
+              "steam-1238840"
+            ],
+            "genres": 2,
+            "precision5": 0.8,
+            "ndcg5": 1.0
+          },
+          "full": {
+            "top": [
+              "steam-1222680",
+              "steam-1846380",
+              "steam-1262580",
+              "steam-3240220",
+              "steam-1238840"
+            ],
+            "genres": 2,
+            "precision5": 0.8,
+            "ndcg5": 1.0
+          }
+        }
+      },
+      {
+        "profile": "fight",
+        "genres": [
+          "Fighting"
+        ],
+        "history": {
+          "steam-1332010": "skip",
+          "steam-242760": "skip",
+          "steam-814380": "skip",
+          "steam-976310": "like",
+          "steam-1551360": "skip",
+          "steam-291550": "like"
+        },
+        "labels": [
+          "steam-1203220",
+          "steam-1364780",
+          "steam-1778820"
+        ],
+        "candidates": 56,
+        "results": {
+          "fixed": {
+            "top": [
+              "steam-1174180",
+              "steam-413150",
+              "steam-1778820",
+              "steam-1245620",
+              "steam-3240220"
+            ],
+            "genres": 4,
+            "precision5": 0.2,
+            "ndcg5": 0.23463936301137822
+          },
+          "previous": {
+            "top": [
+              "steam-1364780",
+              "steam-1778820",
+              "steam-1203220",
+              "steam-240",
+              "steam-1172380"
+            ],
+            "genres": 4,
+            "precision5": 0.6,
+            "ndcg5": 1.0
+          },
+          "no_visual": {
+            "top": [
+              "steam-1778820",
+              "steam-1364780",
+              "steam-1203220",
+              "steam-240",
+              "steam-1599340"
+            ],
+            "genres": 4,
+            "precision5": 0.6,
+            "ndcg5": 1.0
+          },
+          "no_tag_kernel": {
+            "top": [
+              "steam-1778820",
+              "steam-1364780",
+              "steam-1203220",
+              "steam-374320",
+              "steam-240"
+            ],
+            "genres": 4,
+            "precision5": 0.6,
+            "ndcg5": 1.0
+          },
+          "no_diversity": {
+            "top": [
+              "steam-1364780",
+              "steam-1778820",
+              "steam-1203220",
+              "steam-1599340",
+              "steam-1142710"
+            ],
+            "genres": 4,
+            "precision5": 0.6,
+            "ndcg5": 1.0
+          },
+          "full": {
+            "top": [
+              "steam-1364780",
+              "steam-1778820",
+              "steam-1203220",
+              "steam-1599340",
+              "steam-1142710"
+            ],
+            "genres": 4,
+            "precision5": 0.6,
+            "ndcg5": 1.0
+          }
+        }
+      },
+      {
+        "profile": "boss",
+        "genres": [
+          "RPG"
+        ],
+        "history": {
+          "steam-1332010": "skip",
+          "steam-242760": "skip",
+          "steam-291550": "skip",
+          "steam-582010": "like",
+          "steam-1551360": "skip",
+          "steam-814380": "like"
+        },
+        "labels": [
+          "steam-1172380",
+          "steam-1245620",
+          "steam-1774580",
+          "steam-2246340",
+          "steam-374320"
+        ],
+        "candidates": 56,
+        "results": {
+          "fixed": {
+            "top": [
+              "steam-1174180",
+              "steam-413150",
+              "steam-1778820",
+              "steam-1245620",
+              "steam-3240220"
+            ],
+            "genres": 4,
+            "precision5": 0.2,
+            "ndcg5": 0.14606834984270645
+          },
+          "previous": {
+            "top": [
+              "steam-374320",
+              "steam-1245620",
+              "steam-2694490",
+              "steam-1599340",
+              "steam-582160"
+            ],
+            "genres": 1,
+            "precision5": 0.4,
+            "ndcg5": 0.5531464700081437
+          },
+          "no_visual": {
+            "top": [
+              "steam-374320",
+              "steam-1245620",
+              "steam-2694490",
+              "steam-2246340",
+              "steam-582160"
+            ],
+            "genres": 2,
+            "precision5": 0.6,
+            "ndcg5": 0.6992148198508501
+          },
+          "no_tag_kernel": {
+            "top": [
+              "steam-374320",
+              "steam-812140",
+              "steam-582160",
+              "steam-2246340",
+              "steam-1245620"
+            ],
+            "genres": 2,
+            "precision5": 0.6,
+            "ndcg5": 0.6164336326286644
+          },
+          "no_diversity": {
+            "top": [
+              "steam-374320",
+              "steam-1245620",
+              "steam-2246340",
+              "steam-2694490",
+              "steam-1599340"
+            ],
+            "genres": 2,
+            "precision5": 0.6,
+            "ndcg5": 0.7227265726449519
+          },
+          "full": {
+            "top": [
+              "steam-374320",
+              "steam-1245620",
+              "steam-2694490",
+              "steam-2246340",
+              "steam-1599340"
+            ],
+            "genres": 2,
+            "precision5": 0.6,
+            "ndcg5": 0.6992148198508501
+          }
+        }
+      },
+      {
+        "profile": "craft",
+        "genres": [
+          "Survival"
+        ],
+        "history": {
+          "steam-1332010": "skip",
+          "steam-814380": "skip",
+          "steam-291550": "skip",
+          "steam-1326470": "like",
+          "steam-1551360": "skip",
+          "steam-242760": "like"
+        },
+        "labels": [
+          "steam-1604030",
+          "steam-221100",
+          "steam-251570",
+          "steam-252490",
+          "steam-304930"
+        ],
+        "candidates": 56,
+        "results": {
+          "fixed": {
+            "top": [
+              "steam-1174180",
+              "steam-413150",
+              "steam-1778820",
+              "steam-1245620",
+              "steam-3240220"
+            ],
+            "genres": 4,
+            "precision5": 0.0,
+            "ndcg5": 0.0
+          },
+          "previous": {
+            "top": [
+              "steam-252490",
+              "steam-251570",
+              "steam-221100",
+              "steam-1604030",
+              "steam-1304930"
+            ],
+            "genres": 2,
+            "precision5": 0.8,
+            "ndcg5": 0.8687949224876582
+          },
+          "no_visual": {
+            "top": [
+              "steam-252490",
+              "steam-251570",
+              "steam-221100",
+              "steam-1604030",
+              "steam-1304930"
+            ],
+            "genres": 2,
+            "precision5": 0.8,
+            "ndcg5": 0.8687949224876582
+          },
+          "no_tag_kernel": {
+            "top": [
+              "steam-251570",
+              "steam-252490",
+              "steam-221100",
+              "steam-1304930",
+              "steam-304930"
+            ],
+            "genres": 2,
+            "precision5": 0.8,
+            "ndcg5": 0.8539316501572937
+          },
+          "no_diversity": {
+            "top": [
+              "steam-252490",
+              "steam-251570",
+              "steam-221100",
+              "steam-1604030",
+              "steam-1304930"
+            ],
+            "genres": 2,
+            "precision5": 0.8,
+            "ndcg5": 0.8687949224876582
+          },
+          "full": {
+            "top": [
+              "steam-252490",
+              "steam-251570",
+              "steam-221100",
+              "steam-1604030",
+              "steam-1304930"
+            ],
+            "genres": 2,
+            "precision5": 0.8,
+            "ndcg5": 0.8687949224876582
+          }
+        }
+      },
+      {
+        "profile": "story",
+        "genres": [
+          "Adventure"
+        ],
+        "history": {
+          "steam-242760": "skip",
+          "steam-814380": "skip",
+          "steam-291550": "skip",
+          "steam-1222140": "like",
+          "steam-1551360": "skip",
+          "steam-1332010": "like"
+        },
+        "labels": [
+          "steam-1174180",
+          "steam-1659420",
+          "steam-203160",
+          "steam-319630",
+          "steam-383870",
+          "steam-391220"
+        ],
+        "candidates": 56,
+        "results": {
+          "fixed": {
+            "top": [
+              "steam-1174180",
+              "steam-413150",
+              "steam-1778820",
+              "steam-1245620",
+              "steam-3240220"
+            ],
+            "genres": 4,
+            "precision5": 0.2,
+            "ndcg5": 0.3391602052736161
+          },
+          "previous": {
+            "top": [
+              "steam-319630",
+              "steam-1659420",
+              "steam-383870",
+              "steam-203160",
+              "steam-1817070"
+            ],
+            "genres": 3,
+            "precision5": 0.8,
+            "ndcg5": 0.8687949224876582
+          },
+          "no_visual": {
+            "top": [
+              "steam-319630",
+              "steam-1659420",
+              "steam-383870",
+              "steam-203160",
+              "steam-391220"
+            ],
+            "genres": 2,
+            "precision5": 1.0,
+            "ndcg5": 1.0
+          },
+          "no_tag_kernel": {
+            "top": [
+              "steam-1659420",
+              "steam-319630",
+              "steam-383870",
+              "steam-447040",
+              "steam-203160"
+            ],
+            "genres": 3,
+            "precision5": 0.8,
+            "ndcg5": 0.8539316501572937
+          },
+          "no_diversity": {
+            "top": [
+              "steam-319630",
+              "steam-1659420",
+              "steam-203160",
+              "steam-383870",
+              "steam-391220"
+            ],
+            "genres": 2,
+            "precision5": 1.0,
+            "ndcg5": 1.0
+          },
+          "full": {
+            "top": [
+              "steam-319630",
+              "steam-1659420",
+              "steam-203160",
+              "steam-383870",
+              "steam-1817070"
+            ],
+            "genres": 3,
+            "precision5": 0.8,
+            "ndcg5": 0.8687949224876582
+          }
+        }
+      },
+      {
+        "profile": "scary",
+        "genres": [
+          "Horror"
+        ],
+        "history": {
+          "steam-242760": "skip",
+          "steam-814380": "skip",
+          "steam-291550": "skip",
+          "steam-381210": "like",
+          "steam-1551360": "skip",
+          "steam-550": "like"
+        },
+        "labels": [
+          "steam-1304930",
+          "steam-1966720",
+          "steam-3241660",
+          "steam-594650",
+          "steam-739630"
+        ],
+        "candidates": 56,
+        "results": {
+          "fixed": {
+            "top": [
+              "steam-1174180",
+              "steam-413150",
+              "steam-1778820",
+              "steam-1245620",
+              "steam-3240220"
+            ],
+            "genres": 4,
+            "precision5": 0.0,
+            "ndcg5": 0.0
+          },
+          "previous": {
+            "top": [
+              "steam-1304930",
+              "steam-3241660",
+              "steam-221100",
+              "steam-1966720",
+              "steam-594650"
+            ],
+            "genres": 3,
+            "precision5": 0.8,
+            "ndcg5": 0.830419897363192
+          },
+          "no_visual": {
+            "top": [
+              "steam-1304930",
+              "steam-3241660",
+              "steam-240",
+              "steam-221100",
+              "steam-1966720"
+            ],
+            "genres": 3,
+            "precision5": 0.6,
+            "ndcg5": 0.6843515475204855
+          },
+          "no_tag_kernel": {
+            "top": [
+              "steam-1304930",
+              "steam-240",
+              "steam-3241660",
+              "steam-460930",
+              "steam-739630"
+            ],
+            "genres": 2,
+            "precision5": 0.6,
+            "ndcg5": 0.639945385422766
+          },
+          "no_diversity": {
+            "top": [
+              "steam-1304930",
+              "steam-3241660",
+              "steam-221100",
+              "steam-1966720",
+              "steam-594650"
+            ],
+            "genres": 3,
+            "precision5": 0.8,
+            "ndcg5": 0.830419897363192
+          },
+          "full": {
+            "top": [
+              "steam-1304930",
+              "steam-3241660",
+              "steam-221100",
+              "steam-1966720",
+              "steam-240"
+            ],
+            "genres": 3,
+            "precision5": 0.6,
+            "ndcg5": 0.6992148198508501
+          }
+        }
+      },
+      {
+        "profile": "team",
+        "genres": [
+          "Shooter"
+        ],
+        "history": {
+          "steam-242760": "skip",
+          "steam-814380": "skip",
+          "steam-291550": "skip",
+          "steam-359550": "like",
+          "steam-1551360": "skip",
+          "steam-730": "like"
+        },
+        "labels": [
+          "steam-1144200",
+          "steam-1238810",
+          "steam-1238840",
+          "steam-1517290",
+          "steam-240",
+          "steam-393380",
+          "steam-460930",
+          "steam-578080"
+        ],
+        "candidates": 56,
+        "results": {
+          "fixed": {
+            "top": [
+              "steam-1174180",
+              "steam-413150",
+              "steam-1778820",
+              "steam-1245620",
+              "steam-3240220"
+            ],
+            "genres": 4,
+            "precision5": 0.0,
+            "ndcg5": 0.0
+          },
+          "previous": {
+            "top": [
+              "steam-240",
+              "steam-1517290",
+              "steam-1238810",
+              "steam-460930",
+              "steam-578080"
+            ],
+            "genres": 2,
+            "precision5": 1.0,
+            "ndcg5": 1.0
+          },
+          "no_visual": {
+            "top": [
+              "steam-240",
+              "steam-1238810",
+              "steam-578080",
+              "steam-1517290",
+              "steam-460930"
+            ],
+            "genres": 2,
+            "precision5": 1.0,
+            "ndcg5": 1.0
+          },
+          "no_tag_kernel": {
+            "top": [
+              "steam-240",
+              "steam-1238810",
+              "steam-460930",
+              "steam-1238840",
+              "steam-578080"
+            ],
+            "genres": 2,
+            "precision5": 1.0,
+            "ndcg5": 1.0
+          },
+          "no_diversity": {
+            "top": [
+              "steam-240",
+              "steam-1517290",
+              "steam-1238810",
+              "steam-578080",
+              "steam-460930"
+            ],
+            "genres": 2,
+            "precision5": 1.0,
+            "ndcg5": 1.0
+          },
+          "full": {
+            "top": [
+              "steam-240",
+              "steam-1517290",
+              "steam-1238810",
+              "steam-578080",
+              "steam-460930"
+            ],
+            "genres": 2,
+            "precision5": 1.0,
+            "ndcg5": 1.0
+          }
+        }
+      },
+      {
+        "profile": "empire",
+        "genres": [
+          "Strategy"
+        ],
+        "history": {
+          "steam-242760": "skip",
+          "steam-814380": "skip",
+          "steam-291550": "skip",
+          "steam-8930": "like",
+          "steam-1551360": "skip",
+          "steam-289070": "like"
+        },
+        "labels": [
+          "steam-1142710",
+          "steam-1158310",
+          "steam-236850",
+          "steam-261550",
+          "steam-281990",
+          "steam-394360"
+        ],
+        "candidates": 56,
+        "results": {
+          "fixed": {
+            "top": [
+              "steam-1174180",
+              "steam-413150",
+              "steam-1778820",
+              "steam-1245620",
+              "steam-3240220"
+            ],
+            "genres": 4,
+            "precision5": 0.0,
+            "ndcg5": 0.0
+          },
+          "previous": {
+            "top": [
+              "steam-236850",
+              "steam-281990",
+              "steam-1158310",
+              "steam-1142710",
+              "steam-394360"
+            ],
+            "genres": 1,
+            "precision5": 1.0,
+            "ndcg5": 1.0
+          },
+          "no_visual": {
+            "top": [
+              "steam-236850",
+              "steam-281990",
+              "steam-394360",
+              "steam-1158310",
+              "steam-1142710"
+            ],
+            "genres": 1,
+            "precision5": 1.0,
+            "ndcg5": 1.0
+          },
+          "no_tag_kernel": {
+            "top": [
+              "steam-236850",
+              "steam-281990",
+              "steam-394360",
+              "steam-1158310",
+              "steam-1142710"
+            ],
+            "genres": 1,
+            "precision5": 1.0,
+            "ndcg5": 1.0
+          },
+          "no_diversity": {
+            "top": [
+              "steam-236850",
+              "steam-281990",
+              "steam-1158310",
+              "steam-394360",
+              "steam-1142710"
+            ],
+            "genres": 1,
+            "precision5": 1.0,
+            "ndcg5": 1.0
+          },
+          "full": {
+            "top": [
+              "steam-236850",
+              "steam-281990",
+              "steam-1158310",
+              "steam-394360",
+              "steam-1142710"
+            ],
+            "genres": 1,
+            "precision5": 1.0,
+            "ndcg5": 1.0
+          }
+        }
+      },
+      {
+        "profile": "world",
+        "genres": [
+          "Open World"
+        ],
+        "history": {
+          "steam-242760": "skip",
+          "steam-814380": "skip",
+          "steam-291550": "skip",
+          "steam-12210": "like",
+          "steam-1551360": "skip",
+          "steam-1091500": "like"
+        },
+        "labels": [
+          "steam-1817070",
+          "steam-220240",
+          "steam-225540",
+          "steam-447040",
+          "steam-552520",
+          "steam-582160",
+          "steam-812140"
+        ],
+        "candidates": 56,
+        "results": {
+          "fixed": {
+            "top": [
+              "steam-1174180",
+              "steam-413150",
+              "steam-1778820",
+              "steam-1245620",
+              "steam-3240220"
+            ],
+            "genres": 4,
+            "precision5": 0.0,
+            "ndcg5": 0.0
+          },
+          "previous": {
+            "top": [
+              "steam-3240220",
+              "steam-225540",
+              "steam-447040",
+              "steam-220240",
+              "steam-460930"
+            ],
+            "genres": 2,
+            "precision5": 0.6,
+            "ndcg5": 0.5296347172140421
+          },
+          "no_visual": {
+            "top": [
+              "steam-3240220",
+              "steam-447040",
+              "steam-225540",
+              "steam-1174180",
+              "steam-391220"
+            ],
+            "genres": 3,
+            "precision5": 0.4,
+            "ndcg5": 0.38356636737133565
+          },
+          "no_tag_kernel": {
+            "top": [
+              "steam-3240220",
+              "steam-447040",
+              "steam-225540",
+              "steam-1817070",
+              "steam-391220"
+            ],
+            "genres": 3,
+            "precision5": 0.6,
+            "ndcg5": 0.5296347172140421
+          },
+          "no_diversity": {
+            "top": [
+              "steam-3240220",
+              "steam-447040",
+              "steam-225540",
+              "steam-220240",
+              "steam-1174180"
+            ],
+            "genres": 2,
+            "precision5": 0.6,
+            "ndcg5": 0.5296347172140421
+          },
+          "full": {
+            "top": [
+              "steam-3240220",
+              "steam-447040",
+              "steam-225540",
+              "steam-220240",
+              "steam-1174180"
+            ],
+            "genres": 2,
+            "precision5": 0.6,
+            "ndcg5": 0.5296347172140421
+          }
+        }
+      },
+      {
+        "profile": "loot",
+        "genres": [
+          "Action"
+        ],
+        "history": {
+          "steam-242760": "skip",
+          "steam-814380": "skip",
+          "steam-291550": "skip",
+          "steam-49520": "like",
+          "steam-1551360": "skip",
+          "steam-230410": "like"
+        },
+        "labels": [
+          "steam-1599340",
+          "steam-219990",
+          "steam-238960",
+          "steam-2694490"
+        ],
+        "candidates": 56,
+        "results": {
+          "fixed": {
+            "top": [
+              "steam-1174180",
+              "steam-413150",
+              "steam-1778820",
+              "steam-1245620",
+              "steam-3240220"
+            ],
+            "genres": 4,
+            "precision5": 0.0,
+            "ndcg5": 0.0
+          },
+          "previous": {
+            "top": [
+              "steam-1599340",
+              "steam-238960",
+              "steam-219990",
+              "steam-1238810",
+              "steam-2694490"
+            ],
+            "genres": 2,
+            "precision5": 0.8,
+            "ndcg5": 0.9828920819566879
+          },
+          "no_visual": {
+            "top": [
+              "steam-1599340",
+              "steam-238960",
+              "steam-1238810",
+              "steam-240",
+              "steam-219990"
+            ],
+            "genres": 2,
+            "precision5": 0.6,
+            "ndcg5": 0.787702056960637
+          },
+          "no_tag_kernel": {
+            "top": [
+              "steam-1238810",
+              "steam-240",
+              "steam-1599340",
+              "steam-374320",
+              "steam-238960"
+            ],
+            "genres": 2,
+            "precision5": 0.4,
+            "ndcg5": 0.34620964322385606
+          },
+          "no_diversity": {
+            "top": [
+              "steam-1599340",
+              "steam-238960",
+              "steam-1238810",
+              "steam-219990",
+              "steam-2694490"
+            ],
+            "genres": 2,
+            "precision5": 0.8,
+            "ndcg5": 0.9558295932317544
+          },
+          "full": {
+            "top": [
+              "steam-1599340",
+              "steam-238960",
+              "steam-1238810",
+              "steam-219990",
+              "steam-2694490"
+            ],
+            "genres": 2,
+            "precision5": 0.8,
+            "ndcg5": 0.9558295932317544
+          }
+        }
+      },
+      {
+        "profile": "cozy",
+        "genres": [
+          "Simulation"
+        ],
+        "history": {
+          "steam-242760": "skip",
+          "steam-814380": "skip",
+          "steam-291550": "skip",
+          "steam-703080": "like",
+          "steam-1551360": "skip",
+          "steam-1222670": "like"
+        },
+        "labels": [
+          "steam-1135690",
+          "steam-2300320",
+          "steam-413150"
+        ],
+        "candidates": 56,
+        "results": {
+          "fixed": {
+            "top": [
+              "steam-1174180",
+              "steam-413150",
+              "steam-1778820",
+              "steam-1245620",
+              "steam-3240220"
+            ],
+            "genres": 4,
+            "precision5": 0.2,
+            "ndcg5": 0.2960819109658652
+          },
+          "previous": {
+            "top": [
+              "steam-2300320",
+              "steam-413150",
+              "steam-1135690",
+              "steam-1158310",
+              "steam-236850"
+            ],
+            "genres": 4,
+            "precision5": 0.6,
+            "ndcg5": 1.0
+          },
+          "no_visual": {
+            "top": [
+              "steam-2300320",
+              "steam-413150",
+              "steam-1135690",
+              "steam-281990",
+              "steam-1158310"
+            ],
+            "genres": 4,
+            "precision5": 0.6,
+            "ndcg5": 1.0
+          },
+          "no_tag_kernel": {
+            "top": [
+              "steam-2300320",
+              "steam-281990",
+              "steam-236850",
+              "steam-394360",
+              "steam-1158310"
+            ],
+            "genres": 2,
+            "precision5": 0.2,
+            "ndcg5": 0.46927872602275644
+          },
+          "no_diversity": {
+            "top": [
+              "steam-2300320",
+              "steam-413150",
+              "steam-1135690",
+              "steam-1158310",
+              "steam-281990"
+            ],
+            "genres": 4,
+            "precision5": 0.6,
+            "ndcg5": 1.0
+          },
+          "full": {
+            "top": [
+              "steam-2300320",
+              "steam-1135690",
+              "steam-413150",
+              "steam-1158310",
+              "steam-281990"
+            ],
+            "genres": 4,
+            "precision5": 0.6,
+            "ndcg5": 1.0
+          }
+        }
+      }
+    ],
+    "clicks": {
+      "off": {
+        "precision5": 0.7212121212121212,
+        "ndcg5": 0.8422756290689934,
+        "liked": 0.7454545454545455,
+        "interest": 0.6545454545454545,
+        "noise": 0.7636363636363637
+      },
+      "live": {
+        "precision5": 0.7287878787878788,
+        "ndcg5": 0.8482596493831192,
+        "liked": 0.7636363636363637,
+        "interest": 0.6727272727272727,
+        "noise": 0.75
+      }
+    }
+  },
+  "yandex": {
+    "synthetic": true,
+    "config": {
+      "method": "bandit_plus",
+      "encoder": "GulkoA/gamespace.2",
+      "revision": "a13138659fe72ac47585acd66847b337ace1f8d7",
+      "kernel": "linear",
+      "games": 42,
+      "tau": 0.1,
+      "gamma": 0.4,
+      "beta": 0.0,
+      "reg": 0.1,
+      "tuning": {
+        "prior": 0.2,
+        "tags": 0.65,
+        "variety": 0.1,
+        "period": 5,
+        "follow": 0.4,
+        "after_skips": 2,
+        "on_likes": true,
+        "reach": 0.65,
+        "discovery_gap": 0.15
+      },
+      "catalog": "yandex",
+      "fusion_encoder": "brunoramos09/game-similarity-bge-small",
+      "fusion_revision": "fd0972f93284f9608f66967ee0eb262b281d7d9a",
+      "visual_encoder": "google/siglip2-base-patch16-256",
+      "visual_revision": "3f9f96cb90da5dbc758b01813f2f6f1aee24c1ab",
+      "images": 42,
+      "weights": {
+        "text": 0.35,
+        "genre": 0.15,
+        "visual": 0.5
+      },
+      "fusion_share": 0.4
+    },
+    "summary": {
+      "fixed": {
+        "hits": 7,
+        "slots": 35,
+        "changed": 7,
+        "precision5": 0.2,
+        "ndcg5": 0.1858264543070214,
+        "genres": 2
+      },
+      "previous": {
+        "hits": 24,
+        "slots": 35,
+        "changed": 5,
+        "precision5": 0.6857142857142857,
+        "ndcg5": 0.7031476028489271,
+        "genres": 2
+      },
+      "no_visual": {
+        "hits": 26,
+        "slots": 35,
+        "changed": 4,
+        "precision5": 0.7428571428571429,
+        "ndcg5": 0.7800452025171812,
+        "genres": 2
+      },
+      "no_tag_kernel": {
+        "hits": 25,
+        "slots": 35,
+        "changed": 5,
+        "precision5": 0.7142857142857143,
+        "ndcg5": 0.726111598174598,
+        "genres": 2
+      },
+      "no_diversity": {
+        "hits": 27,
+        "slots": 35,
+        "changed": 5,
+        "precision5": 0.7714285714285715,
+        "ndcg5": 0.8021476068466731,
+        "genres": 2
+      },
+      "full": {
+        "hits": 27,
+        "slots": 35,
+        "changed": 0,
+        "precision5": 0.7714285714285715,
+        "ndcg5": 0.7987887850189443,
+        "genres": 2
+      }
+    },
+    "profiles": [
+      {
+        "profile": "calm",
+        "genres": [],
+        "history": {
+          "yandex-347608": "skip",
+          "yandex-222590": "skip",
+          "yandex-96447": "like",
+          "yandex-383850": "like"
+        },
+        "labels": [
+          "yandex-310840",
+          "yandex-312160",
+          "yandex-406522",
+          "yandex-485021",
+          "yandex-96445"
+        ],
+        "candidates": 28,
+        "results": {
+          "fixed": {
+            "top": [
+              "yandex-312160",
+              "yandex-310840",
+              "yandex-485021",
+              "yandex-406522",
+              "yandex-475929"
+            ],
+            "genres": 2,
+            "precision5": 0.8,
+            "ndcg5": 0.8687949224876582
+          },
+          "previous": {
+            "top": [
+              "yandex-96445",
+              "yandex-312160",
+              "yandex-406522",
+              "yandex-310840",
+              "yandex-485021"
+            ],
+            "genres": 2,
+            "precision5": 1.0,
+            "ndcg5": 1.0
+          },
+          "no_visual": {
+            "top": [
+              "yandex-406522",
+              "yandex-96445",
+              "yandex-312160",
+              "yandex-485021",
+              "yandex-310840"
+            ],
+            "genres": 2,
+            "precision5": 1.0,
+            "ndcg5": 1.0
+          },
+          "no_tag_kernel": {
+            "top": [
+              "yandex-406522",
+              "yandex-96445",
+              "yandex-312160",
+              "yandex-310840",
+              "yandex-485021"
+            ],
+            "genres": 2,
+            "precision5": 1.0,
+            "ndcg5": 1.0
+          },
+          "no_diversity": {
+            "top": [
+              "yandex-96445",
+              "yandex-312160",
+              "yandex-406522",
+              "yandex-310840",
+              "yandex-485021"
+            ],
+            "genres": 2,
+            "precision5": 1.0,
+            "ndcg5": 1.0
+          },
+          "full": {
+            "top": [
+              "yandex-96445",
+              "yandex-312160",
+              "yandex-406522",
+              "yandex-310840",
+              "yandex-485021"
+            ],
+            "genres": 2,
+            "precision5": 1.0,
+            "ndcg5": 1.0
+          }
+        }
+      },
+      {
+        "profile": "leader",
+        "genres": [
+          "Стратегии",
+          "Спорт"
+        ],
+        "history": {
+          "yandex-96447": "skip",
+          "yandex-580426": "skip",
+          "yandex-586420": "like",
+          "yandex-171361": "like"
+        },
+        "labels": [
+          "yandex-245094",
+          "yandex-376147",
+          "yandex-416027",
+          "yandex-475929",
+          "yandex-526227"
+        ],
+        "candidates": 28,
+        "results": {
+          "fixed": {
+            "top": [
+              "yandex-312160",
+              "yandex-310840",
+              "yandex-485021",
+              "yandex-406522",
+              "yandex-475929"
+            ],
+            "genres": 2,
+            "precision5": 0.2,
+            "ndcg5": 0.13120507751234178
+          },
+          "previous": {
+            "top": [
+              "yandex-245094",
+              "yandex-475929",
+              "yandex-526227",
+              "yandex-416027",
+              "yandex-224278"
+            ],
+            "genres": 2,
+            "precision5": 0.8,
+            "ndcg5": 0.8687949224876582
+          },
+          "no_visual": {
+            "top": [
+              "yandex-526227",
+              "yandex-245094",
+              "yandex-475929",
+              "yandex-416027",
+              "yandex-224278"
+            ],
+            "genres": 2,
+            "precision5": 0.8,
+            "ndcg5": 0.8687949224876582
+          },
+          "no_tag_kernel": {
+            "top": [
+              "yandex-245094",
+              "yandex-526227",
+              "yandex-416027",
+              "yandex-475929",
+              "yandex-224278"
+            ],
+            "genres": 2,
+            "precision5": 0.8,
+            "ndcg5": 0.8687949224876582
+          },
+          "no_diversity": {
+            "top": [
+              "yandex-245094",
+              "yandex-526227",
+              "yandex-416027",
+              "yandex-475929",
+              "yandex-376147"
+            ],
+            "genres": 2,
+            "precision5": 1.0,
+            "ndcg5": 1.0
+          },
+          "full": {
+            "top": [
+              "yandex-245094",
+              "yandex-526227",
+              "yandex-416027",
+              "yandex-475929",
+              "yandex-376147"
+            ],
+            "genres": 2,
+            "precision5": 1.0,
+            "ndcg5": 1.0
+          }
+        }
+      },
+      {
+        "profile": "obstacles",
+        "genres": [
+          "Гонки"
+        ],
+        "history": {
+          "yandex-104362": "skip",
+          "yandex-347608": "skip",
+          "yandex-564419": "like",
+          "yandex-208816": "like"
+        },
+        "labels": [
+          "yandex-207425",
+          "yandex-208807",
+          "yandex-266480",
+          "yandex-436884",
+          "yandex-462421"
+        ],
+        "candidates": 28,
+        "results": {
+          "fixed": {
+            "top": [
+              "yandex-312160",
+              "yandex-310840",
+              "yandex-485021",
+              "yandex-406522",
+              "yandex-475929"
+            ],
+            "genres": 2,
+            "precision5": 0.0,
+            "ndcg5": 0.0
+          },
+          "previous": {
+            "top": [
+              "yandex-266480",
+              "yandex-208807",
+              "yandex-462421",
+              "yandex-207425",
+              "yandex-98401"
+            ],
+            "genres": 2,
+            "precision5": 0.8,
+            "ndcg5": 0.8687949224876582
+          },
+          "no_visual": {
+            "top": [
+              "yandex-436884",
+              "yandex-266480",
+              "yandex-462421",
+              "yandex-208807",
+              "yandex-207425"
+            ],
+            "genres": 2,
+            "precision5": 1.0,
+            "ndcg5": 1.0
+          },
+          "no_tag_kernel": {
+            "top": [
+              "yandex-436884",
+              "yandex-266480",
+              "yandex-462421",
+              "yandex-208807",
+              "yandex-207425"
+            ],
+            "genres": 2,
+            "precision5": 1.0,
+            "ndcg5": 1.0
+          },
+          "no_diversity": {
+            "top": [
+              "yandex-266480",
+              "yandex-462421",
+              "yandex-208807",
+              "yandex-207425",
+              "yandex-436884"
+            ],
+            "genres": 2,
+            "precision5": 1.0,
+            "ndcg5": 1.0
+          },
+          "full": {
+            "top": [
+              "yandex-436884",
+              "yandex-266480",
+              "yandex-462421",
+              "yandex-208807",
+              "yandex-207425"
+            ],
+            "genres": 2,
+            "precision5": 1.0,
+            "ndcg5": 1.0
+          }
+        }
+      },
+      {
+        "profile": "recognition",
+        "genres": [
+          "Викторины"
+        ],
+        "history": {
+          "yandex-222590": "skip",
+          "yandex-104362": "skip",
+          "yandex-400255": "like",
+          "yandex-372848": "like"
+        },
+        "labels": [
+          "yandex-255149",
+          "yandex-283956",
+          "yandex-468748",
+          "yandex-485021",
+          "yandex-504156"
+        ],
+        "candidates": 28,
+        "results": {
+          "fixed": {
+            "top": [
+              "yandex-312160",
+              "yandex-310840",
+              "yandex-485021",
+              "yandex-406522",
+              "yandex-475929"
+            ],
+            "genres": 2,
+            "precision5": 0.2,
+            "ndcg5": 0.16958010263680806
+          },
+          "previous": {
+            "top": [
+              "yandex-406522",
+              "yandex-312160",
+              "yandex-255149",
+              "yandex-283956",
+              "yandex-504156"
+            ],
+            "genres": 2,
+            "precision5": 0.6,
+            "ndcg5": 0.4468535299918563
+          },
+          "no_visual": {
+            "top": [
+              "yandex-485021",
+              "yandex-504156",
+              "yandex-255149",
+              "yandex-468748",
+              "yandex-406522"
+            ],
+            "genres": 2,
+            "precision5": 0.8,
+            "ndcg5": 0.8687949224876582
+          },
+          "no_tag_kernel": {
+            "top": [
+              "yandex-310840",
+              "yandex-255149",
+              "yandex-406522",
+              "yandex-504156",
+              "yandex-283956"
+            ],
+            "genres": 2,
+            "precision5": 0.6,
+            "ndcg5": 0.4912596920895758
+          },
+          "no_diversity": {
+            "top": [
+              "yandex-504156",
+              "yandex-255149",
+              "yandex-468748",
+              "yandex-406522",
+              "yandex-485021"
+            ],
+            "genres": 2,
+            "precision5": 0.8,
+            "ndcg5": 0.8539316501572937
+          },
+          "full": {
+            "top": [
+              "yandex-485021",
+              "yandex-504156",
+              "yandex-255149",
+              "yandex-468748",
+              "yandex-406522"
+            ],
+            "genres": 2,
+            "precision5": 0.8,
+            "ndcg5": 0.8687949224876582
+          }
+        }
+      },
+      {
+        "profile": "battle",
+        "genres": [],
+        "history": {
+          "yandex-96447": "skip",
+          "yandex-171361": "skip",
+          "yandex-347608": "like",
+          "yandex-104362": "like"
+        },
+        "labels": [
+          "yandex-184642",
+          "yandex-376147",
+          "yandex-384131",
+          "yandex-416027",
+          "yandex-475929"
+        ],
+        "candidates": 28,
+        "results": {
+          "fixed": {
+            "top": [
+              "yandex-312160",
+              "yandex-310840",
+              "yandex-485021",
+              "yandex-406522",
+              "yandex-475929"
+            ],
+            "genres": 2,
+            "precision5": 0.2,
+            "ndcg5": 0.13120507751234178
+          },
+          "previous": {
+            "top": [
+              "yandex-266480",
+              "yandex-208807",
+              "yandex-207425",
+              "yandex-376147",
+              "yandex-462421"
+            ],
+            "genres": 2,
+            "precision5": 0.2,
+            "ndcg5": 0.14606834984270645
+          },
+          "no_visual": {
+            "top": [
+              "yandex-462421",
+              "yandex-266480",
+              "yandex-208807",
+              "yandex-207425",
+              "yandex-376147"
+            ],
+            "genres": 2,
+            "precision5": 0.2,
+            "ndcg5": 0.13120507751234178
+          },
+          "no_tag_kernel": {
+            "top": [
+              "yandex-462421",
+              "yandex-266480",
+              "yandex-208807",
+              "yandex-207425",
+              "yandex-376147"
+            ],
+            "genres": 2,
+            "precision5": 0.2,
+            "ndcg5": 0.13120507751234178
+          },
+          "no_diversity": {
+            "top": [
+              "yandex-266480",
+              "yandex-208807",
+              "yandex-376147",
+              "yandex-207425",
+              "yandex-462421"
+            ],
+            "genres": 2,
+            "precision5": 0.2,
+            "ndcg5": 0.16958010263680806
+          },
+          "full": {
+            "top": [
+              "yandex-462421",
+              "yandex-266480",
+              "yandex-208807",
+              "yandex-207425",
+              "yandex-376147"
+            ],
+            "genres": 2,
+            "precision5": 0.2,
+            "ndcg5": 0.13120507751234178
+          }
+        }
+      },
+      {
+        "profile": "ball",
+        "genres": [],
+        "history": {
+          "yandex-104362": "skip",
+          "yandex-580426": "skip",
+          "yandex-586420": "like",
+          "yandex-197304": "like"
+        },
+        "labels": [
+          "yandex-224278",
+          "yandex-254814",
+          "yandex-526227",
+          "yandex-527211",
+          "yandex-98401"
+        ],
+        "candidates": 28,
+        "results": {
+          "fixed": {
+            "top": [
+              "yandex-312160",
+              "yandex-310840",
+              "yandex-485021",
+              "yandex-406522",
+              "yandex-475929"
+            ],
+            "genres": 2,
+            "precision5": 0.0,
+            "ndcg5": 0.0
+          },
+          "previous": {
+            "top": [
+              "yandex-254814",
+              "yandex-526227",
+              "yandex-224278",
+              "yandex-184642",
+              "yandex-283956"
+            ],
+            "genres": 2,
+            "precision5": 0.6,
+            "ndcg5": 0.7227265726449519
+          },
+          "no_visual": {
+            "top": [
+              "yandex-224278",
+              "yandex-526227",
+              "yandex-254814",
+              "yandex-184642",
+              "yandex-283956"
+            ],
+            "genres": 2,
+            "precision5": 0.6,
+            "ndcg5": 0.7227265726449519
+          },
+          "no_tag_kernel": {
+            "top": [
+              "yandex-224278",
+              "yandex-254814",
+              "yandex-526227",
+              "yandex-184642",
+              "yandex-283956"
+            ],
+            "genres": 2,
+            "precision5": 0.6,
+            "ndcg5": 0.7227265726449519
+          },
+          "no_diversity": {
+            "top": [
+              "yandex-526227",
+              "yandex-254814",
+              "yandex-224278",
+              "yandex-184642",
+              "yandex-283956"
+            ],
+            "genres": 2,
+            "precision5": 0.6,
+            "ndcg5": 0.7227265726449519
+          },
+          "full": {
+            "top": [
+              "yandex-254814",
+              "yandex-526227",
+              "yandex-224278",
+              "yandex-184642",
+              "yandex-283956"
+            ],
+            "genres": 2,
+            "precision5": 0.6,
+            "ndcg5": 0.7227265726449519
+          }
+        }
+      },
+      {
+        "profile": "table",
+        "genres": [
+          "Карточные"
+        ],
+        "history": {
+          "yandex-208816": "skip",
+          "yandex-104362": "skip",
+          "yandex-222590": "like",
+          "yandex-96447": "like"
+        },
+        "labels": [
+          "yandex-174460",
+          "yandex-254814",
+          "yandex-426625",
+          "yandex-477428",
+          "yandex-96445"
+        ],
+        "candidates": 28,
+        "results": {
+          "fixed": {
+            "top": [
+              "yandex-312160",
+              "yandex-310840",
+              "yandex-485021",
+              "yandex-406522",
+              "yandex-475929"
+            ],
+            "genres": 2,
+            "precision5": 0.0,
+            "ndcg5": 0.0
+          },
+          "previous": {
+            "top": [
+              "yandex-96445",
+              "yandex-174460",
+              "yandex-477428",
+              "yandex-426625",
+              "yandex-312160"
+            ],
+            "genres": 2,
+            "precision5": 0.8,
+            "ndcg5": 0.8687949224876582
+          },
+          "no_visual": {
+            "top": [
+              "yandex-96445",
+              "yandex-426625",
+              "yandex-477428",
+              "yandex-174460",
+              "yandex-283956"
+            ],
+            "genres": 2,
+            "precision5": 0.8,
+            "ndcg5": 0.8687949224876582
+          },
+          "no_tag_kernel": {
+            "top": [
+              "yandex-96445",
+              "yandex-174460",
+              "yandex-477428",
+              "yandex-426625",
+              "yandex-312160"
+            ],
+            "genres": 2,
+            "precision5": 0.8,
+            "ndcg5": 0.8687949224876582
+          },
+          "no_diversity": {
+            "top": [
+              "yandex-96445",
+              "yandex-174460",
+              "yandex-426625",
+              "yandex-477428",
+              "yandex-283956"
+            ],
+            "genres": 2,
+            "precision5": 0.8,
+            "ndcg5": 0.8687949224876582
+          },
+          "full": {
+            "top": [
+              "yandex-96445",
+              "yandex-426625",
+              "yandex-174460",
+              "yandex-477428",
+              "yandex-283956"
+            ],
+            "genres": 2,
+            "precision5": 0.8,
+            "ndcg5": 0.8687949224876582
+          }
+        }
+      }
+    ],
+    "clicks": {
+      "off": {
+        "precision5": 0.8095238095238095,
+        "ndcg5": 0.8401599718040709,
+        "liked": 0.7714285714285715,
+        "interest": 0.8857142857142857,
+        "noise": 0.7714285714285715
+      },
+      "live": {
+        "precision5": 0.8,
+        "ndcg5": 0.8342659984065871,
+        "liked": 0.7428571428571429,
+        "interest": 0.8857142857142857,
+        "noise": 0.7714285714285715
+      }
+    }
+  }
+}

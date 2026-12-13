@@ -47,10 +47,11 @@ def scenarios(steam, dev, engine, games):
             yield name, genres, history, truth, pool
 
 
-def measure(steam, dev):
+def measure(steam, dev, model=None):
     from backend.catalog import ENGINE, BY_ID
     from backend.bandit.plus import BanditPlus
-    model = BanditPlus(ENGINE) if steam else ENGINE
+    if model is None:  # Preserve the original experiment when invoked standalone.
+        model = BanditPlus(ENGINE) if steam else ENGINE
     schedule = {time: weights(events, dev) for time, events in TIMES.items()}
     metrics = defaultdict(list)
     n = 0
