@@ -4,7 +4,7 @@ import unittest
 import numpy as np
 
 from backend.bandit.runtime import click_bonus
-from experiments.click_context import POLICIES, affinities, bonus, trials
+from experiments.click_context import POLICIES, affinities, bonus, other_pairs, trials
 
 
 class ClickContextTests(unittest.TestCase):
@@ -47,3 +47,12 @@ class ClickContextTests(unittest.TestCase):
             if mode == "pair":
                 self.assertEqual(set(signals), {"0","1"})
                 self.assertEqual(votes, {"2":"like", "3":"skip"})
+
+    def test_pair_rotation_is_disjoint(self):
+        history = {"0":"like", "1":"skip", "2":"like", "3":"skip"}
+        extra = list(other_pairs(history))
+        self.assertEqual(len(extra), 15)
+        self.assertEqual(sum(m == "other_mixed" for m, *_ in extra), 9)
+        for _, _, votes, signals in extra:
+            self.assertTrue(set(votes).isdisjoint(signals))
+            self.assertNotEqual(set(signals), {"0","1"})

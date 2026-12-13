@@ -1,0 +1,764 @@
+{
+  "synthetic": true,
+  "development": false,
+  "steam": {
+    "current": {
+      "single": {
+        "precision5": 0.6772727272727272,
+        "ndcg5": 0.6880867432011877,
+        "genres": 2.8484848484848486
+      },
+      "liked": {
+        "precision5": 0.7545454545454545,
+        "ndcg5": 0.8817532318430503,
+        "genres": 2.409090909090909
+      },
+      "interest": {
+        "precision5": 0.6,
+        "ndcg5": 0.5641626365463616,
+        "genres": 3.1818181818181817
+      },
+      "noise": {
+        "precision5": 0.6772727272727272,
+        "ndcg5": 0.6183443612141512,
+        "genres": 2.9545454545454546
+      },
+      "pair": {
+        "precision5": 0.5818181818181818,
+        "ndcg5": 0.5513340978433993,
+        "genres": 2.878787878787879
+      },
+      "two_skips": {
+        "precision5": 0.6474747474747475,
+        "ndcg5": 0.6000704388366658,
+        "genres": 2.9444444444444446
+      },
+      "other_mixed": {
+        "precision5": 0.5982683982683983,
+        "ndcg5": 0.551490137460212,
+        "genres": 2.878787878787879
+      },
+      "two_likes": {
+        "precision5": 0.5575757575757576,
+        "ndcg5": 0.5036561669357973,
+        "genres": 2.8181818181818183
+      },
+      "changes": []
+    },
+    "hybrid": {
+      "single": {
+        "precision5": 0.6742424242424243,
+        "ndcg5": 0.6861037899707509,
+        "genres": 2.856060606060606
+      },
+      "liked": {
+        "precision5": 0.7454545454545455,
+        "ndcg5": 0.8758043721517401,
+        "genres": 2.4318181818181817
+      },
+      "interest": {
+        "precision5": 0.6,
+        "ndcg5": 0.5641626365463616,
+        "genres": 3.1818181818181817
+      },
+      "noise": {
+        "precision5": 0.6772727272727272,
+        "ndcg5": 0.6183443612141512,
+        "genres": 2.9545454545454546
+      },
+      "pair": {
+        "precision5": 0.6060606060606061,
+        "ndcg5": 0.5711327672793823,
+        "genres": 2.878787878787879
+      },
+      "two_skips": {
+        "precision5": 0.6262626262626263,
+        "ndcg5": 0.5844438757515709,
+        "genres": 2.98989898989899
+      },
+      "other_mixed": {
+        "precision5": 0.6242424242424243,
+        "ndcg5": 0.5774080797039811,
+        "genres": 2.948051948051948
+      },
+      "two_likes": {
+        "precision5": 0.5575757575757576,
+        "ndcg5": 0.5036561669357973,
+        "genres": 2.8181818181818183
+      },
+      "changes": [
+        [
+          "fight",
+          "other_mixed",
+          "steam-814380:0.12/steam-291550:0.08",
+          1
+        ],
+        [
+          "boss",
+          "liked",
+          "6h",
+          -1
+        ],
+        [
+          "boss",
+          "two_skips",
+          "steam-1332010:0.08/steam-1551360:0.12",
+          1
+        ],
+        [
+          "boss",
+          "other_mixed",
+          "steam-1332010:0.08/steam-814380:0.12",
+          -1
+        ],
+        [
+          "boss",
+          "other_mixed",
+          "steam-242760:0.08/steam-814380:0.12",
+          -1
+        ],
+        [
+          "boss",
+          "other_mixed",
+          "steam-1551360:0.08/steam-814380:0.08",
+          1
+        ],
+        [
+          "boss",
+          "other_mixed",
+          "steam-1551360:0.12/steam-814380:0.08",
+          1
+        ],
+        [
+          "boss",
+          "other_mixed",
+          "steam-1551360:0.08/steam-814380:0.12",
+          -1
+        ],
+        [
+          "craft",
+          "two_skips",
+          "steam-1332010:0.08/steam-814380:0.08",
+          -1
+        ],
+        [
+          "craft",
+          "two_skips",
+          "steam-1332010:0.12/steam-814380:0.08",
+          -1
+        ],
+        [
+          "craft",
+          "two_skips",
+          "steam-1332010:0.08/steam-814380:0.12",
+          -1
+        ],
+        [
+          "craft",
+          "two_skips",
+          "steam-1332010:0.12/steam-291550:0.08",
+          -1
+        ],
+        [
+          "story",
+          "pair",
+          "wrong",
+          1
+        ],
+        [
+          "story",
+          "two_skips",
+          "steam-242760:0.08/steam-814380:0.08",
+          -1
+        ],
+        [
+          "story",
+          "two_skips",
+          "steam-242760:0.12/steam-814380:0.08",
+          -1
+        ],
+        [
+          "story",
+          "two_skips",
+          "steam-242760:0.08/steam-1551360:0.12",
+          -1
+        ],
+        [
+          "story",
+          "other_mixed",
+          "steam-242760:0.08/steam-1332010:0.08",
+          1
+        ],
+        [
+          "story",
+          "other_mixed",
+          "steam-242760:0.12/steam-1332010:0.08",
+          1
+        ],
+        [
+          "story",
+          "other_mixed",
+          "steam-242760:0.08/steam-1332010:0.12",
+          1
+        ],
+        [
+          "story",
+          "two_skips",
+          "steam-291550:0.08/steam-1551360:0.08",
+          1
+        ],
+        [
+          "story",
+          "two_skips",
+          "steam-291550:0.08/steam-1551360:0.12",
+          1
+        ],
+        [
+          "scary",
+          "liked",
+          "24h",
+          -1
+        ],
+        [
+          "scary",
+          "pair",
+          "same",
+          1
+        ],
+        [
+          "scary",
+          "pair",
+          "right",
+          1
+        ],
+        [
+          "scary",
+          "two_skips",
+          "steam-242760:0.08/steam-291550:0.08",
+          -1
+        ],
+        [
+          "scary",
+          "two_skips",
+          "steam-242760:0.12/steam-291550:0.08",
+          -1
+        ],
+        [
+          "scary",
+          "two_skips",
+          "steam-242760:0.08/steam-291550:0.12",
+          -1
+        ],
+        [
+          "scary",
+          "two_skips",
+          "steam-242760:0.12/steam-1551360:0.08",
+          -1
+        ],
+        [
+          "scary",
+          "other_mixed",
+          "steam-242760:0.12/steam-550:0.08",
+          -1
+        ],
+        [
+          "scary",
+          "other_mixed",
+          "steam-242760:0.08/steam-550:0.12",
+          -1
+        ],
+        [
+          "scary",
+          "other_mixed",
+          "steam-814380:0.08/steam-381210:0.12",
+          1
+        ],
+        [
+          "scary",
+          "two_skips",
+          "steam-291550:0.08/steam-1551360:0.08",
+          1
+        ],
+        [
+          "scary",
+          "two_skips",
+          "steam-291550:0.12/steam-1551360:0.08",
+          1
+        ],
+        [
+          "scary",
+          "two_skips",
+          "steam-291550:0.08/steam-1551360:0.12",
+          1
+        ],
+        [
+          "team",
+          "other_mixed",
+          "steam-291550:0.08/steam-359550:0.12",
+          1
+        ],
+        [
+          "team",
+          "other_mixed",
+          "steam-359550:0.12/steam-1551360:0.08",
+          1
+        ],
+        [
+          "world",
+          "two_skips",
+          "steam-242760:0.12/steam-814380:0.08",
+          -1
+        ],
+        [
+          "world",
+          "two_skips",
+          "steam-242760:0.08/steam-814380:0.12",
+          -1
+        ],
+        [
+          "world",
+          "two_skips",
+          "steam-242760:0.08/steam-1551360:0.08",
+          -1
+        ],
+        [
+          "world",
+          "two_skips",
+          "steam-242760:0.12/steam-1551360:0.08",
+          -1
+        ],
+        [
+          "world",
+          "two_skips",
+          "steam-242760:0.08/steam-1551360:0.12",
+          -2
+        ],
+        [
+          "world",
+          "two_skips",
+          "steam-814380:0.12/steam-291550:0.08",
+          -1
+        ],
+        [
+          "world",
+          "two_skips",
+          "steam-291550:0.08/steam-1551360:0.08",
+          -1
+        ],
+        [
+          "world",
+          "two_skips",
+          "steam-291550:0.12/steam-1551360:0.08",
+          -1
+        ],
+        [
+          "world",
+          "two_skips",
+          "steam-291550:0.08/steam-1551360:0.12",
+          -1
+        ],
+        [
+          "loot",
+          "pair",
+          "right",
+          1
+        ],
+        [
+          "loot",
+          "two_skips",
+          "steam-242760:0.08/steam-814380:0.12",
+          1
+        ],
+        [
+          "loot",
+          "two_skips",
+          "steam-242760:0.08/steam-291550:0.08",
+          -1
+        ],
+        [
+          "loot",
+          "two_skips",
+          "steam-242760:0.12/steam-291550:0.08",
+          -1
+        ],
+        [
+          "loot",
+          "two_skips",
+          "steam-814380:0.08/steam-291550:0.08",
+          -1
+        ],
+        [
+          "loot",
+          "two_skips",
+          "steam-814380:0.08/steam-291550:0.12",
+          -2
+        ],
+        [
+          "loot",
+          "other_mixed",
+          "steam-814380:0.08/steam-49520:0.08",
+          1
+        ],
+        [
+          "loot",
+          "other_mixed",
+          "steam-814380:0.12/steam-49520:0.08",
+          1
+        ],
+        [
+          "loot",
+          "other_mixed",
+          "steam-814380:0.08/steam-49520:0.12",
+          1
+        ],
+        [
+          "loot",
+          "other_mixed",
+          "steam-291550:0.08/steam-49520:0.08",
+          1
+        ],
+        [
+          "loot",
+          "other_mixed",
+          "steam-291550:0.08/steam-49520:0.12",
+          1
+        ],
+        [
+          "loot",
+          "two_skips",
+          "steam-291550:0.08/steam-1551360:0.08",
+          -1
+        ],
+        [
+          "loot",
+          "two_skips",
+          "steam-291550:0.12/steam-1551360:0.08",
+          -1
+        ],
+        [
+          "loot",
+          "other_mixed",
+          "steam-291550:0.08/steam-230410:0.08",
+          1
+        ],
+        [
+          "loot",
+          "other_mixed",
+          "steam-291550:0.12/steam-230410:0.08",
+          1
+        ],
+        [
+          "loot",
+          "other_mixed",
+          "steam-291550:0.08/steam-230410:0.12",
+          1
+        ],
+        [
+          "loot",
+          "other_mixed",
+          "steam-49520:0.08/steam-1551360:0.08",
+          1
+        ],
+        [
+          "loot",
+          "other_mixed",
+          "steam-49520:0.12/steam-1551360:0.08",
+          1
+        ],
+        [
+          "loot",
+          "other_mixed",
+          "steam-49520:0.08/steam-1551360:0.12",
+          2
+        ],
+        [
+          "cozy",
+          "other_mixed",
+          "steam-242760:0.08/steam-1222670:0.08",
+          1
+        ],
+        [
+          "cozy",
+          "other_mixed",
+          "steam-242760:0.12/steam-1222670:0.08",
+          1
+        ],
+        [
+          "cozy",
+          "other_mixed",
+          "steam-242760:0.08/steam-1222670:0.12",
+          2
+        ],
+        [
+          "cozy",
+          "other_mixed",
+          "steam-814380:0.08/steam-1222670:0.08",
+          1
+        ],
+        [
+          "cozy",
+          "other_mixed",
+          "steam-814380:0.12/steam-1222670:0.08",
+          1
+        ],
+        [
+          "cozy",
+          "other_mixed",
+          "steam-814380:0.08/steam-1222670:0.12",
+          1
+        ],
+        [
+          "cozy",
+          "other_mixed",
+          "steam-291550:0.08/steam-1222670:0.08",
+          1
+        ],
+        [
+          "cozy",
+          "other_mixed",
+          "steam-291550:0.12/steam-1222670:0.08",
+          1
+        ],
+        [
+          "cozy",
+          "other_mixed",
+          "steam-291550:0.08/steam-1222670:0.12",
+          2
+        ],
+        [
+          "cozy",
+          "other_mixed",
+          "steam-1551360:0.08/steam-1222670:0.08",
+          1
+        ],
+        [
+          "cozy",
+          "other_mixed",
+          "steam-1551360:0.12/steam-1222670:0.08",
+          1
+        ],
+        [
+          "cozy",
+          "other_mixed",
+          "steam-1551360:0.08/steam-1222670:0.12",
+          1
+        ]
+      ]
+    }
+  },
+  "yandex": {
+    "current": {
+      "single": {
+        "precision5": 0.7142857142857143,
+        "ndcg5": 0.7451728059016541,
+        "genres": 2
+      },
+      "liked": {
+        "precision5": 0.6571428571428571,
+        "ndcg5": 0.6793176656529847,
+        "genres": 2
+      },
+      "interest": {
+        "precision5": 0.8285714285714286,
+        "ndcg5": 0.877809709305822,
+        "genres": 2
+      },
+      "noise": {
+        "precision5": 0.6571428571428571,
+        "ndcg5": 0.6783910427461557,
+        "genres": 2
+      },
+      "pair": {
+        "precision5": 0.7714285714285715,
+        "ndcg5": 0.8403225443022957,
+        "genres": 2
+      },
+      "two_skips": {
+        "precision5": 0.6857142857142857,
+        "ndcg5": 0.7031476028489271,
+        "genres": 2
+      },
+      "other_mixed": {
+        "precision5": 0.6031746031746031,
+        "ndcg5": 0.6284464353943219,
+        "genres": 2
+      },
+      "two_likes": {
+        "precision5": 0.780952380952381,
+        "ndcg5": 0.8134078313054098,
+        "genres": 2.142857142857143
+      },
+      "changes": []
+    },
+    "mutual": {
+      "single": {
+        "precision5": 0.7047619047619048,
+        "ndcg5": 0.7366696898650519,
+        "genres": 2
+      },
+      "liked": {
+        "precision5": 0.6285714285714286,
+        "ndcg5": 0.6532774863885221,
+        "genres": 2
+      },
+      "interest": {
+        "precision5": 0.8285714285714286,
+        "ndcg5": 0.877809709305822,
+        "genres": 2
+      },
+      "noise": {
+        "precision5": 0.6571428571428571,
+        "ndcg5": 0.6789218739008116,
+        "genres": 2
+      },
+      "pair": {
+        "precision5": 0.7904761904761904,
+        "ndcg5": 0.8464745285276064,
+        "genres": 2
+      },
+      "two_skips": {
+        "precision5": 0.6857142857142857,
+        "ndcg5": 0.7073680156728349,
+        "genres": 2
+      },
+      "other_mixed": {
+        "precision5": 0.6190476190476191,
+        "ndcg5": 0.6456652529599378,
+        "genres": 2
+      },
+      "two_likes": {
+        "precision5": 0.780952380952381,
+        "ndcg5": 0.8204793569454011,
+        "genres": 2
+      },
+      "changes": [
+        [
+          "calm",
+          "liked",
+          "once",
+          -1
+        ],
+        [
+          "calm",
+          "liked",
+          "retry",
+          -1
+        ],
+        [
+          "calm",
+          "liked",
+          "6h",
+          -1
+        ],
+        [
+          "calm",
+          "liked",
+          "24h",
+          -1
+        ],
+        [
+          "calm",
+          "two_skips",
+          "yandex-347608:0.08/yandex-222590:0.12",
+          -1
+        ],
+        [
+          "calm",
+          "other_mixed",
+          "yandex-347608:0.08/yandex-383850:0.08",
+          1
+        ],
+        [
+          "calm",
+          "other_mixed",
+          "yandex-347608:0.12/yandex-383850:0.08",
+          1
+        ],
+        [
+          "calm",
+          "two_likes",
+          "yandex-96447:0.08/yandex-383850:0.08",
+          -1
+        ],
+        [
+          "calm",
+          "two_likes",
+          "yandex-96447:0.12/yandex-383850:0.08",
+          -1
+        ],
+        [
+          "leader",
+          "other_mixed",
+          "yandex-580426:0.12/yandex-586420:0.08",
+          -1
+        ],
+        [
+          "obstacles",
+          "two_skips",
+          "yandex-104362:0.08/yandex-347608:0.12",
+          1
+        ],
+        [
+          "obstacles",
+          "other_mixed",
+          "yandex-347608:0.08/yandex-208816:0.08",
+          1
+        ],
+        [
+          "obstacles",
+          "other_mixed",
+          "yandex-347608:0.12/yandex-208816:0.08",
+          1
+        ],
+        [
+          "recognition",
+          "pair",
+          "same",
+          1
+        ],
+        [
+          "recognition",
+          "pair",
+          "right",
+          1
+        ],
+        [
+          "recognition",
+          "two_likes",
+          "yandex-400255:0.12/yandex-372848:0.08",
+          1
+        ],
+        [
+          "battle",
+          "two_likes",
+          "yandex-347608:0.08/yandex-104362:0.12",
+          1
+        ],
+        [
+          "ball",
+          "other_mixed",
+          "yandex-580426:0.08/yandex-197304:0.08",
+          1
+        ],
+        [
+          "ball",
+          "other_mixed",
+          "yandex-580426:0.12/yandex-197304:0.08",
+          1
+        ],
+        [
+          "ball",
+          "other_mixed",
+          "yandex-580426:0.08/yandex-197304:0.12",
+          1
+        ],
+        [
+          "table",
+          "other_mixed",
+          "yandex-208816:0.12/yandex-96447:0.08",
+          -1
+        ]
+      ]
+    }
+  }
+}

@@ -6,6 +6,7 @@ process. Do not import this module from the running service.
 import argparse
 from collections import defaultdict
 from functools import partial
+from itertools import chain, combinations
 import json
 import os
 from statistics import mean
@@ -133,14 +134,31 @@ def trials(history):
     yield "pair", "wrong", votes, {liked:once, skipped:back}
 
 
+def other_pairs(history):
+    """Post-selection stress test. Omit the specific pair already reported."""
+    liked = next(k for k in history if history[k] == "like")
+    skipped = next(k for k in history if history[k] == "skip")
+    once = weights(TIMES["once"], False)["live"]
+    back = weights(TIMES["24h"], False)["live"]
+    for first, second in combinations(history, 2):
+        if {first, second} == {liked, skipped}:
+            continue
+        votes = {k:v for k,v in history.items() if k not in (first, second)}
+        nlike = int(history[first] == "like") + int(history[second] == "like")
+        mode = ("two_skips", "other_mixed", "two_likes")[nlike]
+        for a,b in ((once, once), (back, once), (once, back)):
+            yield mode, f"{first}:{a}/{second}:{b}", votes, {first:a, second:b}
+
+
 def aggregate(rows):
     # Each taste gets equal weight, even with unequal numbers of rotations.
     result = {}
-    for key in ("single", "liked", "interest", "noise", "pair"):
+    single = ("liked", "interest", "noise")
+    for key in ("single", *dict.fromkeys(r["mode"] for r in rows)):
         groups = defaultdict(list)
         for row in rows:
             mode = row["mode"]
-            if (key == "single" and mode != "pair") or key == mode:
+            if (key == "single" and mode in single) or key == mode:
                 groups[row["name"]].append(row)
         result[key] = {m:mean(mean(r[m] for r in group) for group in groups.values())
                        for m in ("precision5", "ndcg5", "genres")}
@@ -165,7 +183,8 @@ def evaluate(steam, dev):
             for i,(name, genres, history, truth, pool) in enumerate(cases):
                 assert truth and truth <= pool and len(pool) >= 5 and pool.isdisjoint(history)
                 cache = {}
-                for mode, time, votes, signals in trials(history):
+                extra = () if dev else other_pairs(history)
+                for mode, time, votes, signals in chain(trials(history), extra):
                     assert pool.isdisjoint(signals)
                     key = (tuple(votes.items()), tuple(signals.items()))
                     if key not in cache:
@@ -205,12 +224,14 @@ def main():
         results[catalog] = json.loads(subprocess.check_output(
             cmd, cwd=ROOT, env={**os.environ, "OPENBLAS_NUM_THREADS":"1"}))
         print(catalog, "P@5 / nDCG@5 / genres / P@5 by scenario")
-        print("policy            single   nDCG genres  liked interest  noise   pair")
+        columns = ["liked", "interest", "noise", "pair"]
+        if not args.dev:
+            columns += ["other_mixed", "two_skips", "two_likes"]
+        print("policy            single   nDCG genres ", " ".join(columns))
         for key, row in results[catalog].items():
             print(f"{key:16}", *(f"{v:6.2f}" for v in
                   (row["single"]["precision5"]*100, row["single"]["ndcg5"]*100,
-                   row["single"]["genres"], *(row[m]["precision5"]*100 for m in
-                                           ("liked","interest","noise","pair")))))
+                   row["single"]["genres"], *(row[m]["precision5"]*100 for m in columns))))
     if args.save:
         file = "click_context_dev.json" if args.dev else "click_context.json"
         path = ROOT / "reports" / "measurements" / file
