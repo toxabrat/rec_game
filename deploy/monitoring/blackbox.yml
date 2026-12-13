@@ -1,0 +1,17 @@
+modules:
+  site:
+    prober: http
+    timeout: 3s
+    http:
+      preferred_ip_protocol: ip4
+      valid_status_codes: [200]
+      follow_redirects: false
+      fail_if_body_not_matches_regexp: ['src="/app\.js"']
+  ready:
+    prober: http
+    timeout: 3s
+    http:
+      preferred_ip_protocol: ip4
+      valid_status_codes: [200]
+      follow_redirects: false
+      fail_if_body_not_matches_regexp: ['"ok"\s*:\s*true']

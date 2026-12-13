@@ -1,0 +1,4 @@
+- targets: ["http://web:8080/"]
+  labels: {check: site, exporter: "blackbox:9115"}
+- targets: ["http://web:8080/healthz"]
+  labels: {check: ready, exporter: "blackbox:9115"}

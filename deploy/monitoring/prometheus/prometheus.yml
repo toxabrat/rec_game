@@ -1,0 +1,30 @@
+global:
+  scrape_interval: 5s
+  scrape_timeout: 4s
+
+storage:
+  tsdb:
+    retention:
+      time: 7d
+      size: 1GB
+
+scrape_configs:
+  - job_name: playdeck
+    file_sd_configs:
+      - files: [targets/api.yml]
+
+  - job_name: playdeck-http
+    metrics_path: /probe
+    file_sd_configs:
+      - files: [targets/http.yml]
+    relabel_configs:
+      - source_labels: [check]
+        target_label: __param_module
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - source_labels: [exporter]
+        target_label: __address__
+      - action: labeldrop
+        regex: exporter

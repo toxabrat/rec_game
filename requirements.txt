@@ -3,4 +3,3 @@ waitress==3.0.2
 Werkzeug==3.1.9
 MarkupSafe==3.0.4
 prometheus-client==0.22.1
-psutil==7.0.0

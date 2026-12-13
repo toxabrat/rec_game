@@ -32,7 +32,7 @@ from werkzeug.utils import send_file
 from werkzeug.wrappers import Request, Response
 
 from backend import steam_library, storage
-from backend.telemetry import LiveStats, rank_times
+from backend.telemetry import model_ready, rank_times
 from backend.bandit.inputs import STEAM
 from backend.bandit.fusion import production_model
 from backend.bandit.runtime import BETA
@@ -76,13 +76,15 @@ class Application:
         self.started = perf_counter()
         self.writer = threading.Lock()
         self.metrics = metrics
-        self.live = LiveStats() if metrics else None
         self.registry = CollectorRegistry()
         self.rank_timer = Histogram("playdeck_rank_seconds", "Personal feed ranking", registry=self.registry,
                                     buckets=(.00025,.0005,.001,.002,.005,.01,.025,.05,.1,.25,.5,1))
         self.timer = Histogram("playdeck_request_seconds", "HTTP handling, excluding transfer",
-                               ["operation", "status"], registry=self.registry,
-                               buckets=(.005,.01,.025,.05,.1,.2,.3,.5,1,2,5))
+                               ["status"], registry=self.registry,
+                               buckets=(.001,.002,.005,.01,.025,.05,.1,.2,.3,.5,1,2,5))
+        # Start each bounded series at zero so rate() includes the first error.
+        for status in ("2xx", "3xx", "4xx", "5xx"):
+            self.timer.labels(status)
 
     def __call__(self, environ, start_response):
         request = Request(environ)
@@ -108,14 +110,9 @@ class Application:
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "no-referrer"
         if token is not None:
-            operation = request.path[5:]
-            if operation not in {"swipe", "state", "card", "react", "login", "register"}:
-                operation = "other"
-            elapsed = perf_counter() - start
-            self.timer.labels(operation, str(response.status_code)).observe(elapsed)
+            self.timer.labels(f"{response.status_code // 100}xx").observe(perf_counter() - start)
             for duration in ranks:
                 self.rank_timer.observe(duration)
-            self.live.record(response.status_code, elapsed, ranks)
         return response(environ, start_response)
 
     def json(self, data, status=200, token=None):
@@ -137,13 +134,12 @@ class Application:
                     storage.check_ready()
                 except sqlite3.Error:
                     return self.json({**result, "ok": False, "database": False}, 503)
-                return self.json({**result, "ok": True, "database": True,
-                                  "db_ms": round(1000 * (perf_counter() - start), 2)})
-            if path in ("/metrics", "/metrics/live"):
+                result.update(database=True, db_ms=round(1000 * (perf_counter() - start), 2))
+                ready = model_ready(ENGINE, self.adaptive)
+                return self.json({**result, "ok": ready, "model": ready}, 200 if ready else 503)
+            if path == "/metrics":
                 if not self.metrics:
                     raise ApiError("Маршрут не найден.", 404)
-                if path == "/metrics/live":
-                    return self.json(self.live.snapshot(ENGINE, self.adaptive))
                 return Response(generate_latest(self.registry), content_type=CONTENT_TYPE_LATEST)
             if path == "/api/model":
                 return self.json((self.adaptive or ENGINE).info())
@@ -458,7 +454,7 @@ def main():
     parser.add_argument("--secure-cookie", action="store_true",
                         default=os.environ.get("PLAYDECK_SECURE_COOKIE") == "1",
                         help="HTTPS deployments only")
-    parser.add_argument("--metrics", action="store_true", help="Internal metrics at /metrics and /metrics/live")
+    parser.add_argument("--metrics", action="store_true", help="Expose Prometheus metrics at /metrics")
     parser.add_argument("--steam", action="store_true", help="200 Steam games in English")
     parser.add_argument("--ranker", choices=("game_bandit", "adaptive", "bandit_plus", "fusion"), default="bandit_plus",
                         help="Default bandit_plus combines Game Bandit, tags, BGE and SigLIP 2")

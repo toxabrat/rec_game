@@ -1,0 +1,4 @@
+- targets: ["http://127.0.0.1:8771/"]
+  labels: {check: site, exporter: "127.0.0.1:9115"}
+- targets: ["http://127.0.0.1:8771/healthz"]
+  labels: {check: ready, exporter: "127.0.0.1:9115"}

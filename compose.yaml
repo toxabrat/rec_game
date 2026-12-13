@@ -25,14 +25,40 @@ services:
     restart: unless-stopped
     ports:
       - "127.0.0.1:${PLAYDECK_PORT:-8080}:8080"
-  monitor:
-    build:
-      context: .
-      target: api
+
+  blackbox:
+    image: prom/blackbox-exporter:v0.30.0
     restart: unless-stopped
-    entrypoint: ["python", "-m", "backend.monitor"]
-    command: ["--host", "0.0.0.0", "--target", "http://web:8080", "--metrics-target", "http://api:8771"]
+    command: ["--config.file=/etc/blackbox_exporter/config.yml"]
+    volumes:
+      - ./deploy/monitoring/blackbox.yml:/etc/blackbox_exporter/config.yml:ro
+
+  prometheus:
+    image: prom/prometheus:v3.13.7
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+    volumes:
+      - ./deploy/monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./deploy/monitoring/prometheus/docker:/etc/prometheus/targets:ro
+      - prometheus_data:/prometheus
+
+  grafana:
+    image: grafana/grafana:13.3.2
+    restart: unless-stopped
+    environment:
+      PROMETHEUS_URL: http://prometheus:9090
+      PLAYDECK_DASHBOARDS: /etc/grafana/dashboards
+    volumes:
+      - ./deploy/monitoring/grafana/grafana.ini:/etc/grafana/grafana.ini:ro
+      - ./deploy/monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./deploy/monitoring/grafana/dashboards:/etc/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
     ports:
-      - "127.0.0.1:${PLAYDECK_MONITOR_PORT:-9071}:9071"
+      - "127.0.0.1:${PLAYDECK_MONITOR_PORT:-9071}:3000"
+
 volumes:
   profiles:
+  prometheus_data:
+  grafana_data:
