@@ -69,7 +69,7 @@ if __name__ == "__main__":
             a = storage.draw_card(db, profile, hybrid)
             game = a["current"]
             assert storage.draw_card(db, profile, hybrid)["current"] == game
-            db.execute("INSERT INTO reactions VALUES(?,?,?,?)", (profile,game,"like","feed"))
+            db.execute("INSERT INTO reactions(profile,game,kind,lane) VALUES(?,?,?,?)", (profile,game,"like","feed"))
             db.execute("UPDATE profiles SET current_game=NULL WHERE id=?", (profile,))
             b = storage.draw_card(db, profile, hybrid)
             assert b["current"] != game and game not in b["feed"]

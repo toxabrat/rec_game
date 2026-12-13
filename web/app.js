@@ -8,7 +8,7 @@ const main = $('#main'), dialog = $('#dialog'), modal = $('#modal-content');
 const pages={start:'Во что сыграть дальше?',genres:'Выбор жанров',feed:'Подбор',collection:'Коллекция'};
 const collectionTabs = {liked:'Интересные'};
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let state, games, week, day, busy=false;
+let state, games, busy=false;
 let collectionTab='liked', collectionQuery='', toastTimer, draft=new Set();
 let baselineIndex=0;
 const collectionGenres=new Set();
@@ -151,8 +151,7 @@ function backs(lane){
     upcoming=[-1,1].map(step=>state.catalog[baselineOffset(step)].id);
   } else {
     const pool=state.feed.filter(id=>id!==state.current && id!==state.trendGame);
-    const chart=state.trendPeriod==='week'?week:day;
-    upcoming=lane==='trend'?chart.items.map(row=>row.id).filter(id=>pool.includes(id)):pool;
+    upcoming=lane==='trend'?state.trendNext:pool;
   }
   return upcoming.slice(0,2).map((id,i)=>`<div class="back-card ${i?'right':'left'}" aria-hidden="true">
     <img src="${games[id].art}" draggable="false" alt="" fetchpriority="low">
@@ -184,14 +183,16 @@ function hero(lane) {
   const collected=!baseline && state.reactions[id]==='like';
   const g=games[id], {copy,tone,x}=posterFor(g);
   const size=g.title.length>24?'long':g.title.length>12?'medium':'';
-  const metric=trend && (state.trendPeriod==='week'?week:day).items.find(m=>m.id===id);
+  const metric=trend && state.trendMetric;
+  const popularity=metric?.likes ? 'Лайки Playdeck · '+metric.likes :
+    metric?.reviews ? metric.reviews.toLocaleString('ru-RU')+' отзывов в Steam' : 'Стартовый рейтинг · демо';
   return `<article class="hero" aria-label="${baseline?'Игра из каталога':trend?'В трендах':'Текущая рекомендация'}" style="--tone:${tone};--focus:${x}%">
     <div class="poster-stack">
       ${backs(lane)}
       <div class="hero-art" data-swipe="${id}">
         <img class="hero-image" src="${g.art}" alt="" draggable="false" fetchpriority="${lane==='feed'?'high':'auto'}">
         <div class="hero-copy">
-          ${metric?`<span class="growth">${icon('trend',17)}${metric.reviews?metric.reviews.toLocaleString('ru-RU')+' отзывов':(metric.growth>0?'+':'')+metric.growth+'% сохранений'}</span>`:''}
+          ${metric?`<span class="growth">${icon('trend',17)}${popularity}</span>`:''}
           ${genreLine(g)}
           ${collected?`<span class="in-collection">${icon('check',15)}В коллекции</span>`:''}
           <h2 class="hero-title ${size}"><button data-act="details" data-game="${id}">${esc(g.title)}</button></h2>
@@ -284,9 +285,8 @@ function feedPage(){
       ${hero('feed')}
     </section>
     ${state.strictGenres && !state.trendGame?'':`<section class="lane" data-lane="trend" aria-label="Тренды">
-      ${week.demo===false?
-        '<header class="lane-head"><h2>Популярные<span>.</span></h2><span class="demo-info">По числу отзывов в Steam</span></header>':
-        `<header class="lane-head"><h2>Тренды<span>.</span></h2><span class="demo-info">Рост сохранений · Демоданные</span>${periods}</header>`}
+      <header class="lane-head"><h2>Тренды<span>.</span></h2>
+        <span class="demo-info">По лайкам · при равенстве ${state.catalog[0].store==='steam'?'по отзывам в Steam':'по деморейтингу'}</span>${periods}</header>
       ${hero('trend')}
     </section>`}
     ${baseline}
@@ -305,6 +305,8 @@ function watchTrend(){
         if(state.nextRound && data.trendShown) notify('Новый круг');
         state.trendShown=data.trendShown;
         state.nextRound=data.nextRound;
+      } else if(el.isConnected && state.trendGame===game && data.trendGame!==game && !busy) {
+        accept(data);render();
       }
     }).catch(formError);
   },{threshold:.4});
@@ -743,8 +745,8 @@ function scrollToLane(){
 }
 async function init() {
   try {
-    const [data,w,d]=await Promise.all([request('state'),request('trends?period=week'),request('trends?period=day')]);
-    accept(data); week=w; day=d; draft=new Set(state.preferences);
+    const data=await request('state');
+    accept(data); draft=new Set(state.preferences);
     if(data.catalog[0]?.store==='steam') {
       steamCovers();
       await loadScreenshots();

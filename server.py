@@ -146,7 +146,8 @@ class Application:
                 period = req.args.get("period", "week")
                 if period not in ("day", "week"):
                     raise ApiError("Неизвестный период.", 400)
-                return self.json({"period": period, "demo": not STEAM, "items": trends(period)})
+                with closing(storage.readonly()) as db:
+                    return self.json({"period": period, "demo": not STEAM, "items": trends(period, db)})
             if path in ("/api/state", "/api/history"):
                 return self.api(req, path[5:], {})
             if path.startswith("/play/") and req.method == "GET":
@@ -340,8 +341,9 @@ class Application:
                 if kind == "skip":
                     kind = "pass"
             else:
-                db.execute("INSERT OR REPLACE INTO reactions(profile,game,kind,lane) VALUES(?,?,?,?)",
-                           (profile,game,kind,lane))
+                db.execute("""INSERT OR REPLACE INTO reactions(profile,game,kind,lane,liked_at)
+                            VALUES(?,?,?,?,CASE WHEN ?='like' THEN strftime('%Y-%m-%dT%H:%M:%fZ','now') END)""",
+                           (profile,game,kind,lane,kind))
             field = "trend_game" if lane=="trend" else "current_game"
             db.execute(f"UPDATE profiles SET {field}=NULL WHERE id=?", (profile,))
             storage.event(db, profile, kind, game, lane)

@@ -317,3 +317,28 @@ class ProfilesTest(unittest.TestCase):
         self.call("undo", {"game":changed["current"]})
         self.assertEqual(self.call("card", {})["current"], changed["current"])
         self.call("revisit", {}, 409)
+
+    def test_trends_count_distinct_likes_and_expire(self):
+        base = self.call("trends?period=week")["items"]
+        self.call("preferences", {"genres": ["Гонки"]})
+        game = self.call("card", {})["current"]
+        for _ in range(2):
+            self.call("react", {"game":game, "kind":"like"})
+        top = self.call("trends?period=day")["items"][0]
+        self.assertEqual((top["id"], top["likes"]), (game, 1))
+        first = self.cookie
+        self.cookie = ""
+        self.call("state")
+        self.call("preferences", {"genres": ["Гонки"]})
+        self.assertEqual(self.call("card", {})["current"], game)
+        self.call("react", {"game":game, "kind":"like"})
+        self.assertEqual(self.call("trends?period=day")["items"][0]["likes"], 2)
+        self.call("remove-like", {"game":game})
+        self.assertEqual(self.call("trends?period=day")["items"][0]["likes"], 1)
+        with closing(storage.connect()) as db, db:
+            db.execute("UPDATE reactions SET liked_at=strftime('%Y-%m-%dT%H:%M:%fZ','now','-2 days')")
+        self.assertEqual(sum(r["likes"] for r in self.call("trends?period=day")["items"]), 0)
+        self.assertEqual(self.call("trends?period=week")["items"][0]["likes"], 1)
+        self.cookie = first
+        self.call("reset", {"confirm":True})
+        self.assertEqual(self.call("trends?period=week")["items"], base)

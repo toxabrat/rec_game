@@ -1,4 +1,4 @@
-"""Personalized deck and independent demo chart."""
+"""Personalized deck and a global chart independent of the current profile."""
 from .games import STEAM, BY_ID, EXTRA_TAGS, FIXTURE, GAMES, GENRES, PRIMARY_GENRES
 from .bandit.runtime import GameBandit
 
@@ -10,7 +10,7 @@ def rank_feed(genres, reactions, owned, allowed=None, *, include_reviewed=False)
     return ENGINE.rank(genres, reactions, owned, allowed, include_reviewed=include_reviewed)
 
 
-def trends(period):
+def _baseline(period):
     if STEAM:
         return [{"id": g["id"], "reviews": g["review_count"]}
                 for g in sorted(GAMES, key=lambda g: -g["review_count"])]
@@ -20,3 +20,18 @@ def trends(period):
         items.append({"id": game["id"], "before": before, "now": now,
                       "growth": round(100 * (now - before) / before)})
     return sorted(items, key=lambda item: (-item["growth"], -item["now"]))
+
+
+def trends(period, db=None):
+    """One current explicit like per profile. Stable fallback for cold starts and ties."""
+    votes = {}
+    if db is not None:
+        window = "-1 day" if period == "day" else "-7 days"
+        votes = dict(db.execute("""
+            SELECT game,count(*) FROM reactions
+            WHERE kind='like' AND liked_at >= strftime('%Y-%m-%dT%H:%M:%fZ','now',?)
+            GROUP BY game""", (window,)))
+    items = _baseline(period)
+    for item in items:
+        item["likes"] = votes.get(item["id"], 0)
+    return sorted(items, key=lambda item: -item["likes"])

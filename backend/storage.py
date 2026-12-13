@@ -94,6 +94,13 @@ def initialize():
         if db.execute("PRAGMA user_version").fetchone()[0] < 3:
             db.execute("ALTER TABLE profiles ADD COLUMN strict_genres INTEGER NOT NULL DEFAULT 0")
             db.execute("PRAGMA user_version=3")
+        if db.execute("PRAGMA user_version").fetchone()[0] < 4:
+            db.execute("ALTER TABLE reactions ADD COLUMN liked_at TEXT")
+            db.execute("""UPDATE reactions SET liked_at=(
+                           SELECT at FROM events WHERE profile=reactions.profile AND game=reactions.game
+                           AND kind='like' ORDER BY id DESC LIMIT 1) WHERE kind='like'""")
+            db.execute("CREATE INDEX reactions_liked ON reactions(liked_at,game) WHERE kind='like'")
+            db.execute("PRAGMA user_version=4")
         db.commit()
     finally:
         db.close()
@@ -139,7 +146,7 @@ def digest(password, salt):
 
 def migrate_guest(db, guest_id, account):
     for table in ("reactions", "saved", "owned", "seen"):
-        cols = "game,kind,lane" if table == "reactions" else "game"
+        cols = "game,kind,lane,liked_at" if table == "reactions" else "game"
         db.execute(f"INSERT OR IGNORE INTO {table}(profile,{cols}) SELECT ?,{cols} FROM {table} WHERE profile=?",
                    (account, guest_id))
     db.execute("""UPDATE profiles SET (genres,browser_only,strict_genres,configured) =
@@ -219,13 +226,18 @@ def state(db, profile, adaptive=None):
         # Keep the filtered deck independent even when only one game matches.
         candidates = catalog - eligible - seen
         next_round = bool(not current and next_round)
-    chart = (m["id"] for m in trends(period) if m["id"] in candidates)
-    trend = pinned or min(chart, key=priority, default=None)
+    chart = trends(period, db)
+    available = [item["id"] for item in chart if item["id"] in candidates]
+    if last in available:
+        available.append(available.pop(available.index(last)))
+    trend = pinned or next(iter(available), None)
+    trend_metric = next((item for item in chart if item["id"] == trend), None)
     fixed = [g for g in pool if g in allowed]
     total = len(eligible)
     return {"catalog": GAMES, "genres": GENRES, "preferences": genres, "configured": bool(user["configured"]),
             "user": user["name"], "feed": feed, "reactions": reactions, "current": current,
             "browserOnly": False, "strictGenres": strict, "deckSize": total,
+            "trendMetric": trend_metric, "trendNext": [key for key in available if key != trend][:2],
             "trendGame": trend, "trendShown": bool(pinned), "trendPeriod": period, "lastByLane": recent,
             "nextRound": next_round,
             "recommendation": {**model, "personalTop": feed[:5], "fixedTop": fixed[:5]},
