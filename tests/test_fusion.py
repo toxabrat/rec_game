@@ -21,7 +21,6 @@ class FusionTest(unittest.TestCase):
 if __name__ == "__main__":
     sys.path.insert(0, str(ROOT))
     from contextlib import closing
-    from dataclasses import replace
     from werkzeug.test import Client
     from server import Application
     from backend.bandit.fusion import production_model
@@ -58,7 +57,13 @@ if __name__ == "__main__":
     assert meta["tuning"]["tags"] > 0 and meta["tuning"]["variety"] > 0
     assert meta["fusion_share"] * meta["weights"]["visual"] == .2
     assert (current.popular.any() if STEAM else not current.popular.any())
-    text_only = production_model(ENGINE, weights=replace(BLEND, visual=0))
+    assert meta["encoder"] == lf.MODEL and meta["visual_encoder"] == lf.VISUAL_MODEL
+    assert meta["weights"] == {"visual": 1.0}
+    assert [m.name for m in current.fusion.modalities] == ["visual"]
+    assert current.engine.X.shape[1] == 384 + ENGINE.G.shape[1]
+    text_only = production_model(ENGINE, visual_share=0)
+    assert text_only.engine.encoder == lf.MODEL and text_only.fusion is None
+    np.testing.assert_allclose(current.sim, .8 * text_only.sim + .2 * current.fusion.similarity())
     assert not np.allclose(text_only.sim, current.sim)
     assert current.rank([], {}, set(ENGINE.ids))[0] == ENGINE.ids
     visual_changes = False

@@ -457,7 +457,7 @@ def main():
     parser.add_argument("--metrics", action="store_true", help="Expose Prometheus metrics at /metrics")
     parser.add_argument("--steam", action="store_true", help="200 Steam games in English")
     parser.add_argument("--ranker", choices=("game_bandit", "adaptive", "bandit_plus", "fusion"), default="bandit_plus",
-                        help="Default bandit_plus combines Game Bandit, tags, BGE and SigLIP 2")
+                        help="Default bandit_plus uses BGE, genres, tags and SigLIP 2")
     parser.add_argument("--fusion-share", type=float, help="Fusion share in [0,1], default .40")
     for channel in ("text", "genre", "visual"):
         parser.add_argument(f"--{channel}-weight", type=float, help=f"Relative {channel} weight in fusion")

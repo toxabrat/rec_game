@@ -10,18 +10,16 @@ from .jury import rank, run_both
 
 
 def evaluate(steam):
-    from backend.bandit.fusion import BLEND, SHARE, LateFusion, Weights, production_model
-    from backend.bandit.plus import BanditPlus
+    from backend.bandit.fusion import VISUAL_SHARE, production_model
     from backend.catalog import BY_ID, ENGINE
 
     full = production_model(ENGINE)
     samples = list(development(steam, ENGINE.ids, BY_ID))
     rows = []
-    for tags, visual, share in product((.40, .65, .85), (.25, .50, .75), (.20, .40, .60)):
-        weights = BLEND if visual == BLEND.visual else Weights(.7*(1-visual), .3*(1-visual), visual)
-        live = (tags, visual, share) == (full.tuning.tags, BLEND.visual, SHARE)
-        model = full if live else BanditPlus(
-            ENGINE, replace(full.tuning, tags=tags), fusion=LateFusion(ENGINE, weights, share))
+    for tags, text, share in product((.40, .65, .85), (.50, .70, .90), (.10, .20, .30)):
+        live = (tags, text, share) == (full.tuning.tags, .70, VISUAL_SHARE)
+        model = full if live else production_model(
+            ENGINE, tuning=replace(full.tuning, tags=tags), text_share=text, visual_share=share)
         grouped = defaultdict(list)
         for profile, genres, feedback, pool, truth in samples:
             history = dict(reversed(feedback))
@@ -31,7 +29,7 @@ def evaluate(steam):
         # Equal weight per interest regardless of its number of rotations.
         metrics = {m: mean(mean(row[m] for row in group) for group in grouped.values())
                    for m in ("precision5", "ndcg5")}
-        rows.append(dict(tags=tags, visual=visual, share=share, live=live, **metrics))
+        rows.append(dict(tags=tags, text=text, share=share, live=live, **metrics))
     assert sum(r["live"] for r in rows) == 1
     return dict(synthetic=True, development=True, config=full.info(), histories=len(samples),
                 profiles=len(grouped), rows=rows)
@@ -40,7 +38,7 @@ def evaluate(steam):
 def display(data):
     print(data["profiles"], "profiles", data["histories"], "histories")
     for row in data["rows"]:
-        print(row["tags"], row["visual"], row["share"], round(row["precision5"], 5),
+        print(row["tags"], row["text"], row["share"], round(row["precision5"], 5),
               round(row["ndcg5"], 5), "live" if row["live"] else "")
 
 

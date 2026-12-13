@@ -25,7 +25,8 @@ def performance_snapshot(n):
     from backend.bandit import fusion, plus
     from backend.catalog import ENGINE, GAMES
     if n == len(GAMES):
-        return ENGINE, fusion.production_model(ENGINE)
+        model = fusion.production_model(ENGINE)
+        return model.engine, model
     # Replicate only cached features and identity metadata. This fixture has no
     # relevance labels and is used exclusively for timing and memory accounting.
     engine = copy(ENGINE)
@@ -34,15 +35,13 @@ def performance_snapshot(n):
     engine.index = {key: i for i, key in enumerate(engine.ids)}
     engine.titles = {k: GAMES[j]["title"] for k, j in zip(engine.ids, slots)}
     engine.primary = [ENGINE.primary[i] for i in slots]
-    engine.X, engine.G = ENGINE.X[slots], ENGINE.G[slots]
-    ix = np.ix_(slots, slots)
-    engine.S, engine.K = ENGINE.S[ix], ENGINE.K[ix]
+    engine.G = ENGINE.G[slots]
     games = [dict(GAMES[j], id=key) for key, j in zip(engine.ids, slots)]
     text, visual, _ = fusion.features()
     features = (text[slots], visual[slots], n)
     with patch.object(plus, "GAMES", games), patch.object(fusion, "features", return_value=features):
         model = fusion.production_model(engine)
-    return engine, model
+    return model.engine, model
 
 
 def evaluate(engine, model, count, repeats):
@@ -95,6 +94,8 @@ def measure(size):
     arrays = [engine.K, engine.S, model.sim, model.tags]
     for m in model.fusion.modalities:
         arrays.extend([m.S, m.K])
+    # Linear BGE features share S and K. Count each allocation only once.
+    arrays = list({id(a): a for a in arrays}.values())
     assert all(x.shape == (size, size) for x in arrays)
     result = dict(size=size, synthetic_catalog=size>len(GAMES), matrices=len(arrays),
                   matrices_MB=sum(x.nbytes for x in arrays)/1e6, points=[])

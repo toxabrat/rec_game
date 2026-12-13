@@ -9,7 +9,7 @@ from .jury import rank, run_both
 
 
 def evaluate(steam):
-    from backend.bandit.fusion import BLEND, production_model
+    from backend.bandit.fusion import production_model
     from backend.bandit.plus import BanditPlus
     from backend.catalog import BY_ID, ENGINE
 
@@ -18,13 +18,13 @@ def evaluate(steam):
     no_tags = copy(full)
     no_tags.tuning = replace(full.tuning, tags=0)
     # Remove the explicit tag kernel. BGE still sees the same game_text.
-    no_tags.sim = full.fusion.blend(ENGINE.S, full.fusion.similarity())
+    no_tags.sim = full.fusion.blend(full.engine.S, full.fusion.similarity())
     relevance = copy(full)
     relevance.tuning = replace(full.tuning, variety=0, period=0, after_skips=0)
     models = {
         "fixed": None,
         "previous": BanditPlus(ENGINE) if steam else ENGINE,
-        "no_visual": production_model(ENGINE, weights=replace(BLEND, visual=0)),
+        "no_visual": production_model(ENGINE, visual_share=0),
         "no_tag_kernel": no_tags,
         "no_diversity": relevance,
         "full": full,

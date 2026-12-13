@@ -10,19 +10,6 @@ from .bench_catalog import scores, steam_cases, yandex_cases
 from .jury import rank, run_both
 
 
-def project(engine, text):
-    # The checked-in feature matrix is [sqrt(.7)*text, sqrt(.3)*genres].
-    n = engine.G.shape[1]
-    result = copy(engine)
-    vectors = engine.X[:, :-n] if text else engine.G
-    result.X = vectors / np.maximum(np.linalg.norm(vectors, axis=1, keepdims=True), 1e-12)
-    result.K = result.S = result.X @ result.X.T
-    if text:
-        result.G = np.zeros_like(engine.G)
-        result.primary = [-1] * len(engine.ids)
-    return result
-
-
 def without_projection(engine):
     # Same negative coefficient, but do not protect positive directions.
     result = copy(engine)
@@ -38,11 +25,12 @@ def without_projection(engine):
 
 def variants(steam):
     from backend.catalog import ENGINE
-    from backend.bandit.fusion import BLEND, production_model
+    from backend.bandit.fusion import production_model
 
     full = production_model(ENGINE)
     assert full.info()["catalog"] == ("steam" if steam else "yandex")
-    raw = production_model(without_projection(ENGINE))
+    raw = production_model(ENGINE)
+    raw.engine = without_projection(raw.engine)
     original = raw.fusion.profile
 
     def unprotected(genres, reactions):
@@ -51,16 +39,15 @@ def variants(steam):
         return rec
 
     raw.fusion.profile = unprotected
-    genre_only = project(ENGINE, False)
+    no_genres = copy(ENGINE)
+    no_genres.G = np.zeros_like(ENGINE.G)
+    no_genres.primary = [-1] * len(ENGINE.ids)
     result = {
         "full": full, "fixed": None, "no_preference": full,
         "no_positive": full, "no_negative": full, "no_projection": raw,
-        "no_gamespace": production_model(genre_only),
-        "no_bge": production_model(ENGINE, weights=replace(BLEND, text=0)),
-        "no_text": production_model(genre_only, weights=replace(BLEND, text=0)),
-        "no_genres": production_model(project(ENGINE, True), weights=replace(BLEND, genre=0)),
-        "no_visual": production_model(ENGINE, weights=replace(BLEND, visual=0)),
-        "no_fusion": type(full)(ENGINE, full.tuning),
+        "no_bge": production_model(ENGINE, text_share=0),
+        "no_genres": production_model(no_genres, text_share=1),
+        "no_visual": production_model(ENGINE, visual_share=0),
     }
     for name, config in [
         ("no_tags", dict(tags=0)), ("no_recency", dict(follow=0)),
@@ -71,7 +58,7 @@ def variants(steam):
         altered = copy(full)
         altered.tuning = replace(full.tuning, **config)
         if name == "no_tags":
-            altered.sim = full.fusion.blend(ENGINE.S, full.fusion.similarity())
+            altered.sim = full.fusion.blend(full.engine.S, full.fusion.similarity())
         result[name] = altered
     return result
 

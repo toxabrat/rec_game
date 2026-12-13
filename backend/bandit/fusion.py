@@ -23,9 +23,10 @@ class Weights:
             raise ValueError("Set finite nonnegative weights with at least one positive channel")
 
 
-# Reuse the weights from the earlier rank-blending experiment for score blending.
+# Settings for the historical --ranker fusion comparison only.
 BLEND = Weights(.35, .15, .50)
 SHARE = .40
+VISUAL_SHARE = .20
 
 
 def features(path=None, first=False):
@@ -50,11 +51,11 @@ def features(path=None, first=False):
 class LateFusion:
     """Shared BGE, genre and SigLIP 2 channels from the supplied model."""
 
-    def __init__(self, engine, weights=Weights(), share=1., *, first=False):
+    def __init__(self, engine, weights=Weights(), share=1., *, first=False, cached=None):
         if not 0 <= share <= 1:
             raise ValueError("Fusion share must be between 0 and 1")
         self.engine, self.weights, self.share = engine, weights, share
-        text, visual, frames = features(first=first)
+        text, visual, frames = features(first=first) if cached is None else cached
         self.frames = len(visual) if first else frames
         self.first = first
         self.modalities = [
@@ -95,9 +96,28 @@ class LateFusion:
         return pos - rec.gamma * neg
 
 
-def production_model(engine, *, weights=BLEND):
-    """One score-level blend for both catalogs. No rank fallback can drop vision."""
-    return BanditPlus(engine, Tuning(discovery_gap=.15), fusion=LateFusion(engine, weights, SHARE))
+class VisualFusion(LateFusion):
+    """Only the image signal is blended after the text/genre/tag ranker."""
+
+    def metadata(self):
+        return {"catalog": "steam" if STEAM else "yandex",
+                "visual_encoder": lf.VISUAL_MODEL, "visual_revision": IMAGE_REV,
+                "images": self.frames, "weights": {"visual": 1.0}, "fusion_share": self.share}
+
+    def scores(self, genres, reactions):
+        # The genre prior belongs to Bandit+. Keep genre anchors for skip protection.
+        rec = self.profile(genres, reactions)
+        rec.base = np.zeros_like(rec.base)
+        _, pos, neg, _ = rec.scores()
+        return pos - rec.gamma * neg
+
+
+def production_model(engine, *, visual_share=VISUAL_SHARE, text_share=.70, tuning=None):
+    """One BGE representation for Bandit+ and one independent SigLIP 2 signal."""
+    cached = features()
+    base = engine.with_text(cached[0], lf.MODEL, TEXT_REV, text_share)
+    vision = VisualFusion(base, Weights(0, 0, 1), visual_share, cached=cached) if visual_share else None
+    return BanditPlus(base, tuning or Tuning(discovery_gap=.15), fusion=vision)
 
 
 class FusionDeck(LateFusion):

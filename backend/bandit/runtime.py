@@ -1,4 +1,7 @@
 """Serve the original recommender with immutable, precomputed catalog features."""
+from copy import copy
+from functools import cached_property
+
 import numpy as np
 
 from ..games import GAMES, SOURCES
@@ -25,23 +28,61 @@ class GameBandit:
         self.ids = [game["id"] for game in GAMES]
         self.index = {key: i for i, key in enumerate(self.ids)}
         self.titles = {game["id"]: game["title"] for game in GAMES}
-        with np.load(path, allow_pickle=False) as data:
+        labels = [[tag.strip().lower() for tag in g["genres"]] for g in games]
+        self.genres = sorted({tag for row in labels for tag in row})
+        self.G = np.array([[tag in row for tag in self.genres] for row in labels], dtype=float)
+        self.G /= np.maximum(np.linalg.norm(self.G, axis=1, keepdims=True), 1e-12)
+        self.G.flags.writeable = False
+        self.primary = [self.genres.index(row[0]) if row else -1 for row in labels]
+        self.encoder, self.revision = game_bandit.MODEL, REVISION
+        self._legacy_path = path
+
+    @cached_property
+    def _matrices(self):
+        """Load the older snapshot only for explicit reference runs."""
+        games = model_games()
+        with np.load(self._legacy_path, allow_pickle=False) as data:
             if data["ids"].tolist() != [g["id"] for g in games] or data["fingerprint"].item() != fingerprint(games):
                 raise ValueError("Каталог или модель изменились. Выполни python -m backend.bandit.build")
-            self.S, self.K, self.X, self.G = (data[key] for key in ("S", "K", "X", "G"))
-            self.genres = data["genres"].tolist()
+            if data["genres"].tolist() != self.genres or not np.allclose(data["G"], self.G):
+                raise ValueError("Genre features do not match the catalog")
+            S, K, X = (data[key] for key in ("S", "K", "X"))
         n = len(games)
-        if self.S.shape != (n, n) or self.K.shape != (n, n) or self.X.shape[0] != n or self.G.shape != (n, len(self.genres)):
+        if S.shape != (n, n) or K.shape != (n, n) or X.shape[0] != n:
             raise ValueError("Неверные размеры матриц game_bandit")
-        for matrix in (self.S, self.K, self.X, self.G):
+        for matrix in (S, K, X):
             if not np.isfinite(matrix).all():
                 raise ValueError("Некорректные значения в матрицах game_bandit")
             matrix.flags.writeable = False
-        self.primary = [self.genres.index(g["genres"][0].strip().lower()) if g["genres"] else -1
-                        for g in games]
+        return S, K, X
+
+    @cached_property
+    def S(self):
+        return self._matrices[0]
+
+    @cached_property
+    def K(self):
+        return self._matrices[1]
+
+    @cached_property
+    def X(self):
+        return self._matrices[2]
+
+    def with_text(self, text, encoder, revision, text_share=.7):
+        """Replace the entire feature space, including the negative-feedback kernel."""
+        if not 0 <= text_share <= 1 or len(text) != len(self.ids):
+            raise ValueError("Invalid text share or catalog size")
+        result = copy(self)
+        result.encoder, result.revision = encoder, revision
+        result.__dict__.pop("_matrices", None)
+        vectors = text / np.maximum(np.linalg.norm(text, axis=1, keepdims=True), 1e-12)
+        result.X = np.column_stack((np.sqrt(text_share)*vectors, np.sqrt(1-text_share)*self.G))
+        result.S = result.K = result.X @ result.X.T
+        result.X.flags.writeable = result.S.flags.writeable = False
+        return result
 
     def info(self):
-        return {"method": "game_bandit", "encoder": game_bandit.MODEL, "revision": REVISION,
+        return {"method": "game_bandit", "encoder": self.encoder, "revision": self.revision,
                 "kernel": "linear", "games": len(self.ids), **PARAMETERS,
                 **({"catalog": "steam", "language": "english"} if STEAM else {})}
 
