@@ -89,10 +89,10 @@ class FusionDeck:
         order = np.argsort(-(pos - rec.gamma * neg), kind="stable")
         return [self.engine.ids[i] for i in order if self.engine.ids[i] in allowed]
 
-    def original(self, genres, reactions, allowed, recent, answered):
+    def original(self, genres, reactions, allowed, recent, answered, clicks=None):
         if self.plus:
-            return self.plus.rank(genres, reactions, allowed, recent=recent, answered=answered)[0]
-        return self.engine.rank(genres, reactions, (), allowed, include_reviewed=True)
+            return self.plus.rank(genres, reactions, allowed, recent=recent, answered=answered, clicks=clicks)[0]
+        return self.engine.rank(genres, reactions, (), allowed, include_reviewed=True, clicks=clicks)
 
     def diversity(self, top):
         genres = len({self.genres[k] for k in top})
@@ -132,11 +132,11 @@ class FusionDeck:
         return bool((cfg.period and (answered + 1) % cfg.period == 0) or
                     (cfg.after_skips and streak and streak % cfg.after_skips == 0))
 
-    def rank(self, genres, reactions, allowed, *, current=None, priority=None, recent=(), answered=0):
+    def rank(self, genres, reactions, allowed, *, current=None, priority=None, recent=(), answered=0, clicks=None):
         if self.share == 1:
             ranked = self.late(genres, reactions, allowed)
         else:
-            ranked = self.original(genres, reactions, allowed, recent, answered)
+            ranked = self.original(genres, reactions, allowed, recent, answered, clicks)
             if self.share and reactions and len(ranked) > 1:
                 extra = self.late(genres, reactions, allowed)
                 ranked = self.mix(ranked, extra, self.share, self.keep_discovery(reactions, answered))

@@ -9,6 +9,16 @@ BETA = 0.0
 PARAMETERS = dict(tau=0.1, gamma=0.4, beta=BETA, reg=0.1)
 
 
+def click_bonus(similarity, index, reactions, clicks):
+    """Weak implicit feedback. Two store visits saturate, explicit skips win."""
+    anchors = [(index[k], .08 if n == 1 else .12) for k, n in (clicks or {}).items()
+               if k in index and n > 0 and reactions.get(k) != "skip"]
+    if not anchors:
+        return 0.
+    columns, weights = zip(*anchors)
+    return np.maximum(0., (similarity[:, list(columns)] * weights).max(axis=1))
+
+
 class GameBandit:
     def __init__(self, path=CACHE):
         games = model_games()
@@ -47,18 +57,25 @@ class GameBandit:
                 rec.feedback(self.index[key], kind == "like")
         return rec
 
-    def rank(self, genres, reactions, owned, allowed=None, *, include_reviewed=False):
+    def rank(self, genres, reactions, owned, allowed=None, *, include_reviewed=False, clicks=None):
         eligible = set(self.ids if allowed is None else allowed).difference(owned)
         if not eligible:
             return []
         rec = self.profile(genres, reactions)
-        feed = [self.ids[i] for i in rec.ranking() if self.ids[i] in eligible]
+        bonus = click_bonus(self.S, self.index, reactions, clicks)
+        if clicks:
+            scores = rec.scores()[0] + bonus
+            order = np.argsort(-scores, kind="stable")
+            order = order[np.isfinite(scores[order])]
+        else:
+            order = rec.ranking()
+        feed = [self.ids[i] for i in order if self.ids[i] in eligible]
         # Only the app's repeat rounds can make an already rated card eligible.
         # ranking() masks these with -inf. Recover their scores before that mask
         # while keeping all of the profile's likes and skips as feedback.
         if include_reviewed and eligible.intersection(reactions):
             _, pos, neg, unc = rec.scores()
-            scores = pos - rec.gamma * neg + rec.beta * unc
+            scores = pos - rec.gamma * neg + rec.beta * unc + bonus
             repeats = [i for i in rec.liked + rec.disliked if self.ids[i] in eligible]
             repeats.sort(key=lambda i: (-scores[i], i))
             feed.extend(self.ids[i] for i in repeats)

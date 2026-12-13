@@ -218,10 +218,14 @@ class Application:
                 if req.method != "GET":
                     raise ApiError("Открой ссылку на игру.", 405)
                 game = BY_ID[game_id(body)]
-                storage.event(db, profile, "store_open" if game["store"] == "steam" else "launch_click", game["id"])
+                source = req.args.get("from", "feed")
+                if source not in ("feed", "collection", "trend", "baseline"):
+                    source = "other"
+                storage.event(db, profile, "store_open" if game["store"] == "steam" else "launch_click",
+                              game["id"], source)
                 return Response(status=302, headers={"Location": game["launch_url"]})
             elif route == "history":
-                rows = db.execute("""SELECT kind,game,at FROM events WHERE profile=?
+                rows = db.execute("""SELECT kind,game,detail,at FROM events WHERE profile=?
                                      ORDER BY id DESC LIMIT 100""", (profile,))
                 return self.json({"events": [dict(row) for row in rows]})
             elif route not in ("state", "card"):

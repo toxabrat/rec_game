@@ -5,6 +5,7 @@ import numpy as np
 
 from ..games import GAMES
 from .game_bandit import log_mean_exp
+from .runtime import click_bonus
 
 
 @dataclass(frozen=True)
@@ -45,7 +46,7 @@ class BanditPlus:
     def info(self):
         return {**self.engine.info(), "method": "bandit_plus", "tuning": asdict(self.tuning)}
 
-    def rank(self, genres, reactions, allowed, *, current=None, priority=None, recent=(), answered=0):
+    def rank(self, genres, reactions, allowed, *, current=None, priority=None, recent=(), answered=0, clicks=None):
         e, cfg = self.engine, self.tuning
         rec = e.profile(genres, reactions)
         _, pos, neg, _ = rec.scores()
@@ -68,6 +69,7 @@ class BanditPlus:
         if tail and cfg.variety:
             score -= cfg.variety * self.sim[:, tail].max(axis=1)
 
+        score += click_bonus(self.sim, e.index, reactions, clicks)
         ranked = [e.ids[i] for i in np.argsort(-score, kind="stable") if e.ids[i] in allowed]
         explore = cfg.period and (answered + 1) % cfg.period == 0
         if cfg.after_skips and history:

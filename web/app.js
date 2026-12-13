@@ -95,8 +95,8 @@ function genreLine(g) {
   const labels=g.store==='steam'?[...new Set([g.genre,...g.store_genres])].slice(0,3):g.genres;
   return `<span class="game-genres">${labels.map(label=>`<span>${esc(label)}</span>`).join('')}</span>`;
 }
-function launch(g) {
-  return `<a class="play-link" href="/play/${g.id}" target="_blank" rel="noopener noreferrer">${g.store==='steam'?icon('steam',19)+'Открыть в Steam':icon('play',16)+'Играть в браузере'}</a>`;
+function launch(g,source) {
+  return `<a class="play-link" href="/play/${g.id}?from=${source}" target="_blank" rel="noopener noreferrer">${g.store==='steam'?icon('steam',19)+'Открыть в Steam':icon('play',16)+'Играть в браузере'}</a>`;
 }
 function avatar(name) {
   if(!name) return `<span class="avatar">${icon('user',19)}</span>`;
@@ -198,7 +198,7 @@ function hero(lane) {
           ${collected?`<span class="in-collection">${icon('check',15)}В коллекции</span>`:''}
           <h2 class="hero-title ${size}"><button data-act="details" data-game="${id}">${esc(g.title)}</button></h2>
           <p${g.store==='steam'?' lang="en"':''}>${esc(copy)}</p>
-          <div class="hero-links">${launch(g)}<button class="hero-detail" data-act="details" data-game="${id}">Подробнее ${icon('chevron',16)}</button></div>
+          <div class="hero-links">${launch(g,lane)}<button class="hero-detail" data-act="details" data-game="${id}">Подробнее ${icon('chevron',16)}</button></div>
         </div>
         ${baseline?'':`<span class="signal" aria-hidden="true">${icon('heart',34)}${icon('close',38)}</span>`}
       </div>
@@ -376,7 +376,8 @@ function render() {
     case 'collection': main.innerHTML=collectionPage(); break;
   }
 }
-function details(id, baseline=false) {
+function details(id, source) {
+  const baseline=source==='baseline';
   const g=games[id], steam=g.store==='steam';
   if(!baseline) record('details',id);
   showDialog(`<article class="game-detail">
@@ -392,7 +393,7 @@ function details(id, baseline=false) {
         <p class="steam-summary">${g.positive}% положительных из ${g.review_count.toLocaleString('ru-RU')} отзывов в Steam</p>`:''}
 
       <div class="game-tags">${(steam?g.tags.slice(0,10):[...new Set([...g.genres,...g.tags])]).map(t=>`<span>${esc(t)}</span>`).join('')}</div>
-      <div class="detail-actions">${launch(g)} ${!baseline && state.reactions[id]==='like'?`<button class="save-game" data-act="remove-like" data-game="${id}">Убрать из коллекции</button>`:''}
+      <div class="detail-actions">${launch(g,source)} ${!baseline && state.reactions[id]==='like'?`<button class="save-game" data-act="remove-like" data-game="${id}">Убрать из коллекции</button>`:''}
       </div>
     </div>
   </article>`);
@@ -586,7 +587,7 @@ async function openAccount(path,body) {
 async function act(button) {
   const {act:action,game:id,value}=button.dataset;
   switch(action) {
-    case 'details': details(id,!!button.closest('#baseline'));break;
+    case 'details': details(id,button.closest('[data-lane]')?.dataset.lane || 'collection');break;
     case 'browse': browse(Number(value));break;
     case 'edit-genres': editGenres();break;
     case 'strict':
@@ -637,10 +638,6 @@ async function act(button) {
 document.addEventListener('click',event=>{
   if(!event.target.closest('#profile')) toggleMenu(false);
   if(event.target.closest('[data-collection=liked]')) {collectionTab='liked';collectionQuery='';}
-  const link=event.target.closest('[data-out]');
-  if(link) record('store_open',link.dataset.out);
-  const steam=event.target.closest('[data-steam-launch]');
-  if(steam) record('launch_click',steam.dataset.steamLaunch);
   const button=event.target.closest('[data-act]');
   if(button) safely(()=>act(button));
 });

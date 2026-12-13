@@ -42,6 +42,8 @@ CREATE TABLE IF NOT EXISTS events (
     at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
 );
 CREATE INDEX IF NOT EXISTS events_at ON events(at);
+CREATE INDEX IF NOT EXISTS events_transitions ON events(profile,game,detail)
+    WHERE kind IN ('store_open','launch_click');
 CREATE INDEX IF NOT EXISTS events_profile ON events(profile,id);
 CREATE TABLE IF NOT EXISTS seen (
     profile INTEGER NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
@@ -169,6 +171,9 @@ def state(db, profile, adaptive=None):
     saved = [r[0] for r in db.execute("SELECT game FROM saved WHERE profile=? ORDER BY rowid DESC", (profile,)) if r[0] in BY_ID]
     owned = [r[0] for r in db.execute("SELECT game FROM owned WHERE profile=? ORDER BY rowid DESC", (profile,)) if r[0] in BY_ID]
     seen = {r[0] for r in db.execute("SELECT game FROM seen WHERE profile=?", (profile,))}
+    clicks = dict(db.execute("""SELECT game,min(2,count(*)) FROM events
+                         WHERE profile=? AND kind IN ('store_open','launch_click')
+                         AND detail IN ('feed','collection','trend') GROUP BY game""", (profile,)))
     current = user["current_game"]
     pool = [g["id"] for g in GAMES]
     strict = bool(user["strict_genres"] and genres)
@@ -203,7 +208,7 @@ def state(db, profile, adaptive=None):
         return game == last, reactions.get(game) == "like"
 
     if adaptive is None:
-        feed = timed_rank(rank_feed, genres, reactions, owned, allowed, include_reviewed=True)
+        feed = timed_rank(rank_feed, genres, reactions, owned, allowed, include_reviewed=True, clicks=clicks)
         feed.sort(key=priority)
         if current:
             feed.remove(current)
@@ -215,7 +220,9 @@ def state(db, profile, adaptive=None):
         previous = db.execute("""SELECT game, COUNT(*) OVER () AS answered FROM events
                                  WHERE profile=? AND detail='feed' AND kind IN ('like','skip','pass')
                                  ORDER BY id DESC LIMIT 2""", (profile,)).fetchall()
+        signals = {"clicks": clicks} if clicks and adaptive.info()["method"] in ("bandit_plus", "fusion") else {}
         feed, model = timed_rank(adaptive.rank, genres, reactions, allowed, current=current, priority=priority,
+                                    **signals,
                                     recent=[r["game"] for r in previous],
                                     answered=previous[0]["answered"] if previous else 0)
     period = user["trend_period"]

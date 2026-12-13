@@ -11,6 +11,7 @@ from unittest.mock import patch
 from werkzeug.test import Client
 
 from backend import storage
+from backend.bandit.runtime import click_bonus
 from server import Application
 
 
@@ -102,3 +103,21 @@ class SwipeTest(unittest.TestCase):
         self.assertEqual(full["deckSize"], len(storage.GAMES))
         self.assertNotIn(self.game, full["feed"])
         self.assertEqual(self.client.post("/api/preferences", json={"genres": [], "strictGenres": 1}).status_code, 400)
+
+    def test_external_clicks_are_weak_and_capped(self):
+        target = next(game["id"] for game in storage.GAMES if game["id"] != self.game)
+        before = self.client.get("/api/state").json
+        self.client.get("/play/" + target + "?from=baseline")
+        self.assertEqual(self.client.get("/api/state").json["feed"], before["feed"])
+        with patch("backend.bandit.runtime.click_bonus", wraps=click_bonus) as boost:
+            for i, origin in enumerate(("feed", "collection", "collection"), 1):
+                self.assertEqual(self.client.get("/play/" + target + "?from=" + origin).status_code, 302)
+                after = self.client.get("/api/state").json
+                self.assertEqual(boost.call_args.args[-1], {target: min(2, i)})
+                self.assertEqual(after["current"], before["current"])
+                self.assertFalse(after["reactions"])
+            self.assertNotEqual(before["feed"], after["feed"])
+        self.assertEqual(storage.ENGINE.rank([], {target:"skip"}, (), clicks={target:2}),
+                         storage.ENGINE.rank([], {target:"skip"}, ()))
+        self.client.post("/api/reset", json={"confirm":True})
+        self.assertEqual(self.client.get("/api/state").json["feed"], storage.ENGINE.ids)
