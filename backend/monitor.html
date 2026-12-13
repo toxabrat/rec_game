@@ -53,20 +53,12 @@ canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-acti
 .resources{margin:20px 0 10px}
 .resources>div{flex:1}
 .resources>div+div{padding-left:20px;border-left:1px solid var(--line)}
-.resources .value, .lower .value{font-size:28px;line-height:1.25;margin:3px 0}
+.resources .value{font-size:28px;line-height:1.25;margin:3px 0}
 .service{padding:10px 0;border-bottom:1px solid var(--line)}
 .service:last-child{padding-bottom:0;border-bottom:0}
 .service .pill{font-weight:580}.service .pill:before{width:7px;height:7px}
-.heading{margin:29px 0 14px}
-.heading h2{font-size:28px;font-weight:740;letter-spacing:-.055em}
-#quality,#incidents{margin-top:14px}
-#quality .row{flex-wrap:wrap}
-table{width:100%;border-collapse:collapse;font-size:15px;text-align:right;margin-top:12px}
-th:first-child{text-align:left}
-th,td{font-weight:550;padding:9px 0}
-thead th{font-weight:500;color:var(--muted);font-size:13px}
-tbody tr,.event{border-top:1px solid var(--line)}
-.event{padding:9px 0;margin-top:12px}
+#incidents{margin-top:14px}
+.event{border-top:1px solid var(--line);padding:9px 0;margin-top:12px}
 footer{padding:18px 0}
 #warning{margin-bottom:14px;padding:12px 16px;background:#ffc67d12;border-radius:12px;color:var(--amber)}
 [hidden]{display:none!important}
@@ -87,14 +79,11 @@ footer{padding:18px 0}
  article{padding:15px}
  .value{font-size:29px}
  h2{font-size:20px}
- .heading{align-items:flex-start;flex-direction:column;gap:4px}
  .legend{font-size:12px;gap:5px 12px}
- .heading h2{font-size:25px}
  footer,small,.muted{font-size:12px}
  .resources>div+div{padding-left:15px}
  button{padding:7px 10px;font-size:12px}
  select{font-size:12px}
- table{font-size:13px}thead th{font-size:12px}
  #bars{gap:1px}
 }
 @media(max-width:425px){
@@ -150,20 +139,6 @@ footer{padding:18px 0}
    <div id="services"></div>
   </section>
  </div>
- <div class="row heading"><h2>Рекомендации<span>.</span></h2><small>Лента «Для тебя» · без трендов и контрольных запросов</small></div>
- <div class="metrics lower">
-  <article><h3>Ранжирование · p95</h3><div class="value" id="rank">—</div><small id="calculations"></small></article>
-  <article><h3>Показы карточек</h3><div class="value" id="shows">—</div><small id="profiles"></small></article>
-  <article><h3>Доля лайков</h3><div class="value" id="share">—</div><small id="likes"></small></article>
-  <article><h3>Охват каталога</h3><div class="value" id="coverage">—</div><small id="catalog"></small></article>
- </div>
- <section id="quality" hidden>
-  <div class="row"><h2>Качество · офлайн</h2><small id="test"></small></div>
-  <table><thead><tr><th>Выдача</th><th>Precision@5</th><th>nDCG@5</th></tr></thead>
-  <tbody><tr><th id="model"></th><td id="precision" class="ok"></td><td id="ndcg" class="ok"></td></tr>
-  <tr><th>Порядок каталога</th><td id="baseP"></td><td id="baseN"></td></tr></tbody></table>
-  <small>Precision@5 — доля подходящих игр в первой пятёрке. nDCG@5 учитывает их позиции. Результаты сохранённого эксперимента.</small>
- </section>
  <section id="incidents" hidden><h2>Изменения состояния</h2><div id="events"></div></section>
 </main>
 <footer id="foot">Обновление каждые 5 секунд</footer>
@@ -204,7 +179,7 @@ function drawServices(row,metrics){
 }
 function render(snapshot){
   data=snapshot;
-  const row=data?.latest,m=data?.metrics,h=m?.http,f=m?.feed,q=m?.offline;
+  const row=data?.latest,m=data?.metrics,h=m?.http;
   const partial=row?.status==="ok" && !m;
   $("status").className="pill "+(partial?"partial":row?.status||"");
   text("status",!data?"Нет связи с монитором":!row?"Нет свежих проверок":partial?"Нет метрик API":states[row.status]);
@@ -231,21 +206,6 @@ function render(snapshot){
   text("uptime",row?.uptime!=null?"В работе "+duration(row.uptime):"");
   value("cpu",row?.cpu_pct,"%");value("rss",m?.rss,"МиБ",1);
   drawServices(row,m);
-  value("rank",h?.rank_p95,"мс",3);
-  text("calculations",h?"Расчётов · "+fmt(h.rankings):"Нет данных");
-  value("shows",f?.impressions);
-  text("profiles",f?"Активных профилей · "+fmt(f.profiles):"Нет данных");
-  value("share",f?.answers?100*f.likes/f.answers:null,"%",1);
-  text("likes",!f?"Нет данных":f.answers?fmt(f.likes)+" из "+fmt(f.answers)+" ответов":"Ответов пока нет");
-  value("coverage",f && m?.games?100*f.unique_games/m.games:null,"%",1);
-  text("catalog",f?fmt(f.unique_games)+" из "+fmt(m.games)+" игр":"Нет данных");
-  $("quality").hidden=!q;
-  if(q){
-    text("test","Синтетические профили · "+q.profiles+"  /  Игр в тесте · "+q.candidates);
-    text("model",models[m.method]);text("precision",fmt(q.model.precision5*100,1)+"%");
-    text("ndcg",fmt(q.model.ndcg5,3));text("baseP",fmt(q.baseline.precision5*100,1)+"%");
-    text("baseN",fmt(q.baseline.ndcg5,3));
-  }
   $("incidents").hidden=!data?.events.length;
   $("events").replaceChildren();
   for(const e of data?.events||[]){

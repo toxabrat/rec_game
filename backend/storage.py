@@ -70,26 +70,6 @@ def check_ready():
         db.close()
 
 
-def feed_totals(windows):
-    """Count only personal impressions and confirmed responses, excluding Trends."""
-    db = readonly()
-    try:
-        db.row_factory = sqlite3.Row
-        db.execute("BEGIN")
-        return {str(window): dict(db.execute("""
-            SELECT count(DISTINCT profile) AS profiles,
-                   count(CASE WHEN kind='impression' THEN 1 END) AS impressions,
-                   count(DISTINCT CASE WHEN kind='impression' THEN game END) AS unique_games,
-                   count(CASE WHEN kind='like' THEN 1 END) AS likes,
-                   count(CASE WHEN kind!='impression' THEN 1 END) AS answers
-            FROM events WHERE at >= strftime('%Y-%m-%dT%H:%M:%fZ','now',?)
-              AND ((kind='impression' AND detail IS NULL)
-                   OR (detail='feed' AND kind IN ('like','skip','pass')))
-            """, (f"-{window} seconds",)).fetchone()) for window in windows}
-    finally:
-        db.close()
-
-
 def initialize():
     Path(os.environ.get("PLAYDECK_DB", DEFAULT_DB)).parent.mkdir(parents=True, exist_ok=True)
     db = connect()

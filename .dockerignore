@@ -2,9 +2,6 @@
 !Dockerfile
 !requirements.txt
 !server.py
-!reports/
-!reports/measurements/
-!reports/measurements/catalog.json
 !backend/
 !backend/**
 !data/

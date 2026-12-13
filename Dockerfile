@@ -6,7 +6,6 @@ RUN pip install --no-cache-dir -r requirements.txt && mkdir var && chown 10001:1
 COPY --chown=10001:10001 backend backend/
 COPY --chown=10001:10001 data data/
 COPY --chown=10001:10001 server.py .
-COPY --chown=10001:10001 reports/measurements/catalog.json reports/measurements/catalog.json
 COPY --chown=10001:10001 web/assets/inter.ttf web/assets/inter.ttf
 USER 10001:10001
 EXPOSE 8771

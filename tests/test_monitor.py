@@ -69,7 +69,7 @@ class MonitorTest(unittest.TestCase):
         for at, latency in [(100, None), (105, 1.5)]:
             row = dict(at=at, status="ok", web=True, api=True, db=True, api_ms=3, db_ms=1)
             stats = dict(started=1, clock=at, cpu=at / 2, windows={"300": {"requests": 2}},
-                         probe_ms=latency, feed={"300": {"answers": 1}})
+                         probe_ms=latency, rss=20)
             with patch("backend.monitor.get", return_value=(200, json.dumps(stats).encode(), 1)):
                 collect(self.target, self.monitor.history[-1] if self.monitor.history else None, row)
             self.monitor.history.append(row)
@@ -118,13 +118,12 @@ class MonitorTest(unittest.TestCase):
             game = client.post("/api/card", json={}).json["current"]
             client.post("/api/swipe", json={"game": game, "kind": "like"})
             client.get("/healthz")
-            before = storage.feed_totals([300])
+            before = client.get("/api/history").json
             snapshot = client.get("/metrics/live").json
-            self.assertEqual(snapshot["feed"]["300"], dict(
-                profiles=1, impressions=2, unique_games=2, likes=1, answers=1))
-            self.assertEqual(storage.feed_totals([300]), before)
+            self.assertEqual(client.get("/api/history").json, before)
+            self.assertNotIn("feed", snapshot)
             self.assertIsNotNone(snapshot["probe_ms"])
-            self.assertEqual(snapshot["windows"]["300"]["requests"], 4)
+            self.assertEqual(snapshot["windows"]["300"]["requests"], 5)
             self.assertGreater(snapshot["windows"]["300"]["rankings"], 0)
             self.assertNotIn(game, json.dumps(snapshot))
             self.assertIn(b"playdeck_rank_seconds_count", client.get("/metrics").data)

@@ -2,7 +2,6 @@
 from collections import deque
 from contextvars import ContextVar
 from math import ceil
-import sqlite3
 from threading import Lock
 from time import perf_counter, process_time
 
@@ -64,7 +63,7 @@ class LiveStats:
                 rankings=len(ranks), rank_p95=percentile_ms(ranks))
         return result
 
-    def snapshot(self, engine, adaptive, read_feed):
+    def snapshot(self, engine, adaptive):
         # Multiple dashboards must not trigger concurrent probes or SQL scans.
         with self.snapshot_lock:
             now = perf_counter()
@@ -74,14 +73,10 @@ class LiveStats:
                 rss = round(self.process.memory_info().rss / 2**20, 1)
             except (psutil.Error, OSError):
                 rss = None
-            try:
-                totals = read_feed(WINDOWS)
-            except sqlite3.Error:
-                totals = {}
             info = (adaptive or engine).info()
             self.cached = dict(
                 clock=now, cpu=process_time(), rss=rss, started=self.process.create_time(),
-                windows=self.windows(), feed=totals, games=len(engine.ids),
+                windows=self.windows(), games=len(engine.ids),
                 catalog=engine.info().get("catalog", "yandex"), method=info["method"],
                 probe_ms=probe_rank(engine, adaptive))
             return self.cached

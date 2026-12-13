@@ -138,7 +138,7 @@ class Application:
                 if not self.metrics:
                     raise ApiError("Маршрут не найден.", 404)
                 if path == "/metrics/live":
-                    return self.json(self.live.snapshot(ENGINE, self.adaptive, storage.feed_totals))
+                    return self.json(self.live.snapshot(ENGINE, self.adaptive))
                 return Response(generate_latest(self.registry), content_type=CONTENT_TYPE_LATEST)
             if path == "/api/model":
                 return self.json((self.adaptive or ENGINE).info())

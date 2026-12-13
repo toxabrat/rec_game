@@ -1,7 +1,6 @@
 """Independent, local Playdeck availability monitor. No access to user profiles."""
 import argparse
 from collections import deque
-from functools import lru_cache
 from http.client import HTTPConnection, HTTPException, HTTPSConnection
 import json
 from pathlib import Path
@@ -57,20 +56,6 @@ def probe(target):
     return dict(at=int(time()), status="ok" if good else "partial" if web or api else "down",
                 web=web, api=api, db=db, web_ms=web_ms, api_ms=api_ms,
                 db_ms=data.get("db_ms") if db else None, uptime=data.get("uptime") if api else None)
-
-
-@lru_cache(maxsize=4)
-def offline_quality(catalog, method, games):
-    """Only show the saved reference experiment matching this deployment."""
-    try:
-        data = json.loads((HERE.parent/"reports/measurements/catalog.json").read_text())[catalog]
-        if data["catalog_size"] != games or data["ranker"] != method:
-            return None
-        test = data["quality"][-1]
-        return dict(profiles=len(test["profiles"]), candidates=test["candidates"],
-                    model=test["current"], baseline=test["fixed"])
-    except (OSError, ValueError, IndexError, KeyError, TypeError):
-        return None
 
 
 def collect(target, previous, row):
@@ -149,8 +134,6 @@ class Monitor:
             stats = last["stats"]
             metrics = {k: stats.get(k) for k in ("catalog", "method", "games", "rss", "probe_ms")}
             metrics["http"] = stats["windows"].get(str(window))
-            metrics["feed"] = stats.get("feed", {}).get(str(window))
-            metrics["offline"] = offline_quality(metrics["catalog"], metrics["method"], metrics["games"])
         return dict(now=now, latest=latest, window=window, interval=INTERVAL, checks=len(rows),
                     metrics=metrics, series=series,
                     passed=sum(r["status"]=="ok" for r in rows), columns=columns, events=events[-4:][::-1])
