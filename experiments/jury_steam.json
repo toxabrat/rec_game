@@ -1,0 +1,86 @@
+{
+  "synthetic": true,
+  "support": [
+    "steam-289070",
+    "steam-8930",
+    "steam-620",
+    "steam-210970",
+    "steam-1551360",
+    "steam-646910"
+  ],
+  "profiles": [
+    {
+      "id": "strategy",
+      "name": "Без жанров",
+      "genres": [],
+      "feedback": [
+        [
+          "steam-289070",
+          "like"
+        ],
+        [
+          "steam-620",
+          "skip"
+        ],
+        [
+          "steam-1551360",
+          "skip"
+        ],
+        [
+          "steam-8930",
+          "like"
+        ]
+      ]
+    },
+    {
+      "id": "puzzle",
+      "name": "Головоломки",
+      "genres": [
+        "Puzzle"
+      ],
+      "feedback": [
+        [
+          "steam-620",
+          "like"
+        ],
+        [
+          "steam-1551360",
+          "skip"
+        ],
+        [
+          "steam-289070",
+          "skip"
+        ],
+        [
+          "steam-210970",
+          "like"
+        ]
+      ]
+    },
+    {
+      "id": "racing",
+      "name": "Гонки",
+      "genres": [
+        "Racing"
+      ],
+      "feedback": [
+        [
+          "steam-1551360",
+          "like"
+        ],
+        [
+          "steam-289070",
+          "skip"
+        ],
+        [
+          "steam-620",
+          "skip"
+        ],
+        [
+          "steam-646910",
+          "like"
+        ]
+      ]
+    }
+  ]
+}
