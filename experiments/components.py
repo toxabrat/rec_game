@@ -1,4 +1,4 @@
-"""Paired component and click experiments. No training or label access in ranking."""
+"""Paired ablations of the serving model. No training or label access in ranking."""
 from copy import copy
 from dataclasses import replace
 from statistics import mean
@@ -38,28 +38,41 @@ def without_projection(engine):
 
 def variants(steam):
     from backend.catalog import ENGINE
-    from backend.bandit.plus import BanditPlus
-    from backend.bandit.fusion import BLEND, SHARE, FusionDeck
-    wrap = BanditPlus if steam else lambda e: e
-    model = wrap(ENGINE)
-    result = {"full": model, "fixed": None, "no_text": wrap(project(ENGINE, False)),
-              "no_genres": wrap(project(ENGINE, True)), "no_preference": model,
-              "no_positive": model, "no_negative": model,
-              "no_projection": wrap(without_projection(ENGINE))}
-    if steam:
-        for name, config in [
-            ("no_tags", dict(tags=0)), ("no_recency", dict(follow=0)),
-            ("no_variety", dict(variety=0)), ("no_prior", dict(prior=0)),
-            ("no_exploration", dict(period=0, after_skips=0)),
-            ("no_schedule", dict(period=0)), ("no_skip_slot", dict(after_skips=0))]:
-            altered = copy(model)
-            altered.tuning = replace(model.tuning, **config)
-            if name == "no_tags":
-                altered.sim = ENGINE.S
-            result[name] = altered
-        result["original"] = ENGINE
-    result["fusion_text"] = FusionDeck(ENGINE, replace(BLEND, visual=0), SHARE)
-    result["fusion_visual"] = FusionDeck(ENGINE, BLEND, SHARE)
+    from backend.bandit.fusion import BLEND, production_model
+
+    full = production_model(ENGINE)
+    assert full.info()["catalog"] == ("steam" if steam else "yandex")
+    raw = production_model(without_projection(ENGINE))
+    original = raw.fusion.profile
+
+    def unprotected(genres, reactions):
+        rec = original(genres, reactions)
+        rec.negative_vectors = lambda m, liked, disliked: m.X[disliked]
+        return rec
+
+    raw.fusion.profile = unprotected
+    genre_only = project(ENGINE, False)
+    result = {
+        "full": full, "fixed": None, "no_preference": full,
+        "no_positive": full, "no_negative": full, "no_projection": raw,
+        "no_gamespace": production_model(genre_only),
+        "no_bge": production_model(ENGINE, weights=replace(BLEND, text=0)),
+        "no_text": production_model(genre_only, weights=replace(BLEND, text=0)),
+        "no_genres": production_model(project(ENGINE, True), weights=replace(BLEND, genre=0)),
+        "no_visual": production_model(ENGINE, weights=replace(BLEND, visual=0)),
+        "no_fusion": type(full)(ENGINE, full.tuning),
+    }
+    for name, config in [
+        ("no_tags", dict(tags=0)), ("no_recency", dict(follow=0)),
+        ("no_variety", dict(variety=0)), ("no_prior", dict(prior=0)),
+        ("no_exploration", dict(period=0, after_skips=0)),
+        ("no_diversity", dict(period=0, after_skips=0, variety=0)),
+        ("no_schedule", dict(period=0)), ("no_skip_slot", dict(after_skips=0))]:
+        altered = copy(full)
+        altered.tuning = replace(full.tuning, **config)
+        if name == "no_tags":
+            altered.sim = full.fusion.blend(ENGINE.S, full.fusion.similarity())
+        result[name] = altered
     return result
 
 
@@ -79,17 +92,6 @@ def measure(models, samples):
                                              recent=list(history)[:2])[0]
             else:
                 orders[variant] = rank(model, prefs, votes, pool)
-        liked = next((k for k in history if history[k] == "like"), None)
-        rejected = next((k for k in history if history[k] == "skip"), None)
-        if liked and rejected:
-            full = models["full"]
-            partial = {k:v for k,v in history.items() if k != liked}
-            # Reproduce the original frozen count-only experiment, without timestamps.
-            for n, weight in ((1, .08), (2, .12)):
-                orders[f"like_click{n}"] = rank(full, genres, history, pool, {liked:weight})
-                orders[f"only_click{n}"] = rank(full, genres, partial, pool, {liked:weight})
-            orders["missing_like"] = rank(full, genres, partial, pool)
-            assert rank(full, genres, history, pool, {rejected:.12}) == orders["full"]
         data = {}
         for key, order in orders.items():
             assert len(order) == len(pool) and set(order) == pool
@@ -100,10 +102,9 @@ def measure(models, samples):
     common = set.intersection(*(set(r["results"]) for r in result))
     summary = {}
     for key in sorted(common):
-        ref = "missing_like" if key.startswith("only_click") else "full"
         data = [r["results"] for r in result]
         avg = {m:round(mean(r[key][m] for r in data), 5) for m in ("precision5","ndcg5","genres")}
-        summary[key] = dict(**avg, changed=sum(r[key]["top"] != r[ref]["top"] for r in data))
+        summary[key] = dict(**avg, changed=sum(r[key]["top"] != r["full"]["top"] for r in data))
     return dict(count=len(result), averages=summary, samples=result)
 
 
@@ -111,12 +112,13 @@ def evaluate(steam):
     models = variants(steam)
     samples = list(steam_cases() if steam else yandex_cases())
     assert len({frozenset(s[-1]) for s in samples}) == 1
-    output = dict(synthetic=True, final=measure(models, samples))
-    if steam:
-        prefixes = [(i, name, genres, dict(list(history.items())[-n:]), truth, pool)
-                    for i, name, genres, history, truth, pool in samples
-                    for n in range(1, len(history)+1)]
-        output["prefix"] = measure(models, prefixes)
+    output = dict(synthetic=True, config=models["full"].info(), final=measure(models, samples))
+    # Histories are newest first. Show the effect after each answer as well.
+    prefixes = [(i, name, genres, dict(list(history.items())[-n:]), truth, pool)
+                for i, name, genres, history, truth, pool in samples
+                for n in range(1, len(history)+1)]
+    output["prefix"] = measure(models, prefixes)
+    del output["prefix"]["samples"]
     return output
 
 

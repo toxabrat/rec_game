@@ -1,4 +1,4 @@
-"""Fixed, current and visual rankers. Run python -m experiments.bench_catalog."""
+"""Fixed, current and previous rankers. Run python -m experiments.bench_catalog."""
 import argparse
 import json
 import math
@@ -56,20 +56,20 @@ def yandex_cases():
 
 def evaluate(steam):
     from backend.catalog import ENGINE
-    from backend.bandit.fusion import BLEND, SHARE, FusionDeck
+    from backend.bandit.fusion import production_model
     from backend.bandit.plus import BanditPlus
     from backend.bandit.inputs import STEAM
     assert STEAM == steam
-    model = BanditPlus(ENGINE) if steam else ENGINE
-    fusion = FusionDeck(ENGINE, BLEND, SHARE)
+    previous = BanditPlus(ENGINE) if steam else ENGINE
+    model = production_model(ENGINE)
     cases = steam_cases() if steam else yandex_cases()
     samples = []
     for i, name, genres, history, labels, judged in cases:
         assert labels and labels <= judged <= set(ENGINE.ids)
         assert not judged.intersection(history)
-        # Controlled sensitivity check on Steam only. Keep the same positives,
+        # Controlled sensitivity check. Keep the same positives,
         # add distractors, then compare orders on exactly the same candidates.
-        sizes = (24, len(judged)) if steam else (len(judged),)
+        sizes = (24 if steam else 14, len(judged))
         for size in sizes:
             for seed in range(20 if size < len(judged) else 1):
                 rng = random.Random(SEED+100*i+seed)
@@ -77,7 +77,7 @@ def evaluate(steam):
                 fixed = [g for g in ENGINE.ids if g in candidates]
                 sample = dict(profile=name, size=size, seed=seed, genres=genres, history=history,
                               labels=sorted(labels), candidates=fixed, fixed=scores(fixed, labels))
-                for key, ranker in (("current", model), ("fusion", fusion)):
+                for key, ranker in (("current", model), ("previous", previous)):
                     t0 = perf_counter_ns()
                     if ranker is ENGINE:
                         order = ENGINE.rank(genres, history, (), candidates)
@@ -92,7 +92,7 @@ def evaluate(steam):
 
     def aggregate(rows):
         return {key: {metric: round(mean(row[key][metric] for row in rows), 5)
-                      for metric in ("precision5", "ndcg5")} for key in ("fixed", "current", "fusion")}
+                      for metric in ("precision5", "ndcg5")} for key in ("fixed", "current", "previous")}
 
     summary = []
     for size in sorted({s["size"] for s in samples}):
@@ -102,7 +102,7 @@ def evaluate(steam):
         assert len({sum(r["profile"] == p for r in rows) for p in profiles}) == 1
         summary.append(dict(candidates=size, profiles=profiles, **aggregate(rows)))
     return dict(catalog_size=len(ENGINE.ids), ranker=model.info()["method"],
-                fusion_share=SHARE, seed=SEED, quality=summary, samples=samples)
+                config=model.info(), seed=SEED, quality=summary, samples=samples)
 
 
 def main():
@@ -124,7 +124,7 @@ def main():
                 data[catalog] = json.loads(path.read_text())
                 for row in data[catalog]["quality"]:
                     print(catalog, row["candidates"], len(row["profiles"]),
-                          row["fixed"], row["current"], row["fusion"])
+                          row["fixed"], row["current"], row["previous"])
     args.out.write_text(json.dumps(data, ensure_ascii=False, indent=2)+"\n")
 
 

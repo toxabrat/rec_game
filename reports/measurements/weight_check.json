@@ -1,0 +1,519 @@
+{
+  "steam": {
+    "synthetic": true,
+    "development": true,
+    "config": {
+      "method": "bandit_plus",
+      "encoder": "GulkoA/gamespace.2",
+      "revision": "a13138659fe72ac47585acd66847b337ace1f8d7",
+      "kernel": "linear",
+      "games": 200,
+      "tau": 0.1,
+      "gamma": 0.4,
+      "beta": 0.0,
+      "reg": 0.1,
+      "catalog": "steam",
+      "language": "english",
+      "tuning": {
+        "prior": 0.2,
+        "tags": 0.65,
+        "variety": 0.1,
+        "period": 5,
+        "follow": 0.4,
+        "after_skips": 2,
+        "on_likes": true,
+        "reach": 0.65,
+        "discovery_gap": 0.15
+      },
+      "fusion_encoder": "brunoramos09/game-similarity-bge-small",
+      "fusion_revision": "fd0972f93284f9608f66967ee0eb262b281d7d9a",
+      "visual_encoder": "google/siglip2-base-patch16-256",
+      "visual_revision": "3f9f96cb90da5dbc758b01813f2f6f1aee24c1ab",
+      "images": 979,
+      "weights": {
+        "text": 0.35,
+        "genre": 0.15,
+        "visual": 0.5
+      },
+      "fusion_share": 0.4
+    },
+    "histories": 242,
+    "profiles": 8,
+    "rows": [
+      {
+        "tags": 0.4,
+        "visual": 0.25,
+        "share": 0.2,
+        "live": false,
+        "precision5": 0.8451664624183006,
+        "ndcg5": 0.8643195800044453
+      },
+      {
+        "tags": 0.4,
+        "visual": 0.25,
+        "share": 0.4,
+        "live": false,
+        "precision5": 0.8468208741830066,
+        "ndcg5": 0.8635424996632213
+      },
+      {
+        "tags": 0.4,
+        "visual": 0.25,
+        "share": 0.6,
+        "live": false,
+        "precision5": 0.8418841911764706,
+        "ndcg5": 0.8578030638873965
+      },
+      {
+        "tags": 0.4,
+        "visual": 0.5,
+        "share": 0.2,
+        "live": false,
+        "precision5": 0.8421333741830066,
+        "ndcg5": 0.8629414433968086
+      },
+      {
+        "tags": 0.4,
+        "visual": 0.5,
+        "share": 0.4,
+        "live": false,
+        "precision5": 0.8474264705882353,
+        "ndcg5": 0.8688567588135737
+      },
+      {
+        "tags": 0.4,
+        "visual": 0.5,
+        "share": 0.6,
+        "live": false,
+        "precision5": 0.8426981209150327,
+        "ndcg5": 0.8662637557068706
+      },
+      {
+        "tags": 0.4,
+        "visual": 0.75,
+        "share": 0.2,
+        "live": false,
+        "precision5": 0.838811274509804,
+        "ndcg5": 0.8592488419447042
+      },
+      {
+        "tags": 0.4,
+        "visual": 0.75,
+        "share": 0.4,
+        "live": false,
+        "precision5": 0.8426174428104575,
+        "ndcg5": 0.8658372476591671
+      },
+      {
+        "tags": 0.4,
+        "visual": 0.75,
+        "share": 0.6,
+        "live": false,
+        "precision5": 0.8477808415032679,
+        "ndcg5": 0.8699408991030737
+      },
+      {
+        "tags": 0.65,
+        "visual": 0.25,
+        "share": 0.2,
+        "live": false,
+        "precision5": 0.8501664624183006,
+        "ndcg5": 0.8701524646909287
+      },
+      {
+        "tags": 0.65,
+        "visual": 0.25,
+        "share": 0.4,
+        "live": false,
+        "precision5": 0.8514797794117647,
+        "ndcg5": 0.8698897225418185
+      },
+      {
+        "tags": 0.65,
+        "visual": 0.25,
+        "share": 0.6,
+        "live": false,
+        "precision5": 0.8531975081699347,
+        "ndcg5": 0.8681117261491831
+      },
+      {
+        "tags": 0.65,
+        "visual": 0.5,
+        "share": 0.2,
+        "live": false,
+        "precision5": 0.8499244281045751,
+        "ndcg5": 0.8681424023426857
+      },
+      {
+        "tags": 0.65,
+        "visual": 0.5,
+        "share": 0.4,
+        "live": true,
+        "precision5": 0.8540972222222223,
+        "ndcg5": 0.8726228111490312
+      },
+      {
+        "tags": 0.65,
+        "visual": 0.5,
+        "share": 0.6,
+        "live": false,
+        "precision5": 0.847485702614379,
+        "ndcg5": 0.8684703303250146
+      },
+      {
+        "tags": 0.65,
+        "visual": 0.75,
+        "share": 0.2,
+        "live": false,
+        "precision5": 0.8436968954248366,
+        "ndcg5": 0.862726252397444
+      },
+      {
+        "tags": 0.65,
+        "visual": 0.75,
+        "share": 0.4,
+        "live": false,
+        "precision5": 0.8510416666666667,
+        "ndcg5": 0.8690455580456643
+      },
+      {
+        "tags": 0.65,
+        "visual": 0.75,
+        "share": 0.6,
+        "live": false,
+        "precision5": 0.8537663398692811,
+        "ndcg5": 0.8695606999264518
+      },
+      {
+        "tags": 0.85,
+        "visual": 0.25,
+        "share": 0.2,
+        "live": false,
+        "precision5": 0.842313112745098,
+        "ndcg5": 0.8632954788694792
+      },
+      {
+        "tags": 0.85,
+        "visual": 0.25,
+        "share": 0.4,
+        "live": false,
+        "precision5": 0.8474867238562092,
+        "ndcg5": 0.8673507729639804
+      },
+      {
+        "tags": 0.85,
+        "visual": 0.25,
+        "share": 0.6,
+        "live": false,
+        "precision5": 0.856844362745098,
+        "ndcg5": 0.8729654121749384
+      },
+      {
+        "tags": 0.85,
+        "visual": 0.5,
+        "share": 0.2,
+        "live": false,
+        "precision5": 0.8415430964052287,
+        "ndcg5": 0.8619021319042137
+      },
+      {
+        "tags": 0.85,
+        "visual": 0.5,
+        "share": 0.4,
+        "live": false,
+        "precision5": 0.8494260620915033,
+        "ndcg5": 0.8678649891464552
+      },
+      {
+        "tags": 0.85,
+        "visual": 0.5,
+        "share": 0.6,
+        "live": false,
+        "precision5": 0.8518964460784314,
+        "ndcg5": 0.8699509383629428
+      },
+      {
+        "tags": 0.85,
+        "visual": 0.75,
+        "share": 0.2,
+        "live": false,
+        "precision5": 0.8397324346405228,
+        "ndcg5": 0.8602101758490022
+      },
+      {
+        "tags": 0.85,
+        "visual": 0.75,
+        "share": 0.4,
+        "live": false,
+        "precision5": 0.8451439950980392,
+        "ndcg5": 0.8640160903977349
+      },
+      {
+        "tags": 0.85,
+        "visual": 0.75,
+        "share": 0.6,
+        "live": false,
+        "precision5": 0.8490676062091503,
+        "ndcg5": 0.8655472315646839
+      }
+    ]
+  },
+  "yandex": {
+    "synthetic": true,
+    "development": true,
+    "config": {
+      "method": "bandit_plus",
+      "encoder": "GulkoA/gamespace.2",
+      "revision": "a13138659fe72ac47585acd66847b337ace1f8d7",
+      "kernel": "linear",
+      "games": 42,
+      "tau": 0.1,
+      "gamma": 0.4,
+      "beta": 0.0,
+      "reg": 0.1,
+      "tuning": {
+        "prior": 0.2,
+        "tags": 0.65,
+        "variety": 0.1,
+        "period": 5,
+        "follow": 0.4,
+        "after_skips": 2,
+        "on_likes": true,
+        "reach": 0.65,
+        "discovery_gap": 0.15
+      },
+      "catalog": "yandex",
+      "fusion_encoder": "brunoramos09/game-similarity-bge-small",
+      "fusion_revision": "fd0972f93284f9608f66967ee0eb262b281d7d9a",
+      "visual_encoder": "google/siglip2-base-patch16-256",
+      "visual_revision": "3f9f96cb90da5dbc758b01813f2f6f1aee24c1ab",
+      "images": 42,
+      "weights": {
+        "text": 0.35,
+        "genre": 0.15,
+        "visual": 0.5
+      },
+      "fusion_share": 0.4
+    },
+    "histories": 52,
+    "profiles": 7,
+    "rows": [
+      {
+        "tags": 0.4,
+        "visual": 0.25,
+        "share": 0.2,
+        "live": false,
+        "precision5": 0.2638095238095238,
+        "ndcg5": 0.6925950032441313
+      },
+      {
+        "tags": 0.4,
+        "visual": 0.25,
+        "share": 0.4,
+        "live": false,
+        "precision5": 0.26666666666666666,
+        "ndcg5": 0.7025153358184961
+      },
+      {
+        "tags": 0.4,
+        "visual": 0.25,
+        "share": 0.6,
+        "live": false,
+        "precision5": 0.28095238095238095,
+        "ndcg5": 0.7230679693984833
+      },
+      {
+        "tags": 0.4,
+        "visual": 0.5,
+        "share": 0.2,
+        "live": false,
+        "precision5": 0.2638095238095238,
+        "ndcg5": 0.678180015361069
+      },
+      {
+        "tags": 0.4,
+        "visual": 0.5,
+        "share": 0.4,
+        "live": false,
+        "precision5": 0.2695238095238095,
+        "ndcg5": 0.7032498176255536
+      },
+      {
+        "tags": 0.4,
+        "visual": 0.5,
+        "share": 0.6,
+        "live": false,
+        "precision5": 0.26666666666666666,
+        "ndcg5": 0.691832808949707
+      },
+      {
+        "tags": 0.4,
+        "visual": 0.75,
+        "share": 0.2,
+        "live": false,
+        "precision5": 0.26095238095238094,
+        "ndcg5": 0.6944078066852036
+      },
+      {
+        "tags": 0.4,
+        "visual": 0.75,
+        "share": 0.4,
+        "live": false,
+        "precision5": 0.2723809523809524,
+        "ndcg5": 0.683042650269078
+      },
+      {
+        "tags": 0.4,
+        "visual": 0.75,
+        "share": 0.6,
+        "live": false,
+        "precision5": 0.26666666666666666,
+        "ndcg5": 0.6713320298789982
+      },
+      {
+        "tags": 0.65,
+        "visual": 0.25,
+        "share": 0.2,
+        "live": false,
+        "precision5": 0.26095238095238094,
+        "ndcg5": 0.676003198973089
+      },
+      {
+        "tags": 0.65,
+        "visual": 0.25,
+        "share": 0.4,
+        "live": false,
+        "precision5": 0.26095238095238094,
+        "ndcg5": 0.6964506767752219
+      },
+      {
+        "tags": 0.65,
+        "visual": 0.25,
+        "share": 0.6,
+        "live": false,
+        "precision5": 0.2723809523809524,
+        "ndcg5": 0.706188800933664
+      },
+      {
+        "tags": 0.65,
+        "visual": 0.5,
+        "share": 0.2,
+        "live": false,
+        "precision5": 0.26095238095238094,
+        "ndcg5": 0.6541469482474483
+      },
+      {
+        "tags": 0.65,
+        "visual": 0.5,
+        "share": 0.4,
+        "live": true,
+        "precision5": 0.26095238095238094,
+        "ndcg5": 0.684751987234344
+      },
+      {
+        "tags": 0.65,
+        "visual": 0.5,
+        "share": 0.6,
+        "live": false,
+        "precision5": 0.26666666666666666,
+        "ndcg5": 0.6901447860426257
+      },
+      {
+        "tags": 0.65,
+        "visual": 0.75,
+        "share": 0.2,
+        "live": false,
+        "precision5": 0.26095238095238094,
+        "ndcg5": 0.6522132370142082
+      },
+      {
+        "tags": 0.65,
+        "visual": 0.75,
+        "share": 0.4,
+        "live": false,
+        "precision5": 0.26666666666666666,
+        "ndcg5": 0.6564225538845078
+      },
+      {
+        "tags": 0.65,
+        "visual": 0.75,
+        "share": 0.6,
+        "live": false,
+        "precision5": 0.26666666666666666,
+        "ndcg5": 0.669179263878905
+      },
+      {
+        "tags": 0.85,
+        "visual": 0.25,
+        "share": 0.2,
+        "live": false,
+        "precision5": 0.26095238095238094,
+        "ndcg5": 0.6741442266010416
+      },
+      {
+        "tags": 0.85,
+        "visual": 0.25,
+        "share": 0.4,
+        "live": false,
+        "precision5": 0.26095238095238094,
+        "ndcg5": 0.686733803769471
+      },
+      {
+        "tags": 0.85,
+        "visual": 0.25,
+        "share": 0.6,
+        "live": false,
+        "precision5": 0.2723809523809524,
+        "ndcg5": 0.7054302642126065
+      },
+      {
+        "tags": 0.85,
+        "visual": 0.5,
+        "share": 0.2,
+        "live": false,
+        "precision5": 0.26095238095238094,
+        "ndcg5": 0.6512594942218747
+      },
+      {
+        "tags": 0.85,
+        "visual": 0.5,
+        "share": 0.4,
+        "live": false,
+        "precision5": 0.25523809523809526,
+        "ndcg5": 0.662914096792174
+      },
+      {
+        "tags": 0.85,
+        "visual": 0.5,
+        "share": 0.6,
+        "live": false,
+        "precision5": 0.2695238095238095,
+        "ndcg5": 0.6830694725178666
+      },
+      {
+        "tags": 0.85,
+        "visual": 0.75,
+        "share": 0.2,
+        "live": false,
+        "precision5": 0.25452380952380954,
+        "ndcg5": 0.6361365373634706
+      },
+      {
+        "tags": 0.85,
+        "visual": 0.75,
+        "share": 0.4,
+        "live": false,
+        "precision5": 0.2638095238095238,
+        "ndcg5": 0.6348526544749545
+      },
+      {
+        "tags": 0.85,
+        "visual": 0.75,
+        "share": 0.6,
+        "live": false,
+        "precision5": 0.26666666666666666,
+        "ndcg5": 0.6637047353720706
+      }
+    ]
+  }
+}
