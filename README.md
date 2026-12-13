@@ -6,7 +6,9 @@
 
 ## Замеры для защиты
 
-[Проверка на трёх профилях](reports/03-jury.md) · [При какой нагрузке растёт задержка](reports/01-backend.md) · [Как проверяли рекомендации](reports/02-ml.md)
+**[Функции и проверка критериев](reports/README.md)** · [Демо · 75 с](reports/playdeck-demo.mp4)
+
+[Три профиля](reports/03-jury.md) · [Вклад компонентов и кликов](reports/04-components.md) · [Семь игровых вкусов](reports/05-personas.md) · [Нагрузка](reports/01-backend.md) · [Данные и метрики](reports/02-ml.md)
 
 Для запуска Steam Bandit+ в Docker выполни `docker compose up --build -d` и открой [Playdeck](http://127.0.0.1:8080/). Nginx раздаёт статику, сжимает JSON и ограничивает частоту входов. Waitress обслуживает API в шести потоках. В томе `profiles` хранится отдельная база SQLite WAL. Остановка через `docker compose down` сохраняет том. Перед публикацией настрой HTTPS на внешнем прокси, передавай исходный Host и задай `PLAYDECK_SECURE_COOKIE=1`. При использовании общего прокси учитывай лимит запросов на его IP.
 
@@ -122,7 +124,7 @@ PLAYDECK_CATALOG=steam python -m backend.bandit.build
 
 - `server.py` запускает Waitress, обслуживает API и раздаёт локальный интерфейс.
 - `web/` содержит интерфейс, шрифты и обложки.
-- [backend/bandit/games.json](backend/bandit/games.json) содержит действующий каталог игр.
+- [Яндекс Игры](backend/bandit/games.json) и [Steam](data/steam200.json) хранятся в отдельных каталогах.
 - [backend/bandit/game_bandit.py](backend/bandit/game_bandit.py) ранжирует игры с учётом жанров и реакций. При `--beta 0` бонус за исследование отключён.
 - `backend/bandit/features.npz` содержит готовые признаки описаний и жанров.
 - `var/duo.sqlite3` создаётся локально при запуске. Здесь хранятся профили, реакции и события. Гостевой профиль привязан к cookie браузера. Файл базы исключён из Git.
@@ -131,10 +133,11 @@ PLAYDECK_CATALOG=steam python -m backend.bandit.build
 
 ## Эксперименты и тесты
 
-В [описании рекомендаций](RECOMMENDATIONS.md) разобраны алгоритм и сравнение с фиксированным порядком по Precision@5 на тестовых профилях. [Эксперимент с обложками](VISION.md) ведётся отдельно от основной выдачи.
+Основная проверка — `experiments.jury`. Она сравнивает Precision@5 и время расчёта выдачи на трёх профилях каждой платформы. `experiments.components` проверяет вклад компонентов и переходов. Для сохранения результатов в `reports/measurements` добавь `--save`. Для обоих экспериментов достаточно тех же пакетов, что и для сервера.
 
 ```bash
-.venv/bin/python -m experiments.compare
+.venv/bin/python -m experiments.jury
+.venv/bin/python -m experiments.components
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
