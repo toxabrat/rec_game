@@ -325,3 +325,16 @@ body[data-page=feed] main {padding-bottom:0}
 @media (max-width:510px){
   .deck-tools:has(.strict-switch){justify-content:space-between;flex-basis:100%}
 }
+
+.collection-tools,.collection-filter,.shelf-options {display:flex;align-items:center}
+.collection-tools {gap:24px;margin-bottom:12px}
+.collection-filter {gap:8px;white-space:nowrap;min-height:34px;color:#cccbd1;font:inherit;font-size:14px}
+.collection-filter:hover {color:var(--paper)}
+.collection-tools .collection-search {margin:0;min-width:0}
+.collection-tools input {min-width:0}
+.shelf-options {flex-wrap:wrap;gap:8px;margin:22px 0}
+.shelf-options button {background:#323237;border-radius:20px;padding:10px 15px;font-size:14px}
+.shelf-options button[aria-pressed=true] {background:var(--sun);color:#19191c}
+@media (max-width:740px){
+  .collection-tools {width:100%;margin-bottom:3px;gap:14px;order:-1}
+}

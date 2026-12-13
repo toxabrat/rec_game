@@ -11,6 +11,7 @@ const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&
 let state, games, week, day, busy=false;
 let collectionTab='liked', collectionQuery='', toastTimer, draft=new Set();
 let baselineIndex=0;
+const collectionGenres=new Set();
 const accountChanges=typeof BroadcastChannel==='function'?new BroadcastChannel('playdeck-accounts'):null;
 function currentPage() {
   const page=location.hash.slice(1);
@@ -318,23 +319,33 @@ function tile(id) {
   </button>`;
 }
 const collectionItems=()=>collectionTab==='owned'?state.owned:likes();
+function filterCollection(){
+  const available=[...new Set(collectionItems().flatMap(id=>games[id].genres))].sort();
+  showDialog(`<div class="modal-pad">${modalHeader('Жанры коллекции')}
+    <div class="shelf-options">${available.map(genre=>`<button data-act="filter-option" data-value="${esc(genre)}"
+      aria-pressed="${collectionGenres.has(genre)}">${esc(genre)}</button>`).join('')}</div>
+    <div class="modal-actions"><button class="btn" data-act="clear-filter">Все жанры</button>
+    <button class="btn primary" data-act="apply-filter">Готово ${icon('check',16)}</button></div></div>`);
+}
 function collectionResults(){
   const sections=new Map();
   const term=collectionQuery.trim().toLowerCase();
   for(const id of collectionItems()){
     const g=games[id];
     if(!g.title.toLowerCase().includes(term)) continue;
-    if(!sections.has(g.genre)) sections.set(g.genre,[]);
-    sections.get(g.genre).push(id);
+    const group=collectionGenres.size?g.genres.find(genre=>collectionGenres.has(genre)):g.genre;
+    if(!group) continue;
+    if(!sections.has(group)) sections.set(group,[]);
+    sections.get(group).push(id);
   }
-  if(!sections.size) return `<div class="empty"><h2>Ничего не найдено</h2><p>Попробуй другое название.</p></div>`;
+  if(!sections.size) return `<div class="empty"><h2>Ничего не найдено</h2><p>Попробуй другое название${collectionGenres.size?' или сбрось фильтр жанров':''}.</p></div>`;
   return [...sections].map(([genre,ids])=>`<section class="shelf" style="--count:${ids.length}"><h2>${esc(genre)} <span>${ids.length}</span></h2><div class="games-grid">${ids.map(tile).join('')}</div></section>`).join('');
 }
 function collectionPage() {
   const groups={liked:likes(),owned:state.owned}, items=collectionItems();
   const fromSteam=collectionTab==='owned';
   const importer=`<button class="btn" data-act="import">${icon('steam',17)}Импорт из Steam</button>`;
-  const search=`<label class="collection-search">${icon('search',18)}<input type="search" id="collection-search" aria-label="Поиск по коллекции" placeholder="Найти игру" value="${esc(collectionQuery)}"></label>`;
+  const search=`<div class="collection-tools"><button class="collection-filter" data-act="filter-collection" aria-haspopup="dialog">${icon('settings',17)}Жанры${collectionGenres.size?` · ${collectionGenres.size}`:''}</button><label class="collection-search">${icon('search',18)}<input type="search" id="collection-search" aria-label="Поиск по коллекции" placeholder="Найти игру" value="${esc(collectionQuery)}"></label></div>`;
   return pageHead('Коллекция',fromSteam && items.length?importer:'')+
     `<div class="page-tools"><div class="tabs" role="group" aria-label="Раздел коллекции">${Object.entries(collectionTabs).map(([key,label])=>`<button data-act="tab" data-value="${key}" aria-pressed="${collectionTab===key}">${label} <span>${groups[key].length}</span></button>`).join('')}</div>${items.length?search:''}</div>`+
     (items.length?`<div id="collection-results">${collectionResults()}</div>`:
@@ -531,6 +542,7 @@ async function openAccount(path,body) {
   accountChanges?.postMessage('changed');
   collectionTab='liked';
   collectionQuery='';
+  collectionGenres.clear();
   baselineIndex=0;
   draft=new Set(state.preferences);
   dismiss();
@@ -571,7 +583,15 @@ async function act(button) {
     }
     case 'apply-genres': await finishChoice(); break;
     case 'period': if(value!==state.trendPeriod) await change('period',{period:value});break;
-    case 'tab': collectionTab=value;collectionQuery='';render();break;
+    case 'filter-collection': filterCollection();break;
+    case 'filter-option':
+      button.setAttribute('aria-pressed',String(button.getAttribute('aria-pressed')!=='true'));
+      break;
+    case 'clear-filter': case 'apply-filter':
+      collectionGenres.clear();
+      if(action==='apply-filter') modal.querySelectorAll('.shelf-options [aria-pressed=true]').forEach(b=>collectionGenres.add(b.dataset.value));
+      dismiss();render();break;
+    case 'tab': collectionTab=value;collectionQuery='';collectionGenres.clear();render();break;
     case 'auth': auth(value);break;
     case 'account': account();break;
     case 'confirm-reset': resetDialog();break;
@@ -612,7 +632,7 @@ document.addEventListener('submit',event=>{
         const link=document.createElement('a');
         link.className='helper-link';
         link.href='#collection';link.textContent='Открыть коллекцию';
-        link.addEventListener('click',()=>{collectionTab='owned';collectionQuery='';dismiss();render();});
+        link.addEventListener('click',()=>{collectionTab='owned';collectionQuery='';collectionGenres.clear();dismiss();render();});
         box.append(document.createElement('br'),link);
       }
     }
