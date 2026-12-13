@@ -91,8 +91,9 @@ async function finishChoice() {
     throw error;
   }
 }
-function genreLine(g) {
-  const labels=g.store==='steam'?[...new Set([g.genre,...g.store_genres])].slice(0,3):g.genres;
+function genreLine(g,lane) {
+  const matches=lane==='feed' && state.strictGenres ? g.genres.filter(t=>state.preferences.includes(t)) : [];
+  const labels=g.store==='steam'?[...new Set([...matches,g.genre,...g.store_genres])].slice(0,3):g.genres;
   return `<span class="game-genres">${labels.map(label=>`<span>${esc(label)}</span>`).join('')}</span>`;
 }
 function launch(g,source) {
@@ -139,7 +140,7 @@ function nav() {
 }
 function editGenres(){
   draft=new Set(state.preferences);
-  showDialog(genreLibrary(state.genres,draft,true));
+  showDialog(genreLibrary(state.genres,draft,'profile'));
   dialog.scrollTop=0;
 }
 function pageHead(title,trailing='') {
@@ -194,7 +195,7 @@ function hero(lane) {
         <img class="hero-image" src="${g.art}" alt="" draggable="false" fetchpriority="${lane==='feed'?'high':'auto'}">
         <div class="hero-copy">
           ${metric?`<span class="growth">${icon('trend',17)}${popularity}</span>`:''}
-          ${genreLine(g)}
+          ${genreLine(g,lane)}
           ${collected?`<span class="in-collection">${icon('check',15)}В коллекции</span>`:''}
           <h2 class="hero-title ${size}"><button data-act="details" data-game="${id}">${esc(g.title)}</button></h2>
           <p${g.store==='steam'?' lang="en"':''}>${esc(copy)}</p>
@@ -237,9 +238,7 @@ function rankingControl(){
     const visuals=state.recommendation.fusion_share && state.recommendation.weights.visual;
     return `<span class="demo-info">Bandit · ${visuals?'SigLIP 2':'Без изображений'}</span>`;
   }
-  if(state.recommendation.method==='bandit_plus') return '<span class="demo-info">Game Bandit+ · Steam</span>';
-  if(state.recommendation.method!=='adaptive') return state.recommendation.catalog==='steam'?
-    '<span class="demo-info">Game Bandit · Steam</span>':'';
+  if(state.recommendation.method!=='adaptive') return '';
   return `<button class="ranking-mode" data-act="ranking-info" aria-haspopup="dialog">
     ${icon('layers',16)}${profileMode()}${icon('info',15)}</button>`;
 }
@@ -276,7 +275,7 @@ function feedPage(){
     </section>`;
   if(!state.configured) return `<div class="single-feed catalog-only">${baseline}</div>`;
   const controls=`<div class="deck-tools">
-    ${state.preferences.length?`<button data-act="strict" class="strict-switch" role="switch" aria-checked="${state.strictGenres}" aria-label="Только выбранные жанры"><span aria-hidden="true"></span>Только выбранные</button>`:''}
+    ${state.preferences.length?`<button data-act="strict" class="strict-switch" role="switch" aria-checked="${state.strictGenres}" aria-label="Только выбранные жанры"><span aria-hidden="true"></span>Только выбранные жанры</button>`:''}
     <button data-act="edit-genres">${icon('settings',17)}Жанры${state.preferences.length?` · ${state.preferences.length}`:''}</button>
   </div>`;
   const periods=`<div class="segmented" role="group" aria-label="Период трендов">${[['day','За сутки'],['week','За неделю']].map(([key,title])=>`<button data-act="period" data-value="${key}" aria-pressed="${state.trendPeriod===key}">${title}</button>`).join('')}</div>`;
@@ -287,7 +286,7 @@ function feedPage(){
     </section>
     ${state.strictGenres && !state.trendGame?'':`<section class="lane" data-lane="trend" aria-label="Тренды">
       <header class="lane-head"><h2>Тренды<span>.</span></h2>
-        <span class="demo-info">По лайкам · при равенстве ${state.catalog[0].store==='steam'?'по отзывам в Steam':'по деморейтингу'}</span>${periods}</header>
+        ${periods}</header>
       ${hero('trend')}
     </section>`}
     ${baseline}
@@ -323,12 +322,11 @@ function tile(id) {
 }
 const collectionItems=()=>collectionTab==='owned'?state.owned:likes();
 function filterCollection(){
-  const available=[...new Set(collectionItems().flatMap(id=>games[id].genres))].sort();
-  showDialog(`<div class="modal-pad">${modalHeader('Жанры коллекции')}
-    <div class="shelf-options">${available.map(genre=>`<button data-act="filter-option" data-value="${esc(genre)}"
-      aria-pressed="${collectionGenres.has(genre)}">${esc(genre)}</button>`).join('')}</div>
-    <div class="modal-actions"><button class="btn" data-act="clear-filter">Все жанры</button>
-    <button class="btn primary" data-act="apply-filter">Готово ${icon('check',16)}</button></div></div>`);
+  const available=new Set(collectionItems().flatMap(id=>games[id].genres));
+  const genres=[...new Set([...state.genres,...[...available].sort()])].filter(g=>available.has(g));
+  draft=new Set(genres.filter(g=>collectionGenres.has(g)));
+  showDialog(genreLibrary(genres,draft,'collection')+closeButton());
+  dialog.scrollTop=0;
 }
 function collectionResults(){
   const sections=new Map();
@@ -361,10 +359,7 @@ function render() {
   const entry=page==='start' || page==='genres';
   document.body.dataset.page=page;
   $('.topbar').hidden=entry && !(page==='genres' && state.accounts.length>1);
-  const {method,catalog}=state.recommendation;
-  const model={adaptive:'Multi',bandit_plus:'Bandit+',game_bandit:'Bandit',fusion:'Fusion'}[method];
-  document.title=pages[page]+' · Playdeck Duo'+(catalog==='steam'?` · ${model} · Steam`:
-    method==='fusion'?' · Fusion · Яндекс Игры':'');
+  document.title=pages[page]+' · Playdeck Duo';
   if(!$('.topbar').hidden) nav();
   switch(page){
     case 'start': main.innerHTML=titleScreen(state); break;
@@ -616,12 +611,9 @@ async function act(button) {
     case 'apply-genres': await finishChoice(); break;
     case 'period': if(value!==state.trendPeriod) await change('period',{period:value});break;
     case 'filter-collection': filterCollection();break;
-    case 'filter-option':
-      button.setAttribute('aria-pressed',String(button.getAttribute('aria-pressed')!=='true'));
-      break;
     case 'clear-filter': case 'apply-filter':
       collectionGenres.clear();
-      if(action==='apply-filter') modal.querySelectorAll('.shelf-options [aria-pressed=true]').forEach(b=>collectionGenres.add(b.dataset.value));
+      if(action==='apply-filter') draft.forEach(genre=>collectionGenres.add(genre));
       dismiss();render();break;
     case 'tab': collectionTab=value;collectionQuery='';collectionGenres.clear();render();break;
     case 'auth': auth(value);break;
@@ -693,7 +685,7 @@ dialog.addEventListener('keydown',event=>{
 });
 dialog.addEventListener('close',()=>{
   if(dialog.open) return;
-  if(modal.querySelector('.library[data-editing=false]') && currentPage()==='genres') refreshHand(draft);
+  if(modal.querySelector('.library[data-mode=start]') && currentPage()==='genres') refreshHand(draft);
   modal.replaceChildren();
 });
 document.addEventListener('keydown',event=>{

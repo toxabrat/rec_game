@@ -14,7 +14,10 @@ export function steamCovers() {
     RPG:[292030,61], Racing:[1551360,66], Shooter:[730,79], Adventure:[1174180,76],
     Strategy:[289070,44], Puzzle:[620,49], Survival:[264710,38], Platformer:[367520,75],
     Simulation:[413150,6], Roguelike:[1145360,50], Action:[1593500,52],
-    Horror:[2050650,13], Fighting:[1778820,15], 'Open World':[1091500,66]
+    Horror:[2050650,13], Fighting:[1778820,15], 'Open World':[1091500,66],
+    // Extra store genres available when filtering a collection.
+    Casual:[477160,50], 'Early Access':[3241660,58], 'Free To Play':[440,55],
+    Indie:[105600,58], 'Massively Multiplayer':[578080,56], Sports:[690790,60]
   };
   covers=Object.fromEntries(Object.entries(picks).map(([label,[id,x]])=>[label,['steam200/'+id,x]]));
 }
@@ -94,10 +97,11 @@ function genreScreen(genres, draft) {
   </section>`;
 }
 
-function genreLibrary(genres,draft,editing=false) {
-  const ordered=genres;
-  return `<section class="library" data-editing="${editing}">
-    <h2 id="modal-title">Все жанры<span>.</span></h2>
+function genreLibrary(genres,draft,mode='start') {
+  const collection=mode==='collection';
+  const apply={start:'close',profile:'apply-library',collection:'apply-filter'}[mode];
+  return `<section class="library" data-mode="${mode}">
+    <h2 id="modal-title">${collection?'Жанры коллекции':'Все жанры'}<span>.</span></h2>
     <div class="genre-search">
       ${icon('search',19)}
       <input type="search" id="genre-search" autocomplete="off" spellcheck="false"
@@ -105,12 +109,13 @@ function genreLibrary(genres,draft,editing=false) {
       <button data-act="clear-search" aria-label="Очистить поиск" hidden>${icon('close',18)}</button>
     </div>
     <div class="library-grid" role="group" id="genre-results" aria-labelledby="modal-title">
-      ${ordered.map(g=>genreCard(g,draft.has(g))).join('')}
+      ${genres.map(g=>genreCard(g,draft.has(g))).join('')}
       <p class="no-genres" role="status" hidden>Такого жанра пока нет</p>
     </div>
     <div class="library-footer">
-      ${editing?'<button class="reset-link" data-act="confirm-reset">Сбросить профиль</button>':''}
-      <button class="arcade" data-act="${editing?'apply-library':'close'}">Готово ${icon('check',20)}</button>
+      ${collection?'<button class="reset-link" data-act="clear-filter">Все жанры</button>':''}
+      ${mode==='profile'?'<button class="reset-link" data-act="confirm-reset">Сбросить профиль</button>':''}
+      <button class="arcade" data-act="${apply}">Готово ${icon('check',20)}</button>
     </div>
   </section>`;
 }
