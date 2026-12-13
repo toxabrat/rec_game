@@ -1,0 +1,495 @@
+{
+  "steam": {
+    "method": "bandit_plus",
+    "synthetic": true,
+    "k": 5,
+    "repeats": 101,
+    "profiles": [
+      {
+        "name": "Без жанров",
+        "rule": "Большие стратегии о развитии государства и управлении армиями.",
+        "genres": [],
+        "feedback": [
+          [
+            "steam-289070",
+            "like"
+          ],
+          [
+            "steam-620",
+            "skip"
+          ],
+          [
+            "steam-1551360",
+            "skip"
+          ],
+          [
+            "steam-8930",
+            "like"
+          ]
+        ],
+        "candidates": 79,
+        "relevant": [
+          "steam-394360",
+          "steam-1158310",
+          "steam-236850",
+          "steam-281990",
+          "steam-1142710",
+          "steam-261550"
+        ],
+        "fixed": {
+          "ms": 0.004333,
+          "top": [
+            "steam-1174180",
+            "steam-413150",
+            "steam-1778820",
+            "steam-1245620",
+            "steam-1593500"
+          ],
+          "titles": [
+            "Red Dead Redemption 2",
+            "Stardew Valley",
+            "TEKKEN 8",
+            "ELDEN RING",
+            "God of War"
+          ],
+          "precision5": 0.0,
+          "ndcg5": 0.0
+        },
+        "model": {
+          "ms": 0.442541,
+          "top": [
+            "steam-413150",
+            "steam-236850",
+            "steam-1158310",
+            "steam-281990",
+            "steam-1142710"
+          ],
+          "titles": [
+            "Stardew Valley",
+            "Europa Universalis IV",
+            "Crusader Kings III",
+            "Stellaris",
+            "Total War: WARHAMMER III"
+          ],
+          "precision5": 0.8,
+          "ndcg5": 0.6608397947263839
+        },
+        "first_vote": {
+          "game": "Sid Meier’s Civilization® VI",
+          "candidate": "Europa Universalis IV",
+          "before": 38,
+          "after": 1
+        }
+      },
+      {
+        "name": "Головоломки",
+        "rule": "Игры с категорией Puzzle в каталоге, включая пространственные головоломки.",
+        "genres": [
+          "Puzzle"
+        ],
+        "feedback": [
+          [
+            "steam-620",
+            "like"
+          ],
+          [
+            "steam-1551360",
+            "skip"
+          ],
+          [
+            "steam-289070",
+            "skip"
+          ],
+          [
+            "steam-210970",
+            "like"
+          ]
+        ],
+        "candidates": 79,
+        "relevant": [
+          "steam-1135690"
+        ],
+        "fixed": {
+          "ms": 0.0045,
+          "top": [
+            "steam-1174180",
+            "steam-413150",
+            "steam-1778820",
+            "steam-1245620",
+            "steam-1593500"
+          ],
+          "titles": [
+            "Red Dead Redemption 2",
+            "Stardew Valley",
+            "TEKKEN 8",
+            "ELDEN RING",
+            "God of War"
+          ],
+          "precision5": 0.0,
+          "ndcg5": 0.0
+        },
+        "model": {
+          "ms": 0.438041,
+          "top": [
+            "steam-413150",
+            "steam-383870",
+            "steam-1135690",
+            "steam-253230",
+            "steam-1659420"
+          ],
+          "titles": [
+            "Stardew Valley",
+            "Firewatch",
+            "Unpacking",
+            "A Hat in Time",
+            "UNCHARTED™: Legacy of Thieves Collection"
+          ],
+          "precision5": 0.2,
+          "ndcg5": 0.5
+        },
+        "first_vote": {
+          "game": "Portal 2",
+          "candidate": "UNCHARTED™: Legacy of Thieves Collection",
+          "before": 47,
+          "after": 1
+        }
+      },
+      {
+        "name": "Гонки",
+        "rule": "Именно автомобильные гонки, без игр, в которых вождение вторично.",
+        "genres": [
+          "Racing"
+        ],
+        "feedback": [
+          [
+            "steam-1551360",
+            "like"
+          ],
+          [
+            "steam-289070",
+            "skip"
+          ],
+          [
+            "steam-620",
+            "skip"
+          ],
+          [
+            "steam-646910",
+            "like"
+          ]
+        ],
+        "candidates": 79,
+        "relevant": [
+          "steam-1222680",
+          "steam-1262580",
+          "steam-1846380"
+        ],
+        "fixed": {
+          "ms": 0.004208,
+          "top": [
+            "steam-1174180",
+            "steam-413150",
+            "steam-1778820",
+            "steam-1245620",
+            "steam-1593500"
+          ],
+          "titles": [
+            "Red Dead Redemption 2",
+            "Stardew Valley",
+            "TEKKEN 8",
+            "ELDEN RING",
+            "God of War"
+          ],
+          "precision5": 0.0,
+          "ndcg5": 0.0
+        },
+        "model": {
+          "ms": 0.443458,
+          "top": [
+            "steam-578080",
+            "steam-1846380",
+            "steam-1222680",
+            "steam-1262580",
+            "steam-3240220"
+          ],
+          "titles": [
+            "PUBG: BATTLEGROUNDS",
+            "Need for Speed™ Unbound",
+            "Need for Speed™ Heat",
+            "Need for Speed™ Payback",
+            "Grand Theft Auto V Enhanced"
+          ],
+          "precision5": 0.6,
+          "ndcg5": 0.7328286204777911
+        },
+        "first_vote": {
+          "game": "Forza Horizon 5",
+          "candidate": "Need for Speed™ Heat",
+          "before": 3,
+          "after": 1
+        }
+      }
+    ],
+    "mean": {
+      "fixed": {
+        "ms": 0.004347,
+        "precision5": 0.0,
+        "ndcg5": 0.0
+      },
+      "model": {
+        "ms": 0.44134666666666666,
+        "precision5": 0.5333333333333333,
+        "ndcg5": 0.6312228050680583
+      }
+    }
+  },
+  "yandex": {
+    "method": "game_bandit",
+    "synthetic": true,
+    "k": 5,
+    "repeats": 101,
+    "profiles": [
+      {
+        "name": "Без жанров",
+        "rule": "Интерес к стратегиям, включая строительство и тактику.",
+        "genres": [],
+        "feedback": [
+          [
+            "yandex-104362",
+            "like"
+          ],
+          [
+            "yandex-383850",
+            "skip"
+          ],
+          [
+            "yandex-208816",
+            "skip"
+          ],
+          [
+            "yandex-507569",
+            "skip"
+          ]
+        ],
+        "candidates": 37,
+        "relevant": [
+          "yandex-171361",
+          "yandex-475929",
+          "yandex-416027",
+          "yandex-245094",
+          "yandex-376147"
+        ],
+        "fixed": {
+          "ms": 0.001458,
+          "top": [
+            "yandex-312160",
+            "yandex-400255",
+            "yandex-310840",
+            "yandex-485021",
+            "yandex-406522"
+          ],
+          "titles": [
+            "Color Puzzles: Complete the Palette",
+            "Memory Game: Square Challenge",
+            "Noob Spins the Cube",
+            "Hidden Objects: Island Secrets",
+            "2048 Number Puzzle: Number Square"
+          ],
+          "precision5": 0.0,
+          "ndcg5": 0.0
+        },
+        "model": {
+          "ms": 0.16525,
+          "top": [
+            "yandex-376147",
+            "yandex-416027",
+            "yandex-245094",
+            "yandex-171361",
+            "yandex-475929"
+          ],
+          "titles": [
+            "Ludus",
+            "Pirate Ships: Build and Battle",
+            "Steam City",
+            "United Kingdom",
+            "World War"
+          ],
+          "precision5": 1.0,
+          "ndcg5": 1.0
+        },
+        "first_vote": {
+          "game": "Blood of Titans",
+          "candidate": "Ludus",
+          "before": 10,
+          "after": 1
+        }
+      },
+      {
+        "name": "Головоломки",
+        "rule": "Интерес к головоломкам, включая задачи на память и внимание.",
+        "genres": [
+          "Головоломки"
+        ],
+        "feedback": [
+          [
+            "yandex-383850",
+            "like"
+          ],
+          [
+            "yandex-104362",
+            "skip"
+          ],
+          [
+            "yandex-208816",
+            "skip"
+          ],
+          [
+            "yandex-580426",
+            "skip"
+          ]
+        ],
+        "candidates": 37,
+        "relevant": [
+          "yandex-312160",
+          "yandex-400255",
+          "yandex-310840",
+          "yandex-485021",
+          "yandex-406522"
+        ],
+        "fixed": {
+          "ms": 0.001542,
+          "top": [
+            "yandex-312160",
+            "yandex-400255",
+            "yandex-310840",
+            "yandex-485021",
+            "yandex-406522"
+          ],
+          "titles": [
+            "Color Puzzles: Complete the Palette",
+            "Memory Game: Square Challenge",
+            "Noob Spins the Cube",
+            "Hidden Objects: Island Secrets",
+            "2048 Number Puzzle: Number Square"
+          ],
+          "precision5": 1.0,
+          "ndcg5": 1.0
+        },
+        "model": {
+          "ms": 0.169458,
+          "top": [
+            "yandex-312160",
+            "yandex-406522",
+            "yandex-310840",
+            "yandex-400255",
+            "yandex-485021"
+          ],
+          "titles": [
+            "Color Puzzles: Complete the Palette",
+            "2048 Number Puzzle: Number Square",
+            "Noob Spins the Cube",
+            "Memory Game: Square Challenge",
+            "Hidden Objects: Island Secrets"
+          ],
+          "precision5": 1.0,
+          "ndcg5": 1.0
+        },
+        "first_vote": {
+          "game": "Cute Tiles: Puzzle",
+          "candidate": "Color Puzzles: Complete the Palette",
+          "before": 1,
+          "after": 1
+        }
+      },
+      {
+        "name": "Гонки",
+        "rule": "Интерес к гонкам, включая дрифт и заезды с препятствиями.",
+        "genres": [
+          "Гонки"
+        ],
+        "feedback": [
+          [
+            "yandex-208816",
+            "like"
+          ],
+          [
+            "yandex-383850",
+            "skip"
+          ],
+          [
+            "yandex-104362",
+            "skip"
+          ],
+          [
+            "yandex-580426",
+            "skip"
+          ]
+        ],
+        "candidates": 37,
+        "relevant": [
+          "yandex-208807",
+          "yandex-462421",
+          "yandex-347608",
+          "yandex-207425",
+          "yandex-266480"
+        ],
+        "fixed": {
+          "ms": 0.001542,
+          "top": [
+            "yandex-312160",
+            "yandex-400255",
+            "yandex-310840",
+            "yandex-485021",
+            "yandex-406522"
+          ],
+          "titles": [
+            "Color Puzzles: Complete the Palette",
+            "Memory Game: Square Challenge",
+            "Noob Spins the Cube",
+            "Hidden Objects: Island Secrets",
+            "2048 Number Puzzle: Number Square"
+          ],
+          "precision5": 0.0,
+          "ndcg5": 0.0
+        },
+        "model": {
+          "ms": 0.168209,
+          "top": [
+            "yandex-266480",
+            "yandex-208807",
+            "yandex-462421",
+            "yandex-347608",
+            "yandex-207425"
+          ],
+          "titles": [
+            "Fast Traffic Race",
+            "Crushed Cars",
+            "Car Obby 3D",
+            "Armed Racing",
+            "Winter Drift in a Zhiguli"
+          ],
+          "precision5": 1.0,
+          "ndcg5": 1.0
+        },
+        "first_vote": {
+          "game": "Epic Races: Car Descent",
+          "candidate": "Fast Traffic Race",
+          "before": 5,
+          "after": 1
+        }
+      }
+    ],
+    "mean": {
+      "fixed": {
+        "ms": 0.001514,
+        "precision5": 0.3333333333333333,
+        "ndcg5": 0.3333333333333333
+      },
+      "model": {
+        "ms": 0.167639,
+        "precision5": 1.0,
+        "ndcg5": 1.0
+      }
+    }
+  }
+}
