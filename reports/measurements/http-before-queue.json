@@ -1,0 +1,103 @@
+{
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "python": "3.9.6",
+  "ranker": "bandit_plus",
+  "catalog": "steam200",
+  "workers": 6,
+  "rows": [
+    {
+      "mode": "react",
+      "users": 1,
+      "paced": false,
+      "target": 50,
+      "complete": 50,
+      "errors": {},
+      "aborted": 0,
+      "seconds": 0.529,
+      "swipes_s": 94.47,
+      "p95_ms": 11.74,
+      "response_KiB": 396.77
+    },
+    {
+      "mode": "react",
+      "users": 20,
+      "paced": false,
+      "target": 400,
+      "complete": 400,
+      "errors": {},
+      "aborted": 0,
+      "seconds": 13.41,
+      "swipes_s": 29.83,
+      "p95_ms": 2437.67,
+      "response_KiB": 396.58
+    },
+    {
+      "mode": "react",
+      "users": 50,
+      "paced": false,
+      "target": 800,
+      "complete": 769,
+      "errors": {
+        "timeout timed out": 1,
+        "RuntimeError HTTP 503": 2
+      },
+      "aborted": 28,
+      "seconds": 48.231,
+      "swipes_s": 15.94,
+      "p95_ms": 10413.65,
+      "response_KiB": 396.56
+    },
+    {
+      "mode": "swipe",
+      "users": 1,
+      "paced": false,
+      "target": 50,
+      "complete": 50,
+      "errors": {},
+      "aborted": 0,
+      "seconds": 0.162,
+      "swipes_s": 309.24,
+      "p95_ms": 3.68,
+      "response_KiB": 4.33
+    },
+    {
+      "mode": "swipe",
+      "users": 20,
+      "paced": false,
+      "target": 400,
+      "complete": 400,
+      "errors": {},
+      "aborted": 0,
+      "seconds": 0.922,
+      "swipes_s": 434.01,
+      "p95_ms": 187.74,
+      "response_KiB": 4.24
+    },
+    {
+      "mode": "swipe",
+      "users": 50,
+      "paced": false,
+      "target": 800,
+      "complete": 800,
+      "errors": {},
+      "aborted": 0,
+      "seconds": 2.479,
+      "swipes_s": 322.66,
+      "p95_ms": 730.86,
+      "response_KiB": 4.23
+    },
+    {
+      "mode": "swipe",
+      "users": 100,
+      "paced": true,
+      "target": 1000,
+      "complete": 1000,
+      "errors": {},
+      "aborted": 0,
+      "seconds": 35.248,
+      "swipes_s": 28.37,
+      "p95_ms": 15.91,
+      "response_KiB": 4.21
+    }
+  ]
+}

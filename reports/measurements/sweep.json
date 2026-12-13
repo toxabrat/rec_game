@@ -13,10 +13,10 @@
       "complete": 400,
       "errors": {},
       "aborted": 0,
-      "seconds": 0.609,
-      "swipes_s": 656.3,
-      "p95_ms": 52.23,
-      "response_KiB": 4.09
+      "seconds": 0.801,
+      "swipes_s": 499.1,
+      "p95_ms": 68.63,
+      "response_KiB": 4.24
     },
     {
       "mode": "swipe",
@@ -26,10 +26,10 @@
       "complete": 600,
       "errors": {},
       "aborted": 0,
-      "seconds": 0.906,
-      "swipes_s": 662.57,
-      "p95_ms": 62.45,
-      "response_KiB": 4.09
+      "seconds": 1.603,
+      "swipes_s": 374.22,
+      "p95_ms": 129.81,
+      "response_KiB": 4.24
     },
     {
       "mode": "swipe",
@@ -39,10 +39,10 @@
       "complete": 800,
       "errors": {},
       "aborted": 0,
-      "seconds": 1.804,
-      "swipes_s": 443.44,
-      "p95_ms": 181.64,
-      "response_KiB": 4.09
+      "seconds": 2.404,
+      "swipes_s": 332.71,
+      "p95_ms": 519.18,
+      "response_KiB": 4.24
     },
     {
       "mode": "swipe",
@@ -52,10 +52,10 @@
       "complete": 1000,
       "errors": {},
       "aborted": 0,
-      "seconds": 1.913,
-      "swipes_s": 522.86,
-      "p95_ms": 183.63,
-      "response_KiB": 4.09
+      "seconds": 3.824,
+      "swipes_s": 261.52,
+      "p95_ms": 494.35,
+      "response_KiB": 4.24
     },
     {
       "mode": "swipe",
@@ -65,10 +65,10 @@
       "complete": 1600,
       "errors": {},
       "aborted": 0,
-      "seconds": 4.334,
-      "swipes_s": 369.19,
-      "p95_ms": 562.51,
-      "response_KiB": 4.09
+      "seconds": 4.245,
+      "swipes_s": 376.94,
+      "p95_ms": 609.33,
+      "response_KiB": 4.24
     },
     {
       "mode": "swipe",
@@ -78,10 +78,10 @@
       "complete": 1600,
       "errors": {},
       "aborted": 0,
-      "seconds": 4.683,
-      "swipes_s": 341.69,
-      "p95_ms": 606.64,
-      "response_KiB": 4.09
+      "seconds": 5.349,
+      "swipes_s": 299.12,
+      "p95_ms": 738.12,
+      "response_KiB": 4.24
     },
     {
       "mode": "swipe",
@@ -91,10 +91,10 @@
       "complete": 1000,
       "errors": {},
       "aborted": 0,
-      "seconds": 3.835,
-      "swipes_s": 260.77,
-      "p95_ms": 695.94,
-      "response_KiB": 4.09
+      "seconds": 4.636,
+      "swipes_s": 215.71,
+      "p95_ms": 747.34,
+      "response_KiB": 4.24
     },
     {
       "mode": "swipe",
@@ -104,10 +104,10 @@
       "complete": 800,
       "errors": {},
       "aborted": 0,
-      "seconds": 1.617,
-      "swipes_s": 494.7,
-      "p95_ms": 257.97,
-      "response_KiB": 4.09
+      "seconds": 3.143,
+      "swipes_s": 254.55,
+      "p95_ms": 438.18,
+      "response_KiB": 4.24
     },
     {
       "mode": "swipe",
@@ -117,10 +117,10 @@
       "complete": 600,
       "errors": {},
       "aborted": 0,
-      "seconds": 2.0,
-      "swipes_s": 300.03,
-      "p95_ms": 321.38,
-      "response_KiB": 4.09
+      "seconds": 1.188,
+      "swipes_s": 504.9,
+      "p95_ms": 62.38,
+      "response_KiB": 4.24
     },
     {
       "mode": "swipe",
@@ -130,10 +130,10 @@
       "complete": 400,
       "errors": {},
       "aborted": 0,
-      "seconds": 0.65,
-      "swipes_s": 615.3,
-      "p95_ms": 39.9,
-      "response_KiB": 4.09
+      "seconds": 0.948,
+      "swipes_s": 421.94,
+      "p95_ms": 93.14,
+      "response_KiB": 4.24
     },
     {
       "mode": "swipe",
@@ -143,10 +143,10 @@
       "complete": 400,
       "errors": {},
       "aborted": 0,
-      "seconds": 0.684,
-      "swipes_s": 585.19,
-      "p95_ms": 72.1,
-      "response_KiB": 4.09
+      "seconds": 0.802,
+      "swipes_s": 498.58,
+      "p95_ms": 62.05,
+      "response_KiB": 4.24
     },
     {
       "mode": "swipe",
@@ -156,10 +156,10 @@
       "complete": 600,
       "errors": {},
       "aborted": 0,
-      "seconds": 1.352,
-      "swipes_s": 443.73,
-      "p95_ms": 212.3,
-      "response_KiB": 4.09
+      "seconds": 1.554,
+      "swipes_s": 386.13,
+      "p95_ms": 105.04,
+      "response_KiB": 4.24
     },
     {
       "mode": "swipe",
@@ -169,10 +169,10 @@
       "complete": 800,
       "errors": {},
       "aborted": 0,
-      "seconds": 2.767,
-      "swipes_s": 289.15,
-      "p95_ms": 737.21,
-      "response_KiB": 4.09
+      "seconds": 1.871,
+      "swipes_s": 427.67,
+      "p95_ms": 236.58,
+      "response_KiB": 4.24
     },
     {
       "mode": "swipe",
@@ -182,10 +182,10 @@
       "complete": 1000,
       "errors": {},
       "aborted": 0,
-      "seconds": 1.627,
-      "swipes_s": 614.73,
-      "p95_ms": 154.11,
-      "response_KiB": 4.09
+      "seconds": 2.468,
+      "swipes_s": 405.27,
+      "p95_ms": 271.58,
+      "response_KiB": 4.24
     },
     {
       "mode": "swipe",
@@ -195,10 +195,10 @@
       "complete": 1600,
       "errors": {},
       "aborted": 0,
-      "seconds": 7.008,
-      "swipes_s": 228.31,
-      "p95_ms": 1388.71,
-      "response_KiB": 4.09
+      "seconds": 5.787,
+      "swipes_s": 276.48,
+      "p95_ms": 827.52,
+      "response_KiB": 4.24
     }
   ]
 }
