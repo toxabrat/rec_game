@@ -102,7 +102,7 @@ def run_both(module, callback, display, filename):
     results = {}
     for catalog in ("steam", "yandex"):
         output = subprocess.check_output([sys.executable, "-B", "-m", module, "--catalog", catalog],
-                                         cwd=ROOT, env={**os.environ, "OPENBLAS_NUM_THREADS": "1"})
+                                         cwd=ROOT, env={**os.environ, "OPENBLAS_NUM_THREADS": "1", "PYTHONIOENCODING": "utf-8"})
         data = results[catalog] = json.loads(output)
         print(catalog.upper())
         display(data)
